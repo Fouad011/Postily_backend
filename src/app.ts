@@ -15,6 +15,28 @@ import subscribersRoutes from './routes/subscribers.routes.js';
 import seoRoutes from './routes/seo.routes.js';
 import adminRoutes from './routes/admin.routes.js';
 
+function buildAllowedOrigins(): Set<string> {
+  const allowed = new Set<string>();
+  for (const raw of [env.CLIENT_URL, env.SITE_URL]) {
+    for (const part of raw.split(',')) {
+      const value = part.trim().replace(/\/$/, '');
+      if (!value) continue;
+      allowed.add(value);
+      try {
+        const url = new URL(value);
+        const alt = new URL(value);
+        alt.hostname = url.hostname.startsWith('www.')
+          ? url.hostname.slice(4)
+          : `www.${url.hostname}`;
+        allowed.add(alt.origin);
+      } catch {
+        // ignore invalid URL
+      }
+    }
+  }
+  return allowed;
+}
+
 export function createApp() {
   const app = express();
 
@@ -27,12 +49,21 @@ export function createApp() {
     })
   );
 
-  app.use(
-    cors({
-      origin: env.CLIENT_URL.split(',').map((s) => s.trim()),
-      credentials: true,
-    })
-  );
+  const allowedOrigins = buildAllowedOrigins();
+  const corsOptions: cors.CorsOptions = {
+    origin(origin, callback) {
+      // Allow non-browser clients (no Origin header)
+      if (!origin) return callback(null, true);
+      const normalized = origin.replace(/\/$/, '');
+      if (allowedOrigins.has(normalized)) return callback(null, true);
+      return callback(null, false);
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  };
+  app.use(cors(corsOptions));
+  app.options('*', cors(corsOptions));
 
   app.use(compression());
   app.use(express.json({ limit: '2mb' }));

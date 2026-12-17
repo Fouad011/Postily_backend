@@ -338,9 +338,10 @@ router.get('/organizations', async (req, res, next) => {
       ]),
     ]);
     const countMap = new Map(counts.map((c) => [String(c._id), c.count]));
-    res.json({
-      items: orgs.map((o) => ({ ...o, activeCount: countMap.get(String(o._id)) ?? 0 })),
-    });
+    const items = orgs
+      .map((o) => ({ ...o, activeCount: countMap.get(String(o._id)) ?? 0 }))
+      .filter((o) => o.activeCount > 0);
+    res.json({ items });
   } catch (err) {
     next(err);
   }
