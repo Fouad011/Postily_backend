@@ -37,6 +37,22 @@ function buildAllowedOrigins(): Set<string> {
   return allowed;
 }
 
+function isAllowedOrigin(origin: string, allowedOrigins: Set<string>): boolean {
+  const normalized = origin.replace(/\/$/, '');
+  if (allowedOrigins.has(normalized)) return true;
+  try {
+    const url = new URL(normalized);
+    const host = url.hostname.toLowerCase();
+    // Allow the production domain and its subdomains (www, etc.)
+    if (host === 'postily.ma' || host.endsWith('.postily.ma')) return true;
+    // Allow localhost in development
+    if (env.NODE_ENV !== 'production' && (host === 'localhost' || host === '127.0.0.1')) return true;
+  } catch {
+    // ignore
+  }
+  return false;
+}
+
 export function createApp() {
   const app = express();
 
@@ -54,8 +70,7 @@ export function createApp() {
     origin(origin, callback) {
       // Allow non-browser clients (no Origin header)
       if (!origin) return callback(null, true);
-      const normalized = origin.replace(/\/$/, '');
-      if (allowedOrigins.has(normalized)) return callback(null, true);
+      if (isAllowedOrigin(origin, allowedOrigins)) return callback(null, true);
       return callback(null, false);
     },
     credentials: true,

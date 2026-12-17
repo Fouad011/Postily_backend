@@ -30,6 +30,21 @@ import { z } from 'zod';
 
 dotenv.config();
 
+const urlList = z.string().min(1).refine(
+  (value) =>
+    value.split(',').every((part) => {
+      const s = part.trim();
+      if (!s) return false;
+      try {
+        new URL(s);
+        return true;
+      } catch {
+        return false;
+      }
+    }),
+  { message: 'Must be a valid URL or a comma-separated list of valid URLs' }
+);
+
 const envSchema = z.object({
   PORT: z.coerce.number().default(5000),
 
@@ -43,9 +58,9 @@ const envSchema = z.object({
 
   JWT_EXPIRES_IN: z.string().default('7d'),
 
-  CLIENT_URL: z.string().url().default('http://localhost:5173'),
+  CLIENT_URL: urlList.default('http://localhost:5173'),
 
-  SITE_URL: z.string().url().default('https://postily.ma'),
+  SITE_URL: urlList.default('https://postily.ma'),
 
   ADSENSE_PUBLISHER_ID: z.string().default(''),
 
