@@ -110,6 +110,15 @@ export const adInputSchema = z.object({
   title: z.string().min(1),
   imageUrl: z.string().optional().default(''),
   htmlCode: z.string().optional().default(''),
+  adsenseSlotId: z
+    .string()
+    .trim()
+    .max(64)
+    .refine((value) => value === '' || /^\d+$/.test(value), {
+      message: 'AdSense unit ID must contain only digits',
+    })
+    .optional()
+    .default(''),
   targetUrl: z.string().optional().default(''),
   startDate: z.coerce.date(),
   endDate: z.coerce.date(),

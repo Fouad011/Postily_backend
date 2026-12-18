@@ -17,6 +17,7 @@ export interface IAd extends Document {
   title: string;
   imageUrl?: string;
   htmlCode?: string;
+  adsenseSlotId?: string;
   targetUrl?: string;
   startDate: Date;
   endDate: Date;
@@ -50,6 +51,7 @@ const AdSchema = new Schema<IAd>(
     title: { type: String, required: true, trim: true },
     imageUrl: { type: String, default: '' },
     htmlCode: { type: String, default: '' },
+    adsenseSlotId: { type: String, trim: true, default: '' },
     targetUrl: { type: String, default: '' },
     startDate: { type: Date, required: true, default: Date.now },
     endDate: { type: Date, required: true },

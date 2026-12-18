@@ -644,7 +644,7 @@ async function seed() {
       startDate: daysFromNow(-10),
       endDate: daysFromNow(90),
       priority: 20,
-      status: 'active',
+      status: 'archived',
       impressions: 12450,
       clicks: 384,
       advertiserName: 'Académie Concours Maroc',
@@ -658,7 +658,7 @@ async function seed() {
       startDate: daysFromNow(-10),
       endDate: daysFromNow(90),
       priority: 15,
-      status: 'active',
+      status: 'archived',
       impressions: 8420,
       clicks: 215,
       advertiserName: 'Casablanca Executive School',
@@ -714,7 +714,7 @@ async function seed() {
       startDate: daysFromNow(-10),
       endDate: daysFromNow(90),
       priority: 10,
-      status: 'active',
+      status: 'archived',
       impressions: 5100,
       clicks: 94,
       advertiserName: 'Postily Mobile',
@@ -729,7 +729,7 @@ async function seed() {
   console.log(` - ${orgs.length} organizations`);
   console.log(` - ${announcementsData.length} announcements`);
   console.log(' - 2 career articles');
-  console.log(` - ${adsData.length} active ad campaigns`);
+  console.log(` - ${adsData.filter((ad) => ad.status === 'active').length} active ad campaigns`);
 
   await mongoose.disconnect();
 }

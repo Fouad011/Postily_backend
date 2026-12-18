@@ -65,7 +65,7 @@ router.get('/home', async (_req, res, next) => {
       CityRegion.find().sort({ order: 1 }).lean(),
       Organization.find({ featured: true }).sort({ name: 1 }).limit(12).lean(),
       Announcement.aggregate([
-        { $match: { status: 'published' } },
+        { $match: { status: { $in: ['published', 'expired'] } } },
         { $group: { _id: '$type', count: { $sum: 1 } } },
       ]),
       Announcement.aggregate([
