@@ -1,13 +1,14 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import { Announcement, Organization, Category, CityRegion, Article, Ad, Subscriber, AdminUser, } from '../models/index.js';
-import { requireAuth, requireRole } from '../middleware/auth.js';
+import { requireAuth, requirePasswordChanged, requireRole } from '../middleware/auth.js';
 import { validateBody, slugify, AppError } from '../middleware/errorHandler.js';
 import { uploadMiddleware, csvUploadMiddleware, processAndSaveUpload } from '../middleware/upload.js';
 import { announcementInputSchema, bulkActionSchema, organizationInputSchema, categoryInputSchema, articleInputSchema, adInputSchema, } from '../validators/schemas.js';
 import { ANNOUNCEMENT_CSV_COLUMNS, announcementToCsvRow, parseCsv, toCsv } from '../services/csv.service.js';
 const router = Router();
 router.use(requireAuth);
+router.use(requirePasswordChanged);
 async function uniqueSlug(model, base, excludeId) {
     const clean = slugify(base) || `item-${Date.now()}`;
     let candidate = clean;

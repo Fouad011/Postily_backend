@@ -10,7 +10,7 @@ import {
   Subscriber,
   AdminUser,
 } from '../models/index.js';
-import { requireAuth, requireRole } from '../middleware/auth.js';
+import { requireAuth, requirePasswordChanged, requireRole } from '../middleware/auth.js';
 import { validateBody, slugify, AppError } from '../middleware/errorHandler.js';
 import { uploadMiddleware, csvUploadMiddleware, processAndSaveUpload } from '../middleware/upload.js';
 import {
@@ -25,6 +25,7 @@ import { ANNOUNCEMENT_CSV_COLUMNS, announcementToCsvRow, parseCsv, toCsv } from 
 
 const router = Router();
 router.use(requireAuth);
+router.use(requirePasswordChanged);
 
 async function uniqueSlug(
   model: typeof Announcement | typeof Organization | typeof Category | typeof Article,

@@ -8,6 +8,8 @@ export interface IAdminUser extends Document {
   passwordHash: string;
   role: AdminRole;
   active: boolean;
+  mustChangePassword: boolean;
+  passwordChangedAt?: Date;
   lastLoginAt?: Date;
   createdAt: Date;
   updatedAt: Date;
@@ -20,6 +22,8 @@ const AdminUserSchema = new Schema<IAdminUser>(
     passwordHash: { type: String, required: true },
     role: { type: String, enum: ['admin', 'editor'], default: 'editor' },
     active: { type: Boolean, default: true },
+    mustChangePassword: { type: Boolean, default: false },
+    passwordChangedAt: { type: Date },
     lastLoginAt: { type: Date },
   },
   { timestamps: true }

@@ -6,6 +6,8 @@ export interface IAdminUser extends Document {
     passwordHash: string;
     role: AdminRole;
     active: boolean;
+    mustChangePassword: boolean;
+    passwordChangedAt?: Date;
     lastLoginAt?: Date;
     createdAt: Date;
     updatedAt: Date;

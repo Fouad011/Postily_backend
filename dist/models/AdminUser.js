@@ -5,6 +5,8 @@ const AdminUserSchema = new Schema({
     passwordHash: { type: String, required: true },
     role: { type: String, enum: ['admin', 'editor'], default: 'editor' },
     active: { type: Boolean, default: true },
+    mustChangePassword: { type: Boolean, default: false },
+    passwordChangedAt: { type: Date },
     lastLoginAt: { type: Date },
 }, { timestamps: true });
 export const AdminUser = mongoose.model('AdminUser', AdminUserSchema);

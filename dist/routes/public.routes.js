@@ -7,16 +7,18 @@ router.get('/home', async (_req, res, next) => {
     try {
         const now = new Date();
         const inSevenDays = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+        // Public listings show both active and expired announcements; drafts stay hidden.
+        const baseVisible = { status: { $in: ['published', 'expired'] } };
         const baseActive = { status: 'published' };
         const [featured, latest, closingSoon, articles, categories, regions, organizations, typeCountsRaw, sectorCountsRaw, regionCountsRaw,] = await Promise.all([
-            Announcement.find({ ...baseActive, featured: true })
+            Announcement.find({ ...baseVisible, featured: true })
                 .populate('organization', 'name slug logo type')
                 .populate('cityRegion', 'cityName regionName slug regionCode')
                 .populate('sector', 'name slug')
                 .sort({ createdAt: -1 })
                 .limit(6)
                 .lean(),
-            Announcement.find(baseActive)
+            Announcement.find(baseVisible)
                 .populate('organization', 'name slug logo type')
                 .populate('cityRegion', 'cityName regionName slug regionCode')
                 .populate('sector', 'name slug')
@@ -42,15 +44,15 @@ router.get('/home', async (_req, res, next) => {
             CityRegion.find().sort({ order: 1 }).lean(),
             Organization.find({ featured: true }).sort({ name: 1 }).limit(12).lean(),
             Announcement.aggregate([
-                { $match: { status: 'published' } },
+                { $match: { status: { $in: ['published', 'expired'] } } },
                 { $group: { _id: '$type', count: { $sum: 1 } } },
             ]),
             Announcement.aggregate([
-                { $match: { status: 'published' } },
+                { $match: { status: { $in: ['published', 'expired'] } } },
                 { $group: { _id: '$sector', count: { $sum: 1 } } },
             ]),
             Announcement.aggregate([
-                { $match: { status: 'published' } },
+                { $match: { status: { $in: ['published', 'expired'] } } },
                 { $group: { _id: '$cityRegion', count: { $sum: 1 } } },
             ]),
         ]);
@@ -87,14 +89,15 @@ router.get('/announcements', async (req, res, next) => {
         const pageNum = Math.max(1, parseInt(page, 10) || 1);
         const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10) || 12));
         const filter = {};
-        if (status === 'all') {
-            filter.status = { $in: ['published', 'expired'] };
-        }
-        else if (status === 'expired') {
+        if (status === 'expired') {
             filter.status = 'expired';
         }
-        else {
+        else if (status === 'active') {
             filter.status = 'published';
+        }
+        else {
+            // Default (and `status=all`): show active and expired announcements.
+            filter.status = { $in: ['published', 'expired'] };
         }
         if (type && ['job', 'concours', 'internship', 'result', 'guide'].includes(type)) {
             filter.type = type;

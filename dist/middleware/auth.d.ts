@@ -5,6 +5,7 @@ export interface AuthAdmin {
     email: string;
     name: string;
     role: AdminRole;
+    mustChangePassword: boolean;
 }
 declare global {
     namespace Express {
@@ -14,4 +15,5 @@ declare global {
     }
 }
 export declare function requireAuth(req: Request, res: Response, next: NextFunction): Promise<void>;
+export declare function requirePasswordChanged(req: Request, res: Response, next: NextFunction): void;
 export declare function requireRole(...roles: AdminRole[]): (req: Request, res: Response, next: NextFunction) => void;

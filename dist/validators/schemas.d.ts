@@ -9,6 +9,16 @@ export declare const loginSchema: z.ZodObject<{
     email: string;
     password: string;
 }>;
+export declare const changePasswordSchema: z.ZodObject<{
+    currentPassword: z.ZodString;
+    newPassword: z.ZodString;
+}, "strip", z.ZodTypeAny, {
+    currentPassword: string;
+    newPassword: string;
+}, {
+    currentPassword: string;
+    newPassword: string;
+}>;
 export declare const announcementInputSchema: z.ZodObject<{
     title: z.ZodObject<{
         ar: z.ZodString;
@@ -383,6 +393,7 @@ export declare const adInputSchema: z.ZodObject<{
     title: z.ZodString;
     imageUrl: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     htmlCode: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+    adsenseSlotId: z.ZodDefault<z.ZodOptional<z.ZodEffects<z.ZodString, string, string>>>;
     targetUrl: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     startDate: z.ZodDate;
     endDate: z.ZodDate;
@@ -395,6 +406,7 @@ export declare const adInputSchema: z.ZodObject<{
     slotId: "top-leaderboard" | "sidebar-top" | "sidebar-sticky" | "in-feed" | "article-p2" | "article-p5" | "below-infobox" | "before-apply" | "footer-banner" | "mobile-sticky";
     imageUrl: string;
     htmlCode: string;
+    adsenseSlotId: string;
     targetUrl: string;
     startDate: Date;
     endDate: Date;
@@ -408,6 +420,7 @@ export declare const adInputSchema: z.ZodObject<{
     status?: "active" | "paused" | "archived" | undefined;
     imageUrl?: string | undefined;
     htmlCode?: string | undefined;
+    adsenseSlotId?: string | undefined;
     targetUrl?: string | undefined;
     priority?: number | undefined;
     advertiserName?: string | undefined;

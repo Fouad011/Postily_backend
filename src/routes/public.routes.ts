@@ -18,6 +18,8 @@ router.get('/home', async (_req, res, next) => {
     const now = new Date();
     const inSevenDays = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
 
+    // Public listings show both active and expired announcements; drafts stay hidden.
+    const baseVisible = { status: { $in: ['published', 'expired'] } } as const;
     const baseActive = { status: 'published' as const };
 
     const [
@@ -32,14 +34,14 @@ router.get('/home', async (_req, res, next) => {
       sectorCountsRaw,
       regionCountsRaw,
     ] = await Promise.all([
-      Announcement.find({ ...baseActive, featured: true })
+      Announcement.find({ ...baseVisible, featured: true })
         .populate('organization', 'name slug logo type')
         .populate('cityRegion', 'cityName regionName slug regionCode')
         .populate('sector', 'name slug')
         .sort({ createdAt: -1 })
         .limit(6)
         .lean(),
-      Announcement.find(baseActive)
+      Announcement.find(baseVisible)
         .populate('organization', 'name slug logo type')
         .populate('cityRegion', 'cityName regionName slug regionCode')
         .populate('sector', 'name slug')
@@ -69,11 +71,11 @@ router.get('/home', async (_req, res, next) => {
         { $group: { _id: '$type', count: { $sum: 1 } } },
       ]),
       Announcement.aggregate([
-        { $match: { status: 'published' } },
+        { $match: { status: { $in: ['published', 'expired'] } } },
         { $group: { _id: '$sector', count: { $sum: 1 } } },
       ]),
       Announcement.aggregate([
-        { $match: { status: 'published' } },
+        { $match: { status: { $in: ['published', 'expired'] } } },
         { $group: { _id: '$cityRegion', count: { $sum: 1 } } },
       ]),
     ]);
@@ -130,12 +132,13 @@ router.get('/announcements', async (req, res, next) => {
     const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10) || 12));
     const filter: FilterQuery<IAnnouncement> = {};
 
-    if (status === 'all') {
-      filter.status = { $in: ['published', 'expired'] };
-    } else if (status === 'expired') {
+    if (status === 'expired') {
       filter.status = 'expired';
-    } else {
+    } else if (status === 'active') {
       filter.status = 'published';
+    } else {
+      // Default (and `status=all`): show active and expired announcements.
+      filter.status = { $in: ['published', 'expired'] };
     }
 
     if (type && ['job', 'concours', 'internship', 'result', 'guide'].includes(type)) {
