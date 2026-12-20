@@ -11,12 +11,18 @@ export class AppError extends Error {
   }
 }
 
+function firstZodMessage(error: ZodError): string {
+  const first = error.issues[0];
+  if (!first) return 'Validation failed';
+  return first.message || 'Validation failed';
+}
+
 export function validateBody<T>(schema: ZodSchema<T>) {
   return (req: Request, res: Response, next: NextFunction): void => {
     const result = schema.safeParse(req.body);
     if (!result.success) {
       res.status(400).json({
-        error: 'Validation failed',
+        error: firstZodMessage(result.error),
         details: result.error.flatten().fieldErrors,
       });
       return;

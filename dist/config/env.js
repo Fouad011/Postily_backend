@@ -43,7 +43,11 @@ const envSchema = z.object({
     JWT_EXPIRES_IN: z.string().default('7d'),
     CLIENT_URL: urlList.default('http://localhost:5173'),
     SITE_URL: urlList.default('https://postily.ma'),
-    ADSENSE_PUBLISHER_ID: z.string().default(''),
+    // Public AdSense publisher ID. Can be provided as pub-... or ca-pub-...
+    ADSENSE_PUBLISHER_ID: z.string().default('ca-pub-5392479863494157'),
+    // Optional: official AdSense Management API access. Never expose these client-side.
+    ADSENSE_ACCESS_TOKEN: z.string().optional().default(''),
+    ADSENSE_ACCOUNT_ID: z.string().optional().default(''),
     MAX_UPLOAD_MB: z.coerce.number().positive().default(10),
 });
 const parsed = envSchema.safeParse(process.env);

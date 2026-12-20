@@ -1,7 +1,9 @@
 import { Announcement, Article, Organization, Category, CityRegion } from '../models/index.js';
 import { env } from '../config/env.js';
-function escapeXml(str) {
-    return str
+import { getAdsTxtPublisherId } from './adsense.service.js';
+function escapeXml(value) {
+    return String(value ?? '')
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -128,21 +130,24 @@ export async function generateNewsSitemapXml() {
 export async function generateRssXml() {
     const base = env.SITE_URL.replace(/\/$/, '');
     const latest = await Announcement.find({ status: 'published' })
-        .populate('organization', 'name')
-        .populate('cityRegion', 'cityName')
+        .select('slug title description publicationDate createdAt')
         .sort({ createdAt: -1 })
         .limit(30)
         .lean();
     const items = latest
         .map((item) => {
         const link = `${base}/annonce/${item.slug}`;
-        const plainDesc = item.description.fr.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300);
+        const title = [item.title?.fr, item.title?.ar].filter(Boolean).join(' | ');
+        const description = typeof item.description?.fr === 'string' ? item.description.fr : '';
+        const plainDesc = description.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300);
+        const date = new Date(item.publicationDate || item.createdAt);
+        const pubDate = Number.isNaN(date.getTime()) ? new Date() : date;
         return `
     <item>
-      <title>${escapeXml(item.title.fr)} | ${escapeXml(item.title.ar)}</title>
+      <title>${escapeXml(title)}</title>
       <link>${escapeXml(link)}</link>
       <guid isPermaLink="true">${escapeXml(link)}</guid>
-      <pubDate>${new Date(item.publicationDate || item.createdAt).toUTCString()}</pubDate>
+      <pubDate>${pubDate.toUTCString()}</pubDate>
       <description>${escapeXml(plainDesc)}</description>
     </item>`;
     })
@@ -153,7 +158,8 @@ export async function generateRssXml() {
     <title>Postily.ma — Emploi et Concours au Maroc</title>
     <link>${escapeXml(base)}</link>
     <description>Offres d'emploi, concours de la fonction publique, stages et résultats au Maroc</description>
-    <language>fr-ma</language>
+    <language>fr-MA</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${escapeXml(`${base}/rss.xml`)}" rel="self" type="application/rss+xml" />${items}
   </channel>
 </rss>`;
@@ -170,6 +176,6 @@ Sitemap: ${base}/news-sitemap.xml
 `;
 }
 export function generateAdsTxt() {
-    const pubId = env.ADSENSE_PUBLISHER_ID || 'pub-0000000000000000';
+    const pubId = getAdsTxtPublisherId();
     return `google.com, ${pubId}, DIRECT, f08c47fec0942fa0\n`;
 }

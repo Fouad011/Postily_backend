@@ -7,5 +7,7 @@ export declare const env: {
     CLIENT_URL: string;
     SITE_URL: string;
     ADSENSE_PUBLISHER_ID: string;
+    ADSENSE_ACCESS_TOKEN: string;
+    ADSENSE_ACCOUNT_ID: string;
     MAX_UPLOAD_MB: number;
 };

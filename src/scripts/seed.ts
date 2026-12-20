@@ -633,94 +633,10 @@ async function seed() {
     },
   ]);
 
-  // 7. Direct Advertising Campaigns across all key slots
-  const adsData = [
-    {
-      slotId: 'top-leaderboard',
-      title: 'Prépa Concours Maroc 2026 — Formation Intensive en Ligne',
-      targetUrl: '/articles/reussir-concours-fonction-publique-maroc',
-      htmlCode:
-        '<div style="display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;padding:0 20px;background:linear-gradient(90deg,#0f3d3e,#14532d);color:#fff;border-radius:10px;font-family:inherit;"><div><span style="font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.08em;">Partenaire Éducation</span><div style="font-weight:700;font-size:15px;">Préparez les Concours Publics 2026 : Annales corrigées & Coaching oral</div></div><span style="background:#f59e0b;color:#111827;padding:6px 14px;border-radius:8px;font-weight:700;font-size:13px;">Découvrir</span></div>',
-      startDate: daysFromNow(-10),
-      endDate: daysFromNow(90),
-      priority: 20,
-      status: 'archived',
-      impressions: 12450,
-      clicks: 384,
-      advertiserName: 'Académie Concours Maroc',
-    },
-    {
-      slotId: 'sidebar-sticky',
-      title: 'MBA & Masters Exécutifs Casablanca — Inscriptions 2026',
-      targetUrl: '/articles',
-      htmlCode:
-        '<div style="display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;padding:20px;background:linear-gradient(160deg,#1e293b,#0f172a);color:#fff;border-radius:12px;"><div><span style="display:inline-block;background:#10b981;color:#fff;font-size:11px;padding:3px 8px;border-radius:999px;font-weight:600;">Formation Continue</span><h4 style="margin:12px 0 8px;font-size:18px;font-weight:700;line-height:1.3;">Boostez votre carrière : Masters Spécialisés & Certificats</h4><p style="font-size:13px;color:#cbd5e1;line-height:1.5;">Cours du soir et week-end à Casablanca & Rabat. Bourses jusqu’à 30%.</p></div><div style="background:#f59e0b;color:#111827;text-align:center;padding:10px;border-radius:8px;font-weight:700;font-size:14px;">Demander la brochure</div></div>',
-      startDate: daysFromNow(-10),
-      endDate: daysFromNow(90),
-      priority: 15,
-      status: 'archived',
-      impressions: 8420,
-      clicks: 215,
-      advertiserName: 'Casablanca Executive School',
-    },
-    {
-      slotId: 'in-feed',
-      title: 'Recruteurs Maroc : Publiez vos offres sur Postily.ma',
-      targetUrl: '/contact',
-      htmlCode:
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:100%;padding:14px 20px;background:linear-gradient(90deg,#fef3c7,#fde68a);color:#78350f;border:1px solid #f59e0b;border-radius:12px;"><div><div style="font-weight:700;font-size:15px;">Entreprises & Cabinets RH au Maroc</div><div style="font-size:13px;">Touchez +150 000 candidats qualifiés par mois sur Postily.ma</div></div><span style="background:#92400e;color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;font-size:13px;white-space:nowrap;">Publier une offre</span></div>',
-      startDate: daysFromNow(-10),
-      endDate: daysFromNow(90),
-      priority: 10,
-      status: 'active',
-      impressions: 9100,
-      clicks: 175,
-      advertiserName: 'Postily Régie',
-    },
-    {
-      slotId: 'below-infobox',
-      title: 'Alerte Concours WhatsApp & Telegram',
-      targetUrl: '/articles',
-      htmlCode:
-        '<div style="display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;padding:12px 18px;background:#ecfdf5;border:1px solid #10b981;color:#065f46;border-radius:10px;"><div><strong>Pack Préparation QCM & Psychotechnique</strong><div style="font-size:12px;">+1 200 questions corrigées pour concours publics & banques</div></div><span style="background:#059669;color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;">Accéder</span></div>',
-      startDate: daysFromNow(-10),
-      endDate: daysFromNow(90),
-      priority: 10,
-      status: 'active',
-      impressions: 4200,
-      clicks: 132,
-      advertiserName: 'Editions Al-Wadifa',
-    },
-    {
-      slotId: 'before-apply',
-      title: 'CV Professionnel bilingue FR/AR',
-      targetUrl: '/articles/modele-cv-maroc-efficace-2026',
-      htmlCode:
-        '<div style="display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;padding:12px 18px;background:#eff6ff;border:1px solid #3b82f6;color:#1e3a8a;border-radius:10px;"><div><strong>Optimisez votre CV avant de postuler !</strong><div style="font-size:12px;">Téléchargez nos modèles ATS compatibles avec les portails RH marocains.</div></div><span style="background:#2563eb;color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;">Voir les modèles</span></div>',
-      startDate: daysFromNow(-10),
-      endDate: daysFromNow(90),
-      priority: 10,
-      status: 'active',
-      impressions: 3800,
-      clicks: 148,
-      advertiserName: 'Postily Career',
-    },
-    {
-      slotId: 'mobile-sticky',
-      title: 'Application Alertes Emploi Maroc',
-      targetUrl: '/concours',
-      htmlCode:
-        '<div style="display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;padding:0 14px;background:#0f766e;color:#fff;font-size:13px;"><span><strong>Concours 2026 :</strong> Recevez les alertes gratuites</span><span style="background:#fbbf24;color:#111827;padding:4px 10px;border-radius:6px;font-weight:700;font-size:12px;">Activer</span></div>',
-      startDate: daysFromNow(-10),
-      endDate: daysFromNow(90),
-      priority: 10,
-      status: 'archived',
-      impressions: 5100,
-      clicks: 94,
-      advertiserName: 'Postily Mobile',
-    },
-  ];
-  await Ad.insertMany(adsData);
+  // 7. Advertising is intentionally NOT seeded: campaigns and their statistics
+  // must be created and recorded by administrators / real visitor events.
+  // Aucune campagne ni statistique publicitaire fictive n'est insérée ici.
+
 
   console.log('[Seed] Done! Seeded:');
   console.log(' - 2 Admin users (admin@postily.ma / Admin@2026!, editor@postily.ma / Editor@2026!)');
@@ -729,7 +645,6 @@ async function seed() {
   console.log(` - ${orgs.length} organizations`);
   console.log(` - ${announcementsData.length} announcements`);
   console.log(' - 2 career articles');
-  console.log(` - ${adsData.filter((ad) => ad.status === 'active').length} active ad campaigns`);
 
   await mongoose.disconnect();
 }

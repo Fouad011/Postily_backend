@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { ADSENSE_DISALLOWED_SLOTS, CAMPAIGN_SLOTS, containsForbiddenHtml } from '../services/campaign.service.js';
+import { normalizePublisherId } from '../services/adsense.service.js';
 
 const bilingualRequired = z.object({
   ar: z.string().min(1, 'Arabic text is required'),
@@ -99,38 +101,134 @@ export const articleInputSchema = z.object({
   publishedAt: z.coerce.date().optional(),
 });
 
-export const adInputSchema = z.object({
-  slotId: z.enum([
-    'top-leaderboard',
-    'sidebar-top',
-    'sidebar-sticky',
-    'in-feed',
-    'article-p2',
-    'article-p5',
-    'below-infobox',
-    'before-apply',
-    'footer-banner',
-    'mobile-sticky',
-  ]),
-  title: z.string().min(1),
-  imageUrl: z.string().optional().default(''),
-  htmlCode: z.string().optional().default(''),
-  adsenseSlotId: z
-    .string()
-    .trim()
-    .max(64)
-    .refine((value) => value === '' || /^\d+$/.test(value), {
-      message: 'AdSense unit ID must contain only digits',
-    })
-    .optional()
-    .default(''),
-  targetUrl: z.string().optional().default(''),
-  startDate: z.coerce.date(),
-  endDate: z.coerce.date(),
-  priority: z.coerce.number().int().min(1).max(100).default(10),
-  status: z.enum(['active', 'paused', 'archived']).default('active'),
-  advertiserName: z.string().optional().default(''),
+function isValidPublicUrl(value: string): boolean {
+  if (!value) return true;
+  if (/^\/(?!\/)/.test(value)) return true; // internal path, never protocol-relative
+  try {
+    const url = new URL(value);
+    return url.protocol === 'http:' || url.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+const campaignUrl = z
+  .string()
+  .trim()
+  .max(2048)
+  .refine(isValidPublicUrl, 'URL invalide (utilisez http(s):// ou un chemin interne /...)');
+
+const campaignStartDate = z.preprocess((value) => {
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.trim())) {
+    return new Date(`${value.trim()}T00:00:00.000Z`);
+  }
+  return value;
+}, z.coerce.date({ invalid_type_error: 'Date de début invalide' }));
+
+const campaignEndDate = z.preprocess((value) => {
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.trim())) {
+    return new Date(`${value.trim()}T23:59:59.999Z`);
+  }
+  return value;
+}, z.coerce.date({ invalid_type_error: 'Date de fin invalide' }));
+
+export const campaignInputSchema = z
+  .object({
+    name: z.string().trim().min(2, 'Le nom doit contenir au moins 2 caractères').max(160),
+    type: z.enum(['direct', 'adsense']),
+    slotId: z.enum(CAMPAIGN_SLOTS),
+    websiteUrl: campaignUrl.optional().default(''),
+    imageUrl: campaignUrl.optional().default(''),
+    htmlCode: z.string().max(20000).optional().default(''),
+    adsenseAdUnitId: z
+      .string()
+      .trim()
+      .max(32)
+      .refine((value) => value === '' || /^\d{6,}$/.test(value), {
+        message: 'L’ID d’unité AdSense doit contenir uniquement des chiffres (6 minimum)',
+      })
+      .optional()
+      .default(''),
+    adsensePublisherId: z.string().trim().max(64).optional().default(''),
+    targetUrl: campaignUrl.optional().default(''),
+    startDate: campaignStartDate,
+    endDate: campaignEndDate,
+    priority: z.coerce.number().int().min(1).max(100).default(10),
+    status: z.enum(['scheduled', 'active', 'paused', 'expired', 'archived']).optional(),
+    advertiserName: z.string().trim().max(120).optional().default(''),
+  })
+  .superRefine((value, ctx) => {
+    if (value.endDate.getTime() <= value.startDate.getTime()) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['endDate'],
+        message: 'La date de fin doit être postérieure à la date de début',
+      });
+    }
+
+    if (value.type === 'direct') {
+      if (!value.targetUrl) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['targetUrl'], message: 'URL de destination requise' });
+      }
+      if (!value.imageUrl && !value.htmlCode.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['imageUrl'],
+          message: 'Fournissez une URL de bannière ou un code HTML',
+        });
+      }
+      if (containsForbiddenHtml(value.htmlCode)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['htmlCode'],
+          message: 'HTML interdit : scripts, événements, iframes et URL exécutables ne sont pas autorisés',
+        });
+      }
+      if (value.adsenseAdUnitId) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['adsenseAdUnitId'],
+          message: 'Un ID AdSense ne peut pas être utilisé dans une campagne directe',
+        });
+      }
+    } else {
+      if (!/^\d{6,}$/.test(value.adsenseAdUnitId)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['adsenseAdUnitId'],
+          message: 'Un ID d’unité AdSense valide est requis',
+        });
+      }
+      if (value.adsensePublisherId && !normalizePublisherId(value.adsensePublisherId)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['adsensePublisherId'],
+          message: 'ID éditeur AdSense invalide',
+        });
+      }
+      if (value.htmlCode.trim() || value.imageUrl || value.targetUrl) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['htmlCode'],
+          message: 'Une campagne AdSense ne doit contenir ni HTML, ni image, ni URL de destination',
+        });
+      }
+      if (ADSENSE_DISALLOWED_SLOTS.has(value.slotId)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['slotId'],
+          message: 'Google AdSense n’est pas autorisé dans cet emplacement',
+        });
+      }
+    }
+  });
+
+export const campaignStatusSchema = z.object({
+  action: z.enum(['activate', 'pause', 'archive']),
 });
+
+/** @deprecated Use campaignInputSchema. Kept for older internal callers. */
+export const adInputSchema = campaignInputSchema;
 
 export const subscriberInputSchema = z.object({
   email: z.string().email(),

@@ -1,66 +1,177 @@
 import { Router } from 'express';
-import { Ad } from '../models/index.js';
+import { createHmac } from 'crypto';
+import { isValidObjectId, Types } from 'mongoose';
+import { Ad, AdEvent } from '../models/index.js';
 import { env } from '../config/env.js';
+import { getConfiguredPublisherId, normalizePublisherId } from '../services/adsense.service.js';
+import {
+  ADSENSE_DISALLOWED_SLOTS,
+  CAMPAIGN_SLOTS,
+  computeStatus,
+  getAdUnitId,
+  sanitizeCustomHtml,
+} from '../services/campaign.service.js';
+import { AppError } from '../middleware/errorHandler.js';
 
 const router = Router();
 
+/** Tracking requires the visitor's explicit advertising consent. */
+function hasAdConsent(req: { get: (name: string) => string | undefined }): boolean {
+  return req.get('x-ad-consent') === 'accepted';
+}
+
+function safePublicUrl(value?: string | null): string {
+  if (!value) return '';
+  const trimmed = value.trim();
+  if (/^\/(?!\/)/.test(trimmed)) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? trimmed : '';
+  } catch {
+    return '';
+  }
+}
+
+/** Hashed IP (rotates daily) — used only for duplicate suppression, never stored raw. */
+function visitorHash(req: { ip?: string; socket: { remoteAddress?: string } }): string {
+  const ip = req.ip || req.socket.remoteAddress || 'unknown';
+  const day = new Date().toISOString().slice(0, 10);
+  return createHmac('sha256', env.JWT_SECRET).update(`${ip}|${day}`).digest('hex');
+}
+
+function toPublicAd(doc: any) {
+  const isDirect = doc.type === 'direct';
+  const publisherId = isDirect
+    ? ''
+    : normalizePublisherId(doc.adsensePublisherId) || getConfiguredPublisherId() || '';
+  return {
+    _id: String(doc._id),
+    title: doc.title,
+    type: doc.type,
+    slotId: doc.slotId,
+    imageUrl: isDirect ? safePublicUrl(doc.imageUrl) : '',
+    htmlCode: isDirect ? sanitizeCustomHtml(doc.htmlCode || '') : '',
+    targetUrl: isDirect ? safePublicUrl(doc.targetUrl) : '',
+    adsenseAdUnitId: isDirect ? '' : getAdUnitId(doc),
+    adsensePublisherId: publisherId,
+    priority: doc.priority,
+  };
+}
+
+// Public advertising configuration (exposes only non-secret publisher ID).
+router.get('/config', (_req, res) => {
+  const publisherId = getConfiguredPublisherId();
+  res.setHeader('Cache-Control', 'public, max-age=60');
+  res.json({
+    adsensePublisherId: publisherId,
+    adsenseEnabled: Boolean(publisherId),
+  });
+});
+
+// Public ad placement. Only properly configured, currently active campaigns are served.
 router.get('/:slotId', async (req, res, next) => {
   try {
     const { slotId } = req.params;
+    if (!(CAMPAIGN_SLOTS as readonly string[]).includes(slotId)) {
+      throw new AppError('Emplacement publicitaire inconnu', 400);
+    }
+
     const now = new Date();
+    const publisherId = getConfiguredPublisherId();
     const candidates = await Ad.find({
       slotId,
-      status: 'active',
+      status: { $in: ['active', 'scheduled'] },
       startDate: { $lte: now },
-      endDate: { $gte: now },
+      endDate: { $gt: now },
+      type: { $in: ['direct', 'adsense'] },
     })
       .sort({ priority: -1, createdAt: -1 })
-      .limit(5)
+      .limit(20)
       .lean();
 
-    let selected = null;
-    if (candidates.length > 0) {
-      // Weighted random pick using priority so high priority wins most often
-      const totalWeight = candidates.reduce((sum, ad) => sum + (ad.priority || 1), 0);
+    const eligible = candidates.filter((ad) => {
+      if (computeStatus(ad as any, now) !== 'active') return false;
+      if (ad.type === 'direct') return Boolean(safePublicUrl(ad.imageUrl) || (ad.htmlCode || '').trim());
+      if (ADSENSE_DISALLOWED_SLOTS.has(slotId)) return false;
+      const effectivePubId = normalizePublisherId(ad.adsensePublisherId) || publisherId;
+      return Boolean(effectivePubId && /^\d{6,}$/.test(getAdUnitId(ad)));
+    });
+
+    let selected: (typeof eligible)[number] | null = null;
+    if (eligible.length > 0) {
+      const totalWeight = eligible.reduce((sum, ad) => sum + (ad.priority || 1), 0);
       let roll = Math.random() * totalWeight;
-      for (const ad of candidates) {
+      for (const ad of eligible) {
         roll -= ad.priority || 1;
         if (roll <= 0) {
           selected = ad;
           break;
         }
       }
-      if (!selected) selected = candidates[0];
+      selected ||= eligible[0];
     }
 
+    res.setHeader('Cache-Control', 'no-store');
     res.json({
-      ad: selected,
-      adsensePublisherId:
-        env.ADSENSE_PUBLISHER_ID && env.ADSENSE_PUBLISHER_ID !== 'pub-0000000000000000'
-          ? env.ADSENSE_PUBLISHER_ID
-          : null,
+      ad: selected ? toPublicAd(selected) : null,
+      adsensePublisherId: publisherId,
+      adsenseEnabled: Boolean(publisherId),
     });
   } catch (err) {
     next(err);
   }
 });
 
-router.post('/:id/impression', async (req, res, next) => {
+async function trackEvent(type: 'impression' | 'click', req: any, res: any, next: any) {
   try {
-    await Ad.findByIdAndUpdate(req.params.id, { $inc: { impressions: 1 } });
+    if (!hasAdConsent(req)) {
+      throw new AppError('Consentement publicitaire requis', 403);
+    }
+    if (!isValidObjectId(req.params.id)) {
+      throw new AppError('Identifiant de campagne invalide', 400);
+    }
+
+    const campaign = await Ad.findById(req.params.id).lean();
+    if (!campaign || campaign.type !== 'direct' || computeStatus(campaign as any) !== 'active') {
+      throw new AppError('Campagne non disponible', 404);
+    }
+
+    const ipHash = visitorHash(req);
+    const windowMs = type === 'impression' ? 5 * 60 * 1000 : 3_000;
+    const since = new Date(Date.now() - windowMs);
+    const duplicate = await AdEvent.findOne({
+      campaignId: campaign._id,
+      type,
+      ipHash,
+      createdAt: { $gte: since },
+    })
+      .select('_id')
+      .lean();
+
+    if (duplicate) {
+      res.status(204).end();
+      return;
+    }
+
+    await AdEvent.create({
+      campaignId: new Types.ObjectId(String(campaign._id)),
+      type,
+      ipHash,
+    });
     res.status(204).end();
   } catch (err) {
     next(err);
   }
+}
+
+/** Records one legitimate, consented impression per campaign per visitor window. */
+router.post('/:id/impression', (req, res, next) => {
+  void trackEvent('impression', req, res, next);
 });
 
-router.post('/:id/click', async (req, res, next) => {
-  try {
-    await Ad.findByIdAndUpdate(req.params.id, { $inc: { clicks: 1 } });
-    res.status(204).end();
-  } catch (err) {
-    next(err);
-  }
+/** Records one legitimate, consented click per campaign per visitor window. */
+router.post('/:id/click', (req, res, next) => {
+  void trackEvent('click', req, res, next);
 });
 
 export default router;

@@ -1,11 +1,13 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
-import { Announcement, Organization, Category, CityRegion, Article, Ad, Subscriber, AdminUser, } from '../models/index.js';
+import { Announcement, Organization, Category, CityRegion, Article, Ad, AdEvent, Subscriber, AdminUser, } from '../models/index.js';
 import { requireAuth, requirePasswordChanged, requireRole } from '../middleware/auth.js';
 import { validateBody, slugify, AppError } from '../middleware/errorHandler.js';
 import { uploadMiddleware, csvUploadMiddleware, processAndSaveUpload } from '../middleware/upload.js';
-import { announcementInputSchema, bulkActionSchema, organizationInputSchema, categoryInputSchema, articleInputSchema, adInputSchema, } from '../validators/schemas.js';
+import { announcementInputSchema, bulkActionSchema, organizationInputSchema, categoryInputSchema, articleInputSchema, campaignInputSchema, campaignStatusSchema, } from '../validators/schemas.js';
 import { ANNOUNCEMENT_CSV_COLUMNS, announcementToCsvRow, parseCsv, toCsv } from '../services/csv.service.js';
+import { computeStatus, getAdUnitId, sanitizeCustomHtml, syncCampaignStatuses } from '../services/campaign.service.js';
+import { fetchOfficialAdSenseStats, getConfiguredPublisherId, normalizePublisherId } from '../services/adsense.service.js';
 const router = Router();
 router.use(requireAuth);
 router.use(requirePasswordChanged);
@@ -23,41 +25,84 @@ async function uniqueSlug(model, base, excludeId) {
         candidate = `${clean}-${suffix++}`;
     }
 }
-// Dashboard Stats
+// Dashboard Stats — advertising figures come from real AdEvent records only.
 router.get('/stats', async (_req, res, next) => {
     try {
-        const [totalAnnouncements, publishedCount, expiredCount, draftCount, viewsAgg, adsAgg, subscriberCount, articleCount, topAnnouncements, topAds,] = await Promise.all([
+        await syncCampaignStatuses();
+        const [totalAnnouncements, publishedCount, expiredCount, draftCount, viewsAgg, eventCounts, statusCounts, typeCounts, subscriberCount, articleCount, topAnnouncements, topAds,] = await Promise.all([
             Announcement.countDocuments(),
             Announcement.countDocuments({ status: 'published' }),
             Announcement.countDocuments({ status: 'expired' }),
             Announcement.countDocuments({ status: 'draft' }),
             Announcement.aggregate([{ $group: { _id: null, totalViews: { $sum: '$views' } } }]),
-            Ad.aggregate([
-                {
-                    $group: {
-                        _id: null,
-                        totalImpressions: { $sum: '$impressions' },
-                        totalClicks: { $sum: '$clicks' },
-                    },
-                },
-            ]),
+            AdEvent.aggregate([{ $group: { _id: '$type', count: { $sum: 1 } } }]),
+            Ad.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
+            Ad.aggregate([{ $group: { _id: '$type', count: { $sum: 1 } } }]),
             Subscriber.countDocuments({ active: true }),
             Article.countDocuments(),
             Announcement.find().select('title slug type views status createdAt').sort({ views: -1 }).limit(5).lean(),
-            Ad.find().select('title slotId impressions clicks status').sort({ clicks: -1 }).limit(5).lean(),
+            AdEvent.aggregate([
+                {
+                    $group: {
+                        _id: { campaignId: '$campaignId', type: '$type' },
+                        count: { $sum: 1 },
+                    },
+                },
+                {
+                    $group: {
+                        _id: '$_id.campaignId',
+                        impressions: {
+                            $sum: { $cond: [{ $eq: ['$_id.type', 'impression'] }, '$count', 0] },
+                        },
+                        clicks: { $sum: { $cond: [{ $eq: ['$_id.type', 'click'] }, '$count', 0] } },
+                    },
+                },
+                { $lookup: { from: 'ads', localField: '_id', foreignField: '_id', as: 'ad' } },
+                { $unwind: '$ad' },
+                { $match: { 'ad.type': 'direct' } },
+                {
+                    $project: {
+                        title: '$ad.title',
+                        slotId: '$ad.slotId',
+                        status: '$ad.status',
+                        impressions: 1,
+                        clicks: 1,
+                    },
+                },
+                { $sort: { clicks: -1 } },
+                { $limit: 5 },
+            ]),
         ]);
+        const countFor = (rows, key) => rows.find((row) => row._id === key)?.count ?? 0;
+        const totalAdImpressions = countFor(eventCounts, 'impression');
+        const totalAdClicks = countFor(eventCounts, 'click');
         res.json({
             totalAnnouncements,
             publishedCount,
             expiredCount,
             draftCount,
             totalViews: viewsAgg[0]?.totalViews ?? 0,
-            totalAdImpressions: adsAgg[0]?.totalImpressions ?? 0,
-            totalAdClicks: adsAgg[0]?.totalClicks ?? 0,
+            totalAdImpressions,
+            totalAdClicks,
+            activeCampaigns: countFor(statusCounts, 'active'),
+            pausedCampaigns: countFor(statusCounts, 'paused'),
+            expiredCampaigns: countFor(statusCounts, 'expired'),
+            scheduledCampaigns: countFor(statusCounts, 'scheduled'),
+            archivedCampaigns: countFor(statusCounts, 'archived'),
+            directCampaigns: countFor(typeCounts, 'direct'),
+            adsenseCampaigns: countFor(typeCounts, 'adsense'),
+            adsenseConfigured: Boolean(getConfiguredPublisherId()),
             subscriberCount,
             articleCount,
             topAnnouncements,
-            topAds,
+            topAds: topAds.map((ad) => ({
+                _id: String(ad._id),
+                title: ad.title,
+                slotId: ad.slotId,
+                status: ad.status,
+                impressions: ad.impressions,
+                clicks: ad.clicks,
+            })),
         });
     }
     catch (err) {
@@ -628,31 +673,177 @@ router.delete('/articles/:id', async (req, res, next) => {
         next(err);
     }
 });
-// Ads CRUD
+// Campaign CRUD — every mutation is restricted to administrators.
+function buildCampaignPayload(data) {
+    const now = new Date();
+    const isDirect = data.type === 'direct';
+    let status;
+    if (data.status === 'archived') {
+        status = 'archived';
+    }
+    else {
+        status = computeStatus({ status: data.status ?? 'scheduled', startDate: data.startDate, endDate: data.endDate }, now);
+    }
+    const unitId = isDirect ? '' : data.adsenseAdUnitId;
+    return {
+        slotId: data.slotId,
+        type: data.type,
+        title: data.name,
+        websiteUrl: data.websiteUrl,
+        imageUrl: isDirect ? data.imageUrl : '',
+        htmlCode: isDirect ? sanitizeCustomHtml(data.htmlCode) : '',
+        adsensePublisherId: isDirect
+            ? ''
+            : normalizePublisherId(data.adsensePublisherId) || getConfiguredPublisherId() || '',
+        adsenseAdUnitId: unitId,
+        adsenseSlotId: unitId,
+        targetUrl: isDirect ? data.targetUrl : '',
+        startDate: data.startDate,
+        endDate: data.endDate,
+        priority: data.priority,
+        status,
+        advertiserName: data.advertiserName,
+    };
+}
+function withComputedStatus(doc) {
+    if (!doc)
+        return doc;
+    const obj = typeof doc.toObject === 'function' ? doc.toObject() : { ...doc };
+    obj.status = computeStatus(obj);
+    obj.adsenseAdUnitId = getAdUnitId(obj);
+    if (obj.type === 'adsense')
+        obj.htmlCode = '';
+    return obj;
+}
+router.get('/ads/stats', async (_req, res, next) => {
+    try {
+        await syncCampaignStatuses();
+        const [events, statuses, types] = await Promise.all([
+            AdEvent.aggregate([
+                { $lookup: { from: 'ads', localField: 'campaignId', foreignField: '_id', as: 'ad' } },
+                { $unwind: '$ad' },
+                { $match: { 'ad.type': 'direct' } },
+                { $group: { _id: '$type', count: { $sum: 1 } } },
+            ]),
+            Ad.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
+            Ad.aggregate([{ $group: { _id: '$type', count: { $sum: 1 } } }]),
+        ]);
+        const count = (rows, key) => rows.find((r) => r._id === key)?.count ?? 0;
+        const impressions = count(events, 'impression');
+        const clicks = count(events, 'click');
+        res.json({
+            // Direct advertising only — AdSense figures never come from local events.
+            impressions,
+            clicks,
+            ctr: impressions > 0 ? Number(((clicks / impressions) * 100).toFixed(2)) : 0,
+            active: count(statuses, 'active'),
+            paused: count(statuses, 'paused'),
+            expired: count(statuses, 'expired'),
+            scheduled: count(statuses, 'scheduled'),
+            archived: count(statuses, 'archived'),
+            direct: count(types, 'direct'),
+            adsense: count(types, 'adsense'),
+            adsenseConfigured: Boolean(getConfiguredPublisherId()),
+            adsensePublisherId: getConfiguredPublisherId(),
+        });
+    }
+    catch (err) {
+        next(err);
+    }
+});
+// Official AdSense figures, only when server-side API access is configured.
+router.get('/ads/adsense-stats', requireRole('admin'), async (_req, res, next) => {
+    try {
+        res.json(await fetchOfficialAdSenseStats());
+    }
+    catch (err) {
+        next(err);
+    }
+});
 router.get('/ads', async (_req, res, next) => {
     try {
-        const items = await Ad.find().sort({ slotId: 1, priority: -1, createdAt: -1 }).lean();
-        res.json({ items });
+        await syncCampaignStatuses();
+        const [items, eventCounts] = await Promise.all([
+            Ad.find().sort({ slotId: 1, priority: -1, createdAt: -1 }).lean(),
+            AdEvent.aggregate([
+                { $group: { _id: { campaignId: '$campaignId', type: '$type' }, count: { $sum: 1 } } },
+                {
+                    $group: {
+                        _id: '$_id.campaignId',
+                        impressions: {
+                            $sum: { $cond: [{ $eq: ['$_id.type', 'impression'] }, '$count', 0] },
+                        },
+                        clicks: { $sum: { $cond: [{ $eq: ['$_id.type', 'click'] }, '$count', 0] } },
+                    },
+                },
+            ]),
+        ]);
+        const counts = new Map(eventCounts.map((row) => [String(row._id), { impressions: row.impressions, clicks: row.clicks }]));
+        res.json({
+            items: items.map((item) => ({
+                ...withComputedStatus(item),
+                impressions: counts.get(String(item._id))?.impressions ?? 0,
+                clicks: counts.get(String(item._id))?.clicks ?? 0,
+            })),
+        });
     }
     catch (err) {
         next(err);
     }
 });
-router.post('/ads', validateBody(adInputSchema), async (req, res, next) => {
+router.get('/ads/:id', async (req, res, next) => {
     try {
-        const created = await Ad.create(req.body);
-        res.status(201).json({ ad: created });
+        const doc = await Ad.findById(req.params.id).lean();
+        if (!doc)
+            throw new AppError('Campagne introuvable', 404);
+        res.json({ ad: withComputedStatus(doc) });
     }
     catch (err) {
         next(err);
     }
 });
-router.put('/ads/:id', validateBody(adInputSchema), async (req, res, next) => {
+router.post('/ads', requireRole('admin'), validateBody(campaignInputSchema), async (req, res, next) => {
     try {
-        const updated = await Ad.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        const created = await Ad.create({ ...buildCampaignPayload(req.body), createdBy: req.admin?.id });
+        res.status(201).json({ ad: withComputedStatus(created) });
+    }
+    catch (err) {
+        next(err);
+    }
+});
+router.put('/ads/:id', requireRole('admin'), validateBody(campaignInputSchema), async (req, res, next) => {
+    try {
+        const updated = await Ad.findByIdAndUpdate(req.params.id, { $set: buildCampaignPayload(req.body) }, { new: true, runValidators: true });
         if (!updated)
-            throw new AppError('Ad not found', 404);
-        res.json({ ad: updated });
+            throw new AppError('Campagne introuvable', 404);
+        res.json({ ad: withComputedStatus(updated) });
+    }
+    catch (err) {
+        next(err);
+    }
+});
+router.post('/ads/:id/status', requireRole('admin'), validateBody(campaignStatusSchema), async (req, res, next) => {
+    try {
+        const { action } = req.body;
+        const doc = await Ad.findById(req.params.id);
+        if (!doc)
+            throw new AppError('Campagne introuvable', 404);
+        const now = new Date();
+        if (action === 'pause') {
+            if (now > new Date(doc.endDate))
+                throw new AppError('Une campagne expirée ne peut pas être mise en pause', 400);
+            doc.status = 'paused';
+        }
+        else if (action === 'activate') {
+            if (now > new Date(doc.endDate))
+                throw new AppError('Une campagne expirée ne peut pas être activée', 400);
+            doc.status = now < new Date(doc.startDate) ? 'scheduled' : 'active';
+        }
+        else {
+            doc.status = 'archived';
+        }
+        await doc.save();
+        res.json({ ad: withComputedStatus(doc) });
     }
     catch (err) {
         next(err);
@@ -662,8 +853,10 @@ router.delete('/ads/:id', requireRole('admin'), async (req, res, next) => {
     try {
         const deleted = await Ad.findByIdAndDelete(req.params.id);
         if (!deleted)
-            throw new AppError('Ad not found', 404);
-        res.json({ message: 'Deleted' });
+            throw new AppError('Campagne introuvable', 404);
+        await AdEvent.deleteMany({ campaignId: deleted._id });
+        console.info(`[Campaigns] Admin ${req.admin?.email} deleted campaign ${deleted._id} (${deleted.title})`);
+        res.json({ message: 'Campagne supprimée' });
     }
     catch (err) {
         next(err);

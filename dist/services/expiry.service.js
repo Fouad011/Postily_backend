@@ -1,5 +1,6 @@
 import cron from 'node-cron';
 import { Announcement } from '../models/index.js';
+import { syncCampaignStatuses } from './campaign.service.js';
 export async function expirePastDeadlines() {
     const now = new Date();
     const result = await Announcement.updateMany({
@@ -26,6 +27,19 @@ export function startExpiryCron() {
         }
         catch (err) {
             console.error('[Expiry] Cron run failed:', err);
+        }
+    });
+    // Ad campaigns are checked every minute so scheduled ads start and expired
+    // ads stop close to their configured dates.
+    syncCampaignStatuses()
+        .then(() => console.log('[Campaigns] Initial schedule synchronisation done.'))
+        .catch((err) => console.error('[Campaigns] Initial synchronisation failed:', err));
+    cron.schedule('* * * * *', async () => {
+        try {
+            await syncCampaignStatuses();
+        }
+        catch (err) {
+            console.error('[Campaigns] Schedule synchronisation failed:', err);
         }
     });
 }

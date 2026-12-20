@@ -1,18 +1,26 @@
 import mongoose, { Document } from 'mongoose';
-export type AdSlotId = 'top-leaderboard' | 'sidebar-top' | 'sidebar-sticky' | 'in-feed' | 'article-p2' | 'article-p5' | 'below-infobox' | 'before-apply' | 'footer-banner' | 'mobile-sticky';
+export type AdSlotId = 'top-leaderboard' | 'header' | 'sidebar-top' | 'sidebar-sticky' | 'in-feed' | 'article-p2' | 'article-p5' | 'below-infobox' | 'before-apply' | 'footer-banner' | 'bottom-banner' | 'mobile-sticky';
+export type CampaignType = 'direct' | 'adsense';
+export type CampaignStatus = 'scheduled' | 'active' | 'paused' | 'expired' | 'archived';
 export interface IAd extends Document {
     slotId: AdSlotId;
+    type: CampaignType;
     title: string;
+    websiteUrl?: string;
     imageUrl?: string;
     htmlCode?: string;
+    adsensePublisherId?: string;
+    /** Canonical AdSense ad-unit ID (data-ad-slot). */
+    adsenseAdUnitId?: string;
+    /** Legacy field kept for documents created before the campaign type existed. */
+    adsenseSlotId?: string;
     targetUrl?: string;
     startDate: Date;
     endDate: Date;
     priority: number;
-    status: 'active' | 'paused' | 'archived';
-    impressions: number;
-    clicks: number;
+    status: CampaignStatus;
     advertiserName?: string;
+    createdBy?: string;
     createdAt: Date;
     updatedAt: Date;
 }

@@ -8,12 +8,18 @@ export class AppError extends Error {
         this.statusCode = statusCode;
     }
 }
+function firstZodMessage(error) {
+    const first = error.issues[0];
+    if (!first)
+        return 'Validation failed';
+    return first.message || 'Validation failed';
+}
 export function validateBody(schema) {
     return (req, res, next) => {
         const result = schema.safeParse(req.body);
         if (!result.success) {
             res.status(400).json({
-                error: 'Validation failed',
+                error: firstZodMessage(result.error),
                 details: result.error.flatten().fieldErrors,
             });
             return;
