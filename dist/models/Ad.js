@@ -15,7 +15,7 @@ const SLOT_VALUES = [
 ];
 const AdSchema = new Schema({
     slotId: { type: String, enum: SLOT_VALUES, required: true },
-    type: { type: String, enum: ['direct', 'adsense'], required: true, default: 'direct' },
+    type: { type: String, enum: ['direct', 'adsense', 'adsterra'], required: true, default: 'direct' },
     title: { type: String, required: true, trim: true, maxlength: 160 },
     websiteUrl: { type: String, default: '' },
     imageUrl: { type: String, default: '' },
@@ -23,6 +23,7 @@ const AdSchema = new Schema({
     adsensePublisherId: { type: String, trim: true, default: '' },
     adsenseAdUnitId: { type: String, trim: true, default: '' },
     adsenseSlotId: { type: String, trim: true, default: '' },
+    adsterraCode: { type: String, trim: true, default: '' },
     targetUrl: { type: String, default: '' },
     startDate: { type: Date, required: true },
     endDate: { type: Date, required: true },

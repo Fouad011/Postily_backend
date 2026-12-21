@@ -729,6 +729,8 @@ router.delete('/articles/:id', async (req, res, next) => {
 function buildCampaignPayload(data: any) {
   const now = new Date();
   const isDirect = data.type === 'direct';
+  const isAdSense = data.type === 'adsense';
+  const isAdsterra = data.type === 'adsterra';
   let status: string;
   if (data.status === 'archived') {
     status = 'archived';
@@ -739,7 +741,7 @@ function buildCampaignPayload(data: any) {
     );
   }
 
-  const unitId = isDirect ? '' : data.adsenseAdUnitId;
+  const unitId = isAdSense ? data.adsenseAdUnitId : '';
   return {
     slotId: data.slotId,
     type: data.type,
@@ -747,11 +749,12 @@ function buildCampaignPayload(data: any) {
     websiteUrl: data.websiteUrl,
     imageUrl: isDirect ? data.imageUrl : '',
     htmlCode: isDirect ? sanitizeCustomHtml(data.htmlCode) : '',
-    adsensePublisherId: isDirect
-      ? ''
-      : normalizePublisherId(data.adsensePublisherId) || getConfiguredPublisherId() || '',
+    adsensePublisherId: isAdSense
+      ? normalizePublisherId(data.adsensePublisherId) || getConfiguredPublisherId() || ''
+      : '',
     adsenseAdUnitId: unitId,
     adsenseSlotId: unitId,
+    adsterraCode: isAdsterra ? String(data.adsterraCode || '').trim() : '',
     targetUrl: isDirect ? data.targetUrl : '',
     startDate: data.startDate,
     endDate: data.endDate,
@@ -766,7 +769,8 @@ function withComputedStatus(doc: any) {
   const obj = typeof doc.toObject === 'function' ? doc.toObject() : { ...doc };
   obj.status = computeStatus(obj as any);
   obj.adsenseAdUnitId = getAdUnitId(obj);
-  if (obj.type === 'adsense') obj.htmlCode = '';
+  if (obj.type === 'adsense') { obj.htmlCode = ''; obj.adsterraCode = ''; }
+  if (obj.type === 'adsterra') { obj.htmlCode = ''; obj.imageUrl = ''; obj.targetUrl = ''; }
   return obj;
 }
 
@@ -800,6 +804,7 @@ router.get('/ads/stats', async (_req, res, next) => {
       archived: count(statuses as any, 'archived'),
       direct: count(types as any, 'direct'),
       adsense: count(types as any, 'adsense'),
+      adsterra: count(types as any, 'adsterra'),
       adsenseConfigured: Boolean(getConfiguredPublisherId()),
       adsensePublisherId: getConfiguredPublisherId(),
     });

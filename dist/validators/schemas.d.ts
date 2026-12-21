@@ -390,13 +390,14 @@ export declare const articleInputSchema: z.ZodObject<{
 }>;
 export declare const campaignInputSchema: z.ZodEffects<z.ZodObject<{
     name: z.ZodString;
-    type: z.ZodEnum<["direct", "adsense"]>;
+    type: z.ZodEnum<["direct", "adsense", "adsterra"]>;
     slotId: z.ZodEnum<["top-leaderboard", "header", "sidebar-top", "sidebar-sticky", "in-feed", "article-p2", "article-p5", "below-infobox", "before-apply", "footer-banner", "bottom-banner", "mobile-sticky"]>;
     websiteUrl: z.ZodDefault<z.ZodOptional<z.ZodEffects<z.ZodString, string, string>>>;
     imageUrl: z.ZodDefault<z.ZodOptional<z.ZodEffects<z.ZodString, string, string>>>;
     htmlCode: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     adsenseAdUnitId: z.ZodDefault<z.ZodOptional<z.ZodEffects<z.ZodString, string, string>>>;
     adsensePublisherId: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+    adsterraCode: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     targetUrl: z.ZodDefault<z.ZodOptional<z.ZodEffects<z.ZodString, string, string>>>;
     startDate: z.ZodEffects<z.ZodDate, Date, unknown>;
     endDate: z.ZodEffects<z.ZodDate, Date, unknown>;
@@ -404,7 +405,7 @@ export declare const campaignInputSchema: z.ZodEffects<z.ZodObject<{
     status: z.ZodOptional<z.ZodEnum<["scheduled", "active", "paused", "expired", "archived"]>>;
     advertiserName: z.ZodDefault<z.ZodOptional<z.ZodString>>;
 }, "strip", z.ZodTypeAny, {
-    type: "direct" | "adsense";
+    type: "direct" | "adsense" | "adsterra";
     name: string;
     slotId: "top-leaderboard" | "header" | "sidebar-top" | "sidebar-sticky" | "in-feed" | "article-p2" | "article-p5" | "below-infobox" | "before-apply" | "footer-banner" | "bottom-banner" | "mobile-sticky";
     websiteUrl: string;
@@ -412,6 +413,7 @@ export declare const campaignInputSchema: z.ZodEffects<z.ZodObject<{
     htmlCode: string;
     adsensePublisherId: string;
     adsenseAdUnitId: string;
+    adsterraCode: string;
     targetUrl: string;
     startDate: Date;
     endDate: Date;
@@ -419,7 +421,7 @@ export declare const campaignInputSchema: z.ZodEffects<z.ZodObject<{
     advertiserName: string;
     status?: "expired" | "scheduled" | "active" | "paused" | "archived" | undefined;
 }, {
-    type: "direct" | "adsense";
+    type: "direct" | "adsense" | "adsterra";
     name: string;
     slotId: "top-leaderboard" | "header" | "sidebar-top" | "sidebar-sticky" | "in-feed" | "article-p2" | "article-p5" | "below-infobox" | "before-apply" | "footer-banner" | "bottom-banner" | "mobile-sticky";
     status?: "expired" | "scheduled" | "active" | "paused" | "archived" | undefined;
@@ -428,13 +430,14 @@ export declare const campaignInputSchema: z.ZodEffects<z.ZodObject<{
     htmlCode?: string | undefined;
     adsensePublisherId?: string | undefined;
     adsenseAdUnitId?: string | undefined;
+    adsterraCode?: string | undefined;
     targetUrl?: string | undefined;
     startDate?: unknown;
     endDate?: unknown;
     priority?: number | undefined;
     advertiserName?: string | undefined;
 }>, {
-    type: "direct" | "adsense";
+    type: "direct" | "adsense" | "adsterra";
     name: string;
     slotId: "top-leaderboard" | "header" | "sidebar-top" | "sidebar-sticky" | "in-feed" | "article-p2" | "article-p5" | "below-infobox" | "before-apply" | "footer-banner" | "bottom-banner" | "mobile-sticky";
     websiteUrl: string;
@@ -442,6 +445,7 @@ export declare const campaignInputSchema: z.ZodEffects<z.ZodObject<{
     htmlCode: string;
     adsensePublisherId: string;
     adsenseAdUnitId: string;
+    adsterraCode: string;
     targetUrl: string;
     startDate: Date;
     endDate: Date;
@@ -449,7 +453,7 @@ export declare const campaignInputSchema: z.ZodEffects<z.ZodObject<{
     advertiserName: string;
     status?: "expired" | "scheduled" | "active" | "paused" | "archived" | undefined;
 }, {
-    type: "direct" | "adsense";
+    type: "direct" | "adsense" | "adsterra";
     name: string;
     slotId: "top-leaderboard" | "header" | "sidebar-top" | "sidebar-sticky" | "in-feed" | "article-p2" | "article-p5" | "below-infobox" | "before-apply" | "footer-banner" | "bottom-banner" | "mobile-sticky";
     status?: "expired" | "scheduled" | "active" | "paused" | "archived" | undefined;
@@ -458,6 +462,7 @@ export declare const campaignInputSchema: z.ZodEffects<z.ZodObject<{
     htmlCode?: string | undefined;
     adsensePublisherId?: string | undefined;
     adsenseAdUnitId?: string | undefined;
+    adsterraCode?: string | undefined;
     targetUrl?: string | undefined;
     startDate?: unknown;
     endDate?: unknown;
@@ -474,13 +479,14 @@ export declare const campaignStatusSchema: z.ZodObject<{
 /** @deprecated Use campaignInputSchema. Kept for older internal callers. */
 export declare const adInputSchema: z.ZodEffects<z.ZodObject<{
     name: z.ZodString;
-    type: z.ZodEnum<["direct", "adsense"]>;
+    type: z.ZodEnum<["direct", "adsense", "adsterra"]>;
     slotId: z.ZodEnum<["top-leaderboard", "header", "sidebar-top", "sidebar-sticky", "in-feed", "article-p2", "article-p5", "below-infobox", "before-apply", "footer-banner", "bottom-banner", "mobile-sticky"]>;
     websiteUrl: z.ZodDefault<z.ZodOptional<z.ZodEffects<z.ZodString, string, string>>>;
     imageUrl: z.ZodDefault<z.ZodOptional<z.ZodEffects<z.ZodString, string, string>>>;
     htmlCode: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     adsenseAdUnitId: z.ZodDefault<z.ZodOptional<z.ZodEffects<z.ZodString, string, string>>>;
     adsensePublisherId: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+    adsterraCode: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     targetUrl: z.ZodDefault<z.ZodOptional<z.ZodEffects<z.ZodString, string, string>>>;
     startDate: z.ZodEffects<z.ZodDate, Date, unknown>;
     endDate: z.ZodEffects<z.ZodDate, Date, unknown>;
@@ -488,7 +494,7 @@ export declare const adInputSchema: z.ZodEffects<z.ZodObject<{
     status: z.ZodOptional<z.ZodEnum<["scheduled", "active", "paused", "expired", "archived"]>>;
     advertiserName: z.ZodDefault<z.ZodOptional<z.ZodString>>;
 }, "strip", z.ZodTypeAny, {
-    type: "direct" | "adsense";
+    type: "direct" | "adsense" | "adsterra";
     name: string;
     slotId: "top-leaderboard" | "header" | "sidebar-top" | "sidebar-sticky" | "in-feed" | "article-p2" | "article-p5" | "below-infobox" | "before-apply" | "footer-banner" | "bottom-banner" | "mobile-sticky";
     websiteUrl: string;
@@ -496,6 +502,7 @@ export declare const adInputSchema: z.ZodEffects<z.ZodObject<{
     htmlCode: string;
     adsensePublisherId: string;
     adsenseAdUnitId: string;
+    adsterraCode: string;
     targetUrl: string;
     startDate: Date;
     endDate: Date;
@@ -503,7 +510,7 @@ export declare const adInputSchema: z.ZodEffects<z.ZodObject<{
     advertiserName: string;
     status?: "expired" | "scheduled" | "active" | "paused" | "archived" | undefined;
 }, {
-    type: "direct" | "adsense";
+    type: "direct" | "adsense" | "adsterra";
     name: string;
     slotId: "top-leaderboard" | "header" | "sidebar-top" | "sidebar-sticky" | "in-feed" | "article-p2" | "article-p5" | "below-infobox" | "before-apply" | "footer-banner" | "bottom-banner" | "mobile-sticky";
     status?: "expired" | "scheduled" | "active" | "paused" | "archived" | undefined;
@@ -512,13 +519,14 @@ export declare const adInputSchema: z.ZodEffects<z.ZodObject<{
     htmlCode?: string | undefined;
     adsensePublisherId?: string | undefined;
     adsenseAdUnitId?: string | undefined;
+    adsterraCode?: string | undefined;
     targetUrl?: string | undefined;
     startDate?: unknown;
     endDate?: unknown;
     priority?: number | undefined;
     advertiserName?: string | undefined;
 }>, {
-    type: "direct" | "adsense";
+    type: "direct" | "adsense" | "adsterra";
     name: string;
     slotId: "top-leaderboard" | "header" | "sidebar-top" | "sidebar-sticky" | "in-feed" | "article-p2" | "article-p5" | "below-infobox" | "before-apply" | "footer-banner" | "bottom-banner" | "mobile-sticky";
     websiteUrl: string;
@@ -526,6 +534,7 @@ export declare const adInputSchema: z.ZodEffects<z.ZodObject<{
     htmlCode: string;
     adsensePublisherId: string;
     adsenseAdUnitId: string;
+    adsterraCode: string;
     targetUrl: string;
     startDate: Date;
     endDate: Date;
@@ -533,7 +542,7 @@ export declare const adInputSchema: z.ZodEffects<z.ZodObject<{
     advertiserName: string;
     status?: "expired" | "scheduled" | "active" | "paused" | "archived" | undefined;
 }, {
-    type: "direct" | "adsense";
+    type: "direct" | "adsense" | "adsterra";
     name: string;
     slotId: "top-leaderboard" | "header" | "sidebar-top" | "sidebar-sticky" | "in-feed" | "article-p2" | "article-p5" | "below-infobox" | "before-apply" | "footer-banner" | "bottom-banner" | "mobile-sticky";
     status?: "expired" | "scheduled" | "active" | "paused" | "archived" | undefined;
@@ -542,6 +551,7 @@ export declare const adInputSchema: z.ZodEffects<z.ZodObject<{
     htmlCode?: string | undefined;
     adsensePublisherId?: string | undefined;
     adsenseAdUnitId?: string | undefined;
+    adsterraCode?: string | undefined;
     targetUrl?: string | undefined;
     startDate?: unknown;
     endDate?: unknown;

@@ -14,7 +14,7 @@ export type AdSlotId =
   | 'bottom-banner'
   | 'mobile-sticky';
 
-export type CampaignType = 'direct' | 'adsense';
+export type CampaignType = 'direct' | 'adsense' | 'adsterra';
 export type CampaignStatus = 'scheduled' | 'active' | 'paused' | 'expired' | 'archived';
 
 export interface IAd extends Document {
@@ -29,6 +29,7 @@ export interface IAd extends Document {
   adsenseAdUnitId?: string;
   /** Legacy field kept for documents created before the campaign type existed. */
   adsenseSlotId?: string;
+  adsterraCode?: string;
   targetUrl?: string;
   startDate: Date;
   endDate: Date;
@@ -58,7 +59,7 @@ const SLOT_VALUES: AdSlotId[] = [
 const AdSchema = new Schema<IAd>(
   {
     slotId: { type: String, enum: SLOT_VALUES, required: true },
-    type: { type: String, enum: ['direct', 'adsense'], required: true, default: 'direct' },
+    type: { type: String, enum: ['direct', 'adsense', 'adsterra'], required: true, default: 'direct' },
     title: { type: String, required: true, trim: true, maxlength: 160 },
     websiteUrl: { type: String, default: '' },
     imageUrl: { type: String, default: '' },
@@ -66,6 +67,7 @@ const AdSchema = new Schema<IAd>(
     adsensePublisherId: { type: String, trim: true, default: '' },
     adsenseAdUnitId: { type: String, trim: true, default: '' },
     adsenseSlotId: { type: String, trim: true, default: '' },
+    adsterraCode: { type: String, trim: true, default: '' },
     targetUrl: { type: String, default: '' },
     startDate: { type: Date, required: true },
     endDate: { type: Date, required: true },

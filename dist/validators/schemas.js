@@ -122,7 +122,7 @@ const campaignEndDate = z.preprocess((value) => {
 export const campaignInputSchema = z
     .object({
     name: z.string().trim().min(2, 'Le nom doit contenir au moins 2 caractères').max(160),
-    type: z.enum(['direct', 'adsense']),
+    type: z.enum(['direct', 'adsense', 'adsterra']),
     slotId: z.enum(CAMPAIGN_SLOTS),
     websiteUrl: campaignUrl.optional().default(''),
     imageUrl: campaignUrl.optional().default(''),
@@ -137,6 +137,7 @@ export const campaignInputSchema = z
         .optional()
         .default(''),
     adsensePublisherId: z.string().trim().max(64).optional().default(''),
+    adsterraCode: z.string().trim().max(20000).optional().default(''),
     targetUrl: campaignUrl.optional().default(''),
     startDate: campaignStartDate,
     endDate: campaignEndDate,
@@ -178,7 +179,7 @@ export const campaignInputSchema = z
             });
         }
     }
-    else {
+    else if (value.type === 'adsense') {
         if (!/^\d{6,}$/.test(value.adsenseAdUnitId)) {
             ctx.addIssue({
                 code: z.ZodIssueCode.custom,
@@ -205,6 +206,29 @@ export const campaignInputSchema = z
                 code: z.ZodIssueCode.custom,
                 path: ['slotId'],
                 message: 'Google AdSense n’est pas autorisé dans cet emplacement',
+            });
+        }
+        if (value.adsterraCode.trim()) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ['adsterraCode'],
+                message: 'Le code Adsterra ne peut pas être utilisé dans une campagne AdSense',
+            });
+        }
+    }
+    else {
+        if (!value.adsterraCode.trim()) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ['adsterraCode'],
+                message: 'Le code Adsterra est requis',
+            });
+        }
+        if (value.htmlCode.trim() || value.imageUrl || value.targetUrl || value.adsenseAdUnitId) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ['adsterraCode'],
+                message: 'Une campagne Adsterra ne doit contenir ni HTML direct, ni image, ni URL, ni ID AdSense',
             });
         }
     }

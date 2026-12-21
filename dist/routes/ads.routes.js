@@ -33,9 +33,11 @@ function visitorHash(req) {
 }
 function toPublicAd(doc) {
     const isDirect = doc.type === 'direct';
-    const publisherId = isDirect
-        ? ''
-        : normalizePublisherId(doc.adsensePublisherId) || getConfiguredPublisherId() || '';
+    const isAdSense = doc.type === 'adsense';
+    const isAdsterra = doc.type === 'adsterra';
+    const publisherId = isAdSense
+        ? normalizePublisherId(doc.adsensePublisherId) || getConfiguredPublisherId() || ''
+        : '';
     return {
         _id: String(doc._id),
         title: doc.title,
@@ -44,8 +46,9 @@ function toPublicAd(doc) {
         imageUrl: isDirect ? safePublicUrl(doc.imageUrl) : '',
         htmlCode: isDirect ? sanitizeCustomHtml(doc.htmlCode || '') : '',
         targetUrl: isDirect ? safePublicUrl(doc.targetUrl) : '',
-        adsenseAdUnitId: isDirect ? '' : getAdUnitId(doc),
+        adsenseAdUnitId: isAdSense ? getAdUnitId(doc) : '',
         adsensePublisherId: publisherId,
+        adsterraCode: isAdsterra ? String(doc.adsterraCode || '').trim() : '',
         priority: doc.priority,
     };
 }
@@ -72,7 +75,7 @@ router.get('/:slotId', async (req, res, next) => {
             status: { $in: ['active', 'scheduled'] },
             startDate: { $lte: now },
             endDate: { $gt: now },
-            type: { $in: ['direct', 'adsense'] },
+            type: { $in: ['direct', 'adsense', 'adsterra'] },
         })
             .sort({ priority: -1, createdAt: -1 })
             .limit(20)
@@ -82,6 +85,8 @@ router.get('/:slotId', async (req, res, next) => {
                 return false;
             if (ad.type === 'direct')
                 return Boolean(safePublicUrl(ad.imageUrl) || (ad.htmlCode || '').trim());
+            if (ad.type === 'adsterra')
+                return Boolean((ad.adsterraCode || '').trim());
             if (ADSENSE_DISALLOWED_SLOTS.has(slotId))
                 return false;
             const effectivePubId = normalizePublisherId(ad.adsensePublisherId) || publisherId;

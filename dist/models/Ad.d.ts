@@ -1,6 +1,6 @@
 import mongoose, { Document } from 'mongoose';
 export type AdSlotId = 'top-leaderboard' | 'header' | 'sidebar-top' | 'sidebar-sticky' | 'in-feed' | 'article-p2' | 'article-p5' | 'below-infobox' | 'before-apply' | 'footer-banner' | 'bottom-banner' | 'mobile-sticky';
-export type CampaignType = 'direct' | 'adsense';
+export type CampaignType = 'direct' | 'adsense' | 'adsterra';
 export type CampaignStatus = 'scheduled' | 'active' | 'paused' | 'expired' | 'archived';
 export interface IAd extends Document {
     slotId: AdSlotId;
@@ -14,6 +14,7 @@ export interface IAd extends Document {
     adsenseAdUnitId?: string;
     /** Legacy field kept for documents created before the campaign type existed. */
     adsenseSlotId?: string;
+    adsterraCode?: string;
     targetUrl?: string;
     startDate: Date;
     endDate: Date;
