@@ -5,6 +5,7 @@ export const ANNOUNCEMENT_CSV_COLUMNS = [
     'slug',
     'type',
     'organization',
+    'organization_ar',
     'organization_slug',
     'cityRegion',
     'cityRegion_slug',
@@ -126,6 +127,16 @@ function refName(ref) {
         return String(r.cityName.fr || '');
     return '';
 }
+function refNameAr(ref) {
+    const r = ref;
+    if (!r || typeof r !== 'object')
+        return '';
+    if (r.name && typeof r.name === 'object')
+        return String(r.name.ar || r.name.fr || '');
+    if (r.cityName && typeof r.cityName === 'object')
+        return String(r.cityName.fr || '');
+    return '';
+}
 function refSlug(ref) {
     const r = ref;
     if (!r || typeof r !== 'object')
@@ -140,6 +151,7 @@ export function announcementToCsvRow(doc) {
         slug: doc.slug || '',
         type: doc.type || '',
         organization: refName(doc.organization),
+        organization_ar: refNameAr(doc.organization),
         organization_slug: refSlug(doc.organization),
         cityRegion: refName(doc.cityRegion),
         cityRegion_slug: refSlug(doc.cityRegion),

@@ -27,6 +27,7 @@ import { ANNOUNCEMENT_CSV_COLUMNS, announcementToCsvRow, parseCsv, toCsv } from 
 import { computeStatus, getAdUnitId, sanitizeCustomHtml, syncCampaignStatuses } from '../services/campaign.service.js';
 import { fetchOfficialAdSenseStats, getConfiguredPublisherId, normalizePublisherId } from '../services/adsense.service.js';
 import { DIPLOMA_LEVELS, normalizeAnnouncementRefs, normalizeSelectItem } from '../utils/normalize.js';
+import { getOverview, getDayDetail, getAnnouncementOverview, getAnnouncementDayDetail } from '../services/dashboard.service.js';
 
 const router = Router();
 router.use(requireAuth);
@@ -48,6 +49,44 @@ async function uniqueSlug(
     candidate = `${clean}-${suffix++}`;
   }
 }
+
+router.get('/dashboard/overview', async (req, res, next) => {
+  try {
+    const data = await getOverview(req.query as Record<string, unknown>);
+    res.json(data);
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/dashboard/day-detail', async (req, res, next) => {
+  try {
+    const date = String(req.query.date || '');
+    const data = await getDayDetail(date);
+    res.json(data);
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/dashboard/announcement/:id/overview', async (req, res, next) => {
+  try {
+    const data = await getAnnouncementOverview(req.params.id, req.query as Record<string, unknown>);
+    if (!data) throw new AppError('Annonce introuvable', 404);
+    res.json(data);
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/dashboard/announcement/:id/day-detail', async (req, res, next) => {
+  try {
+    const data = await getAnnouncementDayDetail(req.params.id, String(req.query.date || ''));
+    res.json(data);
+  } catch (err) {
+    next(err);
+  }
+});
 
 // Dashboard Stats — advertising figures come from real AdEvent records only.
 router.get('/stats', async (_req, res, next) => {
@@ -96,12 +135,13 @@ router.get('/stats', async (_req, res, next) => {
         },
         { $lookup: { from: 'ads', localField: '_id', foreignField: '_id', as: 'ad' } },
         { $unwind: '$ad' },
-        { $match: { 'ad.type': 'direct' } },
+        { $match: { 'ad.type': { $in: ['direct', 'adsterra'] } } },
         {
           $project: {
             title: '$ad.title',
             slotId: '$ad.slotId',
             status: '$ad.status',
+            type: '$ad.type',
             impressions: 1,
             clicks: 1,
           },
@@ -790,7 +830,7 @@ router.get('/ads/stats', async (_req, res, next) => {
       AdEvent.aggregate([
         { $lookup: { from: 'ads', localField: 'campaignId', foreignField: '_id', as: 'ad' } },
         { $unwind: '$ad' },
-        { $match: { 'ad.type': 'direct' } },
+        { $match: { 'ad.type': { $in: ['direct', 'adsterra'] } } },
         { $group: { _id: '$type', count: { $sum: 1 } } },
       ]),
       Ad.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
@@ -802,7 +842,7 @@ router.get('/ads/stats', async (_req, res, next) => {
     const clicks = count(events as any, 'click');
 
     res.json({
-      // Direct advertising only — AdSense figures never come from local events.
+      // Locally tracked (direct/adsterra) only — AdSense figures never come from local events.
       impressions,
       clicks,
       ctr: impressions > 0 ? Number(((clicks / impressions) * 100).toFixed(2)) : 0,

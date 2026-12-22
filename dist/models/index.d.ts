@@ -7,3 +7,4 @@ export * from './Ad.js';
 export * from './AdEvent.js';
 export * from './Subscriber.js';
 export * from './AdminUser.js';
+export * from './AnalyticsEvent.js';

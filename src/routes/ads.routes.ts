@@ -136,7 +136,8 @@ async function trackEvent(type: 'impression' | 'click', req: any, res: any, next
     }
 
     const campaign = await Ad.findById(req.params.id).lean();
-    if (!campaign || campaign.type !== 'direct' || computeStatus(campaign as any) !== 'active') {
+    // Only locally measurable campaigns (direct/adsterra). AdSense stats come from Google API.
+    if (!campaign || !['direct', 'adsterra'].includes(String(campaign.type)) || computeStatus(campaign as any) !== 'active') {
       throw new AppError('Campagne non disponible', 404);
     }
 

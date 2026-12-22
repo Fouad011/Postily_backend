@@ -73,21 +73,31 @@ async function uniqueSlug(model, base) {
     return candidate;
 }
 const norm = (v) => (v || '').trim().toLowerCase();
-async function resolveOrg(name, slugHint) {
+async function applyArabicOrgName(org, nameAr) {
+    const ar = (nameAr || '').trim();
+    if (!ar || !org?._id || (org.name?.ar && org.name.ar !== org.name?.fr))
+        return;
+    await Organization.updateOne({ _id: org._id }, { $set: { 'name.ar': ar } });
+}
+async function resolveOrg(name, slugHint, nameAr) {
     const cleanName = (name || '').trim();
     const cleanSlug = (slugHint || '').trim();
     if (cleanSlug) {
         const bySlug = await Organization.findOne({ slug: cleanSlug });
-        if (bySlug)
+        if (bySlug) {
+            await applyArabicOrgName(bySlug, nameAr);
             return bySlug._id;
+        }
     }
     if (cleanName) {
         const all = await Organization.find().select('name slug').lean();
         const low = norm(cleanName);
         const match = all.find((o) => { const fr = norm(o.name?.fr || ''); const ar = norm(o.name?.ar || ''); return fr === low || ar === low || (low.length > 4 && (fr.includes(low) || low.includes(fr))); });
-        if (match)
+        if (match) {
+            await applyArabicOrgName(match, nameAr);
             return match._id;
-        const created = await Organization.create({ name: { fr: cleanName, ar: cleanName }, slug: await uniqueSlug(Organization, cleanSlug || cleanName), type: 'public_office', logo: '', website: '', description: { fr: '', ar: '' }, city: '', featured: false });
+        }
+        const created = await Organization.create({ name: { fr: cleanName, ar: (nameAr || '').trim() || cleanName }, slug: await uniqueSlug(Organization, cleanSlug || cleanName), type: 'public_office', logo: '', website: '', description: { fr: '', ar: '' }, city: '', featured: false });
         return created._id;
     }
     return null;
@@ -152,7 +162,7 @@ async function main() {
                 skipped++;
                 continue;
             }
-            const orgId = await resolveOrg(row.organization || '', row.organization_slug || '');
+            const orgId = await resolveOrg(row.organization || '', row.organization_slug || '', row.organization_ar || '');
             const cityId = await resolveCity(row.cityRegion || '', row.cityRegion_slug || '');
             const sectorId = await resolveCategory(row.sector || '', row.sector_slug || '');
             if (!orgId || !cityId || !sectorId) {
@@ -180,6 +190,9 @@ async function main() {
                 featured: ['1', 'true', 'yes', 'oui'].includes((row.featured || '').toLowerCase()),
                 tags: (row.tags || '').split(/[|;,]/).map(t => t.trim()).filter(Boolean),
             };
+            const rowSlug = (row.slug || '').trim();
+            if (rowSlug)
+                payload.slug = rowSlug;
             const existingId = (row.id || '').trim();
             if (existingId && /^[a-fA-F0-9]{24}$/.test(existingId)) {
                 const u = await Announcement.findByIdAndUpdate(existingId, { $set: payload }, { new: true });

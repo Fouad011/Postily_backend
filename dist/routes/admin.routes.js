@@ -8,6 +8,8 @@ import { announcementInputSchema, bulkActionSchema, organizationInputSchema, cat
 import { ANNOUNCEMENT_CSV_COLUMNS, announcementToCsvRow, parseCsv, toCsv } from '../services/csv.service.js';
 import { computeStatus, getAdUnitId, sanitizeCustomHtml, syncCampaignStatuses } from '../services/campaign.service.js';
 import { fetchOfficialAdSenseStats, getConfiguredPublisherId, normalizePublisherId } from '../services/adsense.service.js';
+import { DIPLOMA_LEVELS, normalizeAnnouncementRefs, normalizeSelectItem } from '../utils/normalize.js';
+import { getOverview, getDayDetail, getAnnouncementOverview, getAnnouncementDayDetail } from '../services/dashboard.service.js';
 const router = Router();
 router.use(requireAuth);
 router.use(requirePasswordChanged);
@@ -25,6 +27,45 @@ async function uniqueSlug(model, base, excludeId) {
         candidate = `${clean}-${suffix++}`;
     }
 }
+router.get('/dashboard/overview', async (req, res, next) => {
+    try {
+        const data = await getOverview(req.query);
+        res.json(data);
+    }
+    catch (err) {
+        next(err);
+    }
+});
+router.get('/dashboard/day-detail', async (req, res, next) => {
+    try {
+        const date = String(req.query.date || '');
+        const data = await getDayDetail(date);
+        res.json(data);
+    }
+    catch (err) {
+        next(err);
+    }
+});
+router.get('/dashboard/announcement/:id/overview', async (req, res, next) => {
+    try {
+        const data = await getAnnouncementOverview(req.params.id, req.query);
+        if (!data)
+            throw new AppError('Annonce introuvable', 404);
+        res.json(data);
+    }
+    catch (err) {
+        next(err);
+    }
+});
+router.get('/dashboard/announcement/:id/day-detail', async (req, res, next) => {
+    try {
+        const data = await getAnnouncementDayDetail(req.params.id, String(req.query.date || ''));
+        res.json(data);
+    }
+    catch (err) {
+        next(err);
+    }
+});
 // Dashboard Stats — advertising figures come from real AdEvent records only.
 router.get('/stats', async (_req, res, next) => {
     try {
@@ -59,12 +100,13 @@ router.get('/stats', async (_req, res, next) => {
                 },
                 { $lookup: { from: 'ads', localField: '_id', foreignField: '_id', as: 'ad' } },
                 { $unwind: '$ad' },
-                { $match: { 'ad.type': 'direct' } },
+                { $match: { 'ad.type': { $in: ['direct', 'adsterra'] } } },
                 {
                     $project: {
                         title: '$ad.title',
                         slotId: '$ad.slotId',
                         status: '$ad.status',
+                        type: '$ad.type',
                         impressions: 1,
                         clicks: 1,
                     },
@@ -151,7 +193,7 @@ router.get('/announcements', async (req, res, next) => {
                 .lean(),
             Announcement.countDocuments(filter),
         ]);
-        res.json({ items, total, page, totalPages: Math.ceil(total / limit) });
+        res.json({ items: items.map(normalizeAnnouncementRefs), total, page, totalPages: Math.ceil(total / limit) });
     }
     catch (err) {
         next(err);
@@ -178,7 +220,7 @@ router.get('/announcements/export', async (req, res, next) => {
             .populate('sector', 'name slug')
             .sort({ createdAt: -1 })
             .lean();
-        const rows = items.map((doc) => announcementToCsvRow(doc));
+        const rows = items.map((doc) => announcementToCsvRow(normalizeAnnouncementRefs(doc)));
         const csv = toCsv(rows, ANNOUNCEMENT_CSV_COLUMNS);
         const filename = `postily-announcements-${new Date().toISOString().slice(0, 10)}.csv`;
         res.setHeader('Content-Type', 'text/csv; charset=utf-8');
@@ -529,7 +571,7 @@ router.delete('/announcements/:id', async (req, res, next) => {
 router.get('/organizations', async (_req, res, next) => {
     try {
         const items = await Organization.find().sort({ 'name.fr': 1 }).lean();
-        res.json({ items });
+        res.json({ items: items.map(normalizeSelectItem) });
     }
     catch (err) {
         next(err);
@@ -575,7 +617,7 @@ router.delete('/organizations/:id', requireRole('admin'), async (req, res, next)
 router.get('/categories', async (_req, res, next) => {
     try {
         const items = await Category.find().sort({ order: 1 }).lean();
-        res.json({ items });
+        res.json({ items: items.map(normalizeSelectItem) });
     }
     catch (err) {
         next(err);
@@ -617,11 +659,19 @@ router.delete('/categories/:id', requireRole('admin'), async (req, res, next) =>
         next(err);
     }
 });
+router.get('/diploma-levels', async (_req, res, next) => {
+    try {
+        res.json({ items: DIPLOMA_LEVELS });
+    }
+    catch (err) {
+        next(err);
+    }
+});
 // Regions list for dropdowns
 router.get('/regions', async (_req, res, next) => {
     try {
         const items = await CityRegion.find().sort({ order: 1 }).lean();
-        res.json({ items });
+        res.json({ items: items.map(normalizeSelectItem) });
     }
     catch (err) {
         next(err);
@@ -732,7 +782,7 @@ router.get('/ads/stats', async (_req, res, next) => {
             AdEvent.aggregate([
                 { $lookup: { from: 'ads', localField: 'campaignId', foreignField: '_id', as: 'ad' } },
                 { $unwind: '$ad' },
-                { $match: { 'ad.type': 'direct' } },
+                { $match: { 'ad.type': { $in: ['direct', 'adsterra'] } } },
                 { $group: { _id: '$type', count: { $sum: 1 } } },
             ]),
             Ad.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
@@ -742,7 +792,7 @@ router.get('/ads/stats', async (_req, res, next) => {
         const impressions = count(events, 'impression');
         const clicks = count(events, 'click');
         res.json({
-            // Direct advertising only — AdSense figures never come from local events.
+            // Locally tracked (direct/adsterra) only — AdSense figures never come from local events.
             impressions,
             clicks,
             ctr: impressions > 0 ? Number(((clicks / impressions) * 100).toFixed(2)) : 0,

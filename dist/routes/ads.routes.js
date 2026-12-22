@@ -125,7 +125,8 @@ async function trackEvent(type, req, res, next) {
             throw new AppError('Identifiant de campagne invalide', 400);
         }
         const campaign = await Ad.findById(req.params.id).lean();
-        if (!campaign || campaign.type !== 'direct' || computeStatus(campaign) !== 'active') {
+        // Only locally measurable campaigns (direct/adsterra). AdSense stats come from Google API.
+        if (!campaign || !['direct', 'adsterra'].includes(String(campaign.type)) || computeStatus(campaign) !== 'active') {
             throw new AppError('Campagne non disponible', 404);
         }
         const ipHash = visitorHash(req);

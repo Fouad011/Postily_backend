@@ -14,6 +14,7 @@ import adsRoutes from './routes/ads.routes.js';
 import subscribersRoutes from './routes/subscribers.routes.js';
 import seoRoutes from './routes/seo.routes.js';
 import adminRoutes from './routes/admin.routes.js';
+import analyticsRoutes from './routes/analytics.routes.js';
 
 function buildAllowedOrigins(): Set<string> {
   const allowed = new Set<string>();
@@ -75,7 +76,7 @@ export function createApp() {
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Ad-Consent'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Ad-Consent', 'X-Analytics-Consent', 'X-Session-Id'],
   };
   app.use(cors(corsOptions));
   app.options('*', cors(corsOptions));
@@ -111,6 +112,7 @@ export function createApp() {
   app.use('/api/ads', adsRoutes);
   app.use('/api/subscribers', subscribersRoutes);
   app.use('/api/admin', adminRoutes);
+  app.use('/api/analytics', analyticsRoutes);
   app.use('/', seoRoutes);
 
   // Optionally serve built client in production
