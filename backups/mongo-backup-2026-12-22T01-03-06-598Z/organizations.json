@@ -1,0 +1,782 @@
+[
+  {
+    "_id": "6b25814b8a576f3fe54cc507",
+    "name": {
+      "ar": "وزارة الداخلية",
+      "fr": "Ministère de l'Intérieur"
+    },
+    "slug": "ministere-de-linterieur",
+    "type": "ministry",
+    "logo": "",
+    "website": "https://concours.interieur.gov.ma",
+    "description": {
+      "ar": "توظيف المتصرفين والمهندسين والتقنيين وأعوان السلطة بالمملكة المغربية.",
+      "fr": "Recrutement des administrateurs, ingénieurs, techniciens et agents d’autorité au Maroc."
+    },
+    "city": "Rabat",
+    "featured": true,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.956Z",
+    "updatedAt": "2026-12-18T18:54:03.956Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc508",
+    "name": {
+      "ar": "وزارة الصحة والحماية الاجتماعية",
+      "fr": "Ministère de la Santé et de la Protection Sociale"
+    },
+    "slug": "ministere-de-la-sante",
+    "type": "ministry",
+    "logo": "",
+    "website": "https://www.sante.gov.ma",
+    "description": {
+      "ar": "مباريات توظيف الأطباء والممرضين وتقنيي الصحة والمتصرفين.",
+      "fr": "Concours de recrutement des médecins, infirmiers, techniciens de santé et administrateurs."
+    },
+    "city": "Rabat",
+    "featured": true,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.956Z",
+    "updatedAt": "2026-12-18T18:54:03.956Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc509",
+    "name": {
+      "ar": "وزارة التربية الوطنية والتعليم الأولي والرياضة",
+      "fr": "Ministère de l'Éducation Nationale"
+    },
+    "slug": "ministere-education-nationale",
+    "type": "ministry",
+    "logo": "",
+    "website": "https://tawdif.men.gov.ma",
+    "description": {
+      "ar": "مباريات توظيف أطر الأكاديميات الجهوية للتربية والتكوين.",
+      "fr": "Concours des cadres des Académies Régionales (AREF) et professeurs."
+    },
+    "city": "Rabat",
+    "featured": true,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.956Z",
+    "updatedAt": "2026-12-18T18:54:03.956Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc50a",
+    "name": {
+      "ar": "وزارة الاقتصاد والمالية",
+      "fr": "Ministère de l'Économie et des Finances"
+    },
+    "slug": "ministere-economie-finances",
+    "type": "ministry",
+    "logo": "",
+    "website": "https://www.finances.gov.ma",
+    "city": "Rabat",
+    "featured": true,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.956Z",
+    "updatedAt": "2026-12-18T18:54:03.956Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc50b",
+    "name": {
+      "ar": "المجمع الشريف للفوسفاط",
+      "fr": "OCP Group"
+    },
+    "slug": "ocp-group",
+    "type": "public_office",
+    "logo": "",
+    "website": "https://www.ocpgroup.ma",
+    "city": "Casablanca",
+    "featured": true,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.956Z",
+    "updatedAt": "2026-12-18T18:54:03.956Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc50c",
+    "name": {
+      "ar": "المكتب الوطني للسكك الحديدية",
+      "fr": "ONCF - Office National des Chemins de Fer"
+    },
+    "slug": "oncf",
+    "type": "public_office",
+    "logo": "",
+    "website": "https://www.oncf.ma",
+    "city": "Rabat",
+    "featured": true,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.956Z",
+    "updatedAt": "2026-12-18T18:54:03.956Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc50d",
+    "name": {
+      "ar": "بنك المغرب",
+      "fr": "Bank Al-Maghrib"
+    },
+    "slug": "bank-al-maghrib",
+    "type": "institution",
+    "logo": "",
+    "website": "https://www.bkam.ma",
+    "city": "Rabat",
+    "featured": true,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.956Z",
+    "updatedAt": "2026-12-18T18:54:03.956Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc50e",
+    "name": {
+      "ar": "التجاري وفا بنك",
+      "fr": "Attijariwafa bank"
+    },
+    "slug": "attijariwafa-bank",
+    "type": "private_company",
+    "logo": "",
+    "website": "https://recrutement.attijariwafabank.com",
+    "city": "Casablanca",
+    "featured": true,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.956Z",
+    "updatedAt": "2026-12-18T18:54:03.956Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc50f",
+    "name": {
+      "ar": "كابجيميني إنجنيرينغ المغرب",
+      "fr": "Capgemini Engineering Maroc"
+    },
+    "slug": "capgemini-maroc",
+    "type": "private_company",
+    "logo": "",
+    "website": "https://www.capgemini.com/ma-fr",
+    "city": "Casablanca",
+    "featured": true,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.956Z",
+    "updatedAt": "2026-12-18T18:54:03.956Z"
+  },
+  {
+    "_id": "6b25972344542b9f271f323a",
+    "name": {
+      "ar": "وزارة إعداد التراب الوطني والتعمير والإسكان وسياسة المدينة",
+      "fr": "Ministère de l'Aménagement du Territoire National, de l'Urbanisme, de l'Habitat et de la Politique de la Ville"
+    },
+    "slug": "ministere-amenagement-territoire-urbanisme-habitat-ville",
+    "type": "ministry",
+    "logo": "",
+    "website": "https://www.mhpv.gov.ma/",
+    "description": {
+      "ar": "مباريات وتوظيفات وزارة إعداد التراب الوطني والتعمير والإسكان وسياسة المدينة.",
+      "fr": "Concours et recrutements du Ministère de l'Aménagement du Territoire National, de l'Urbanisme, de l'Habitat et de la Politique de la Ville."
+    },
+    "city": "Rabat",
+    "featured": true,
+    "createdAt": "2026-12-18T20:27:15.140Z",
+    "updatedAt": "2026-12-18T20:27:15.140Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b259729a0a55fb3c0209444",
+    "name": {
+      "fr": "Circet Morocco",
+      "ar": "سيرسيت المغرب"
+    },
+    "slug": "circet-morocco",
+    "type": "private_company",
+    "logo": "",
+    "website": "https://www.circet.com/",
+    "description": {
+      "ar": "سيرسيت المغرب، فرع المجموعة الأوروبية Circet المتخصصة في البنيات التحتية للاتصالات والشبكات.",
+      "fr": "Circet Morocco, filiale du groupe européen Circet, spécialisée dans les infrastructures télécoms et réseaux."
+    },
+    "city": "Casablanca",
+    "featured": false,
+    "createdAt": "2026-12-18T20:27:21.813Z",
+    "updatedAt": "2026-12-18T20:27:21.813Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267be8a3dce908a7a8c737",
+    "name": {
+      "ar": "ROUANDI",
+      "fr": "ROUANDI"
+    },
+    "slug": "rouandi",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Marrakech",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:20.169Z",
+    "updatedAt": "2026-12-19T12:43:20.169Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267be9a3dce908a7a8c746",
+    "name": {
+      "ar": "Confidentielle",
+      "fr": "Confidentielle"
+    },
+    "slug": "confidentielle",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Meknès (Agropolis)",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:21.106Z",
+    "updatedAt": "2026-12-19T12:43:21.106Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267beaa3dce908a7a8c757",
+    "name": {
+      "ar": "Infotel",
+      "fr": "Infotel"
+    },
+    "slug": "infotel",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Sophia Antipolis (France)",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:22.082Z",
+    "updatedAt": "2026-12-19T12:43:22.082Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267beaa3dce908a7a8c765",
+    "name": {
+      "ar": "Advalio",
+      "fr": "Advalio"
+    },
+    "slug": "advalio",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Non précisé",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:22.938Z",
+    "updatedAt": "2026-12-19T12:43:22.938Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267beba3dce908a7a8c773",
+    "name": {
+      "ar": "ALTEN",
+      "fr": "ALTEN"
+    },
+    "slug": "alten",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Rabat",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:23.752Z",
+    "updatedAt": "2026-12-19T12:43:23.752Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267beda3dce908a7a8c78c",
+    "name": {
+      "ar": "Innoflex",
+      "fr": "Innoflex"
+    },
+    "slug": "innoflex",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Had Soualem",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:25.233Z",
+    "updatedAt": "2026-12-19T12:43:25.233Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267beea3dce908a7a8c79a",
+    "name": {
+      "ar": "Omnipact",
+      "fr": "Omnipact"
+    },
+    "slug": "omnipact",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Casablanca (Zone industrielle Aïn Sebaâ)",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:26.360Z",
+    "updatedAt": "2026-12-19T12:43:26.360Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267befa3dce908a7a8c7a5",
+    "name": {
+      "ar": "Skylark Services",
+      "fr": "Skylark Services"
+    },
+    "slug": "skylark-services",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Rabat",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:27.067Z",
+    "updatedAt": "2026-12-19T12:43:27.067Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267befa3dce908a7a8c7b0",
+    "name": {
+      "ar": "Inocom",
+      "fr": "Inocom"
+    },
+    "slug": "inocom",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Non précisé",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:27.784Z",
+    "updatedAt": "2026-12-19T12:43:27.784Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bf2a3dce908a7a8c7d6",
+    "name": {
+      "ar": "Netsense",
+      "fr": "Netsense"
+    },
+    "slug": "netsense",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Rabat (présentiel)",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:30.263Z",
+    "updatedAt": "2026-12-19T12:43:30.263Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bf3a3dce908a7a8c7e9",
+    "name": {
+      "ar": "YoSoBox",
+      "fr": "YoSoBox"
+    },
+    "slug": "yosobox",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Non précisé",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:31.437Z",
+    "updatedAt": "2026-12-19T12:43:31.437Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bf4a3dce908a7a8c7f4",
+    "name": {
+      "ar": "IT-Explorer",
+      "fr": "IT-Explorer"
+    },
+    "slug": "it-explorer",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Île-de-France (France)",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:32.177Z",
+    "updatedAt": "2026-12-19T12:43:32.177Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bf9a3dce908a7a8c845",
+    "name": {
+      "ar": "GIS Service",
+      "fr": "GIS Service"
+    },
+    "slug": "gis-service",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Kénitra",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:37.333Z",
+    "updatedAt": "2026-12-19T12:43:37.333Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bfaa3dce908a7a8c856",
+    "name": {
+      "ar": "Casanet",
+      "fr": "Casanet"
+    },
+    "slug": "casanet",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Casablanca",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:38.228Z",
+    "updatedAt": "2026-12-19T12:43:38.228Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bfba3dce908a7a8c864",
+    "name": {
+      "ar": "IT Road",
+      "fr": "IT Road"
+    },
+    "slug": "it-road",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Non précisé",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:39.100Z",
+    "updatedAt": "2026-12-19T12:43:39.100Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bffa3dce908a7a8c8ad",
+    "name": {
+      "ar": "Non précisée",
+      "fr": "Non précisée"
+    },
+    "slug": "non-precisee",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Casablanca (Sidi Maârouf)",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:43.614Z",
+    "updatedAt": "2026-12-19T12:43:43.614Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267c00a3dce908a7a8c8b8",
+    "name": {
+      "ar": "LEONI Cable Solutions Morocco",
+      "fr": "LEONI Cable Solutions Morocco"
+    },
+    "slug": "leoni-cable-solutions-morocco",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Kénitra (Atlantic Free Zone)",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:44.280Z",
+    "updatedAt": "2026-12-19T12:43:44.280Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267c01a3dce908a7a8c8c6",
+    "name": {
+      "ar": "Force Emploi",
+      "fr": "Force Emploi"
+    },
+    "slug": "force-emploi",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Casablanca (Al Azhar)",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:45.062Z",
+    "updatedAt": "2026-12-19T12:43:45.062Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267c03a3dce908a7a8c8ef",
+    "name": {
+      "ar": "LICCILINE",
+      "fr": "LICCILINE"
+    },
+    "slug": "licciline",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Non précisé",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:47.445Z",
+    "updatedAt": "2026-12-19T12:43:47.445Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267c04a3dce908a7a8c905",
+    "name": {
+      "ar": "Genius Services",
+      "fr": "Genius Services"
+    },
+    "slug": "genius-services",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Casablanca (Ghandi)",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:48.832Z",
+    "updatedAt": "2026-12-19T12:43:48.832Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267c05a3dce908a7a8c913",
+    "name": {
+      "ar": "Akkodis",
+      "fr": "Akkodis"
+    },
+    "slug": "akkodis",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Tanger",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T12:43:49.572Z",
+    "updatedAt": "2026-12-19T12:43:49.572Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b268567fae78e9ed6b88975",
+    "name": {
+      "ar": "Conseil National des Droits de l'Homme",
+      "fr": "Conseil National des Droits de l'Homme"
+    },
+    "slug": "conseil-national-des-droits-de-lhomme",
+    "type": "institution",
+    "logo": "",
+    "website": "",
+    "city": "",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T13:23:51.213Z",
+    "updatedAt": "2026-12-19T13:23:51.213Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b268569fae78e9ed6b8899d",
+    "name": {
+      "ar": "Ministère de l'Équipement et de l'Eau",
+      "fr": "Ministère de l'Équipement et de l'Eau"
+    },
+    "slug": "ministere-de-lequipement-et-de-leau",
+    "type": "ministry",
+    "logo": "",
+    "website": "",
+    "city": "",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T13:23:53.628Z",
+    "updatedAt": "2026-12-19T13:23:53.628Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58b3f470e16d158f773",
+    "name": {
+      "fr": "Walit Services",
+      "ar": "Walit Services"
+    },
+    "slug": "walit-services-client-non-precise",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Casablanca",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T20:14:03.103Z",
+    "updatedAt": "2026-12-19T20:14:03.103Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58d3f470e16d158f7bb",
+    "name": {
+      "fr": "IT Explorer",
+      "ar": "IT Explorer"
+    },
+    "slug": "it-explorer-client-non-precise",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Île-de-France, France",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T20:14:05.665Z",
+    "updatedAt": "2026-12-19T20:14:05.665Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e5903f470e16d158f814",
+    "name": {
+      "fr": "Établissement de formation",
+      "ar": "Établissement de formation"
+    },
+    "slug": "etablissement-de-formation-client-non-precise",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Al Azhar, Casablanca",
+    "featured": false,
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "createdAt": "2026-12-19T20:14:08.804Z",
+    "updatedAt": "2026-12-19T20:14:08.804Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b290ef10f359943faff1cab",
+    "name": {
+      "fr": "Eshop",
+      "ar": "Eshop"
+    },
+    "slug": "eshop",
+    "type": "private_company",
+    "logo": "",
+    "website": "",
+    "city": "Casablanca",
+    "featured": false,
+    "description": {
+      "fr": "",
+      "ar": ""
+    },
+    "createdAt": "2026-12-21T11:35:13.798Z",
+    "updatedAt": "2026-12-21T11:35:13.798Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2988f58c311ac5e4f90704",
+    "name": {
+      "ar": "القطب الرقمي للفلاحة والغابات ومرصد الجفاف",
+      "fr": "Pôle Digital de l'Agriculture, de la Forêt et Observatoire de la Sécheresse"
+    },
+    "slug": "pole-digital-de-lagriculture-de-la-foret-et-observatoire-de-la-secheresse",
+    "type": "public_office",
+    "logo": "",
+    "website": "",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "city": "",
+    "featured": false,
+    "createdAt": "2026-12-21T20:15:49.392Z",
+    "updatedAt": "2026-12-21T20:22:51.701Z",
+    "__v": 0
+  }
+]

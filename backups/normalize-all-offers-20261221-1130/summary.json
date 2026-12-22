@@ -1,0 +1,13 @@
+{
+  "total": 100,
+  "frOk": 100,
+  "arOk": 100,
+  "frMin": 200,
+  "frMax": 300,
+  "arMin": 200,
+  "arMax": 300,
+  "changedOffers": 100,
+  "createdOrganizations": 1,
+  "updatedCategories": 41,
+  "problems": []
+}

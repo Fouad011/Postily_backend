@@ -10,6 +10,7 @@ import {
 } from '../models/index.js';
 import { validateBody } from '../middleware/errorHandler.js';
 import { contactInputSchema } from '../validators/schemas.js';
+import { DIPLOMA_LEVELS, normalizeAnnouncementRefs, normalizeSelectItem } from '../utils/normalize.js';
 
 const router = Router();
 
@@ -95,13 +96,13 @@ router.get('/home', async (_req, res, next) => {
     const regionCountMap = new Map(regionCountsRaw.map((r) => [String(r._id), r.count]));
 
     res.json({
-      featured,
-      latest,
-      closingSoon,
+      featured: featured.map(normalizeAnnouncementRefs),
+      latest: latest.map(normalizeAnnouncementRefs),
+      closingSoon: closingSoon.map(normalizeAnnouncementRefs),
       articles,
-      categories: categories.map((c) => ({ ...c, count: sectorCountMap.get(String(c._id)) ?? 0 })),
-      regions: regions.map((r) => ({ ...r, count: regionCountMap.get(String(r._id)) ?? 0 })),
-      organizations,
+      categories: categories.map((c) => normalizeSelectItem({ ...c, count: sectorCountMap.get(String(c._id)) ?? 0 })),
+      regions: regions.map((r) => normalizeSelectItem({ ...r, count: regionCountMap.get(String(r._id)) ?? 0 })),
+      organizations: organizations.map(normalizeSelectItem),
       countsByType,
     });
   } catch (err) {
@@ -274,7 +275,7 @@ router.get('/announcements', async (req, res, next) => {
     ]);
 
     res.json({
-      items,
+      items: items.map(normalizeAnnouncementRefs),
       total,
       page: pageNum,
       limit: limitNum,
@@ -323,7 +324,7 @@ router.get('/announcements/:slug', async (req, res, next) => {
       .limit(6)
       .lean();
 
-    res.json({ announcement: doc, isExpired, related });
+    res.json({ announcement: normalizeAnnouncementRefs(doc), isExpired, related: related.map(normalizeAnnouncementRefs) });
   } catch (err) {
     next(err);
   }
@@ -342,7 +343,7 @@ router.get('/organizations', async (req, res, next) => {
     ]);
     const countMap = new Map(counts.map((c) => [String(c._id), c.count]));
     const items = orgs
-      .map((o) => ({ ...o, activeCount: countMap.get(String(o._id)) ?? 0 }))
+      .map((o) => normalizeSelectItem({ ...o, activeCount: countMap.get(String(o._id)) ?? 0 }))
       .filter((o) => o.activeCount > 0);
     res.json({ items });
   } catch (err) {
@@ -366,7 +367,7 @@ router.get('/organizations/:slug', async (req, res, next) => {
       .sort({ createdAt: -1 })
       .limit(30)
       .lean();
-    res.json({ organization, announcements });
+    res.json({ organization: normalizeSelectItem(organization), announcements: announcements.map(normalizeAnnouncementRefs) });
   } catch (err) {
     next(err);
   }
@@ -375,7 +376,7 @@ router.get('/organizations/:slug', async (req, res, next) => {
 router.get('/categories', async (_req, res, next) => {
   try {
     const items = await Category.find().sort({ order: 1 }).lean();
-    res.json({ items });
+    res.json({ items: items.map(normalizeSelectItem) });
   } catch (err) {
     next(err);
   }
@@ -384,7 +385,15 @@ router.get('/categories', async (_req, res, next) => {
 router.get('/regions', async (_req, res, next) => {
   try {
     const items = await CityRegion.find().sort({ order: 1 }).lean();
-    res.json({ items });
+    res.json({ items: items.map(normalizeSelectItem) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/diploma-levels', async (_req, res, next) => {
+  try {
+    res.json({ items: DIPLOMA_LEVELS });
   } catch (err) {
     next(err);
   }

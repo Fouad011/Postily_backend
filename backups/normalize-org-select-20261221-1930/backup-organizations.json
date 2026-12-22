@@ -1,0 +1,46 @@
+[
+  {
+    "_id": "6b259729a0a55fb3c0209444",
+    "before": {
+      "ar": "سيرسيت المغرب (Circet Morocco)",
+      "fr": "Circet Morocco"
+    },
+    "after": {
+      "fr": "Circet Morocco",
+      "ar": "سيرسيت المغرب"
+    }
+  },
+  {
+    "_id": "6b26e58b3f470e16d158f773",
+    "before": {
+      "ar": "Walit Services (client non précisé)",
+      "fr": "Walit Services (client non précisé)"
+    },
+    "after": {
+      "fr": "Walit Services",
+      "ar": "Walit Services"
+    }
+  },
+  {
+    "_id": "6b26e58d3f470e16d158f7bb",
+    "before": {
+      "ar": "IT Explorer (client non précisé)",
+      "fr": "IT Explorer (client non précisé)"
+    },
+    "after": {
+      "fr": "IT Explorer",
+      "ar": "IT Explorer"
+    }
+  },
+  {
+    "_id": "6b26e5903f470e16d158f814",
+    "before": {
+      "ar": "Établissement de formation (client non précisé)",
+      "fr": "Établissement de formation (client non précisé)"
+    },
+    "after": {
+      "fr": "Établissement de formation",
+      "ar": "Établissement de formation"
+    }
+  }
+]

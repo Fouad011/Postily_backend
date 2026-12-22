@@ -1,0 +1,51 @@
+{
+  "createdAt": "2026-12-21T20:51:52.748Z",
+  "db": "postily_ma",
+  "collections": [
+    {
+      "name": "subscribers",
+      "count": 15,
+      "file": "subscribers.json"
+    },
+    {
+      "name": "adevents",
+      "count": 0,
+      "file": "adevents.json"
+    },
+    {
+      "name": "ads",
+      "count": 9,
+      "file": "ads.json"
+    },
+    {
+      "name": "articles",
+      "count": 0,
+      "file": "articles.json"
+    },
+    {
+      "name": "categories",
+      "count": 50,
+      "file": "categories.json"
+    },
+    {
+      "name": "announcements",
+      "count": 121,
+      "file": "announcements.json"
+    },
+    {
+      "name": "cityregions",
+      "count": 22,
+      "file": "cityregions.json"
+    },
+    {
+      "name": "adminusers",
+      "count": 1,
+      "file": "adminusers.json"
+    },
+    {
+      "name": "organizations",
+      "count": 39,
+      "file": "organizations.json"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "_id": "6b266b78ffe6d2e882f323e6",
+    "name": "Naima",
+    "email": "naima@postily.ma",
+    "passwordHash": "$2a$12$bIXaVFZJ1u3goudSJdC/eelx8MI6sxAtK04pENCe0yEgd7ua1bHHa",
+    "role": "admin",
+    "active": true,
+    "mustChangePassword": false,
+    "createdAt": "2026-12-19T11:33:12.802Z",
+    "updatedAt": "2026-12-21T23:36:30.369Z",
+    "__v": 0,
+    "lastLoginAt": "2026-12-21T23:36:30.366Z",
+    "passwordChangedAt": "2026-12-19T13:37:10.847Z"
+  }
+]

@@ -1,0 +1,398 @@
+[
+  {
+    "_id": "6b25814b8a576f3fe54cc4f0",
+    "regionCode": "MA-06",
+    "regionName": {
+      "ar": "الدار البيضاء - سطات",
+      "fr": "Casablanca-Settat"
+    },
+    "cityName": {
+      "ar": "الدار البيضاء",
+      "fr": "Casablanca"
+    },
+    "slug": "casablanca",
+    "isMajorCity": true,
+    "order": 1,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.841Z",
+    "updatedAt": "2026-12-18T18:54:03.841Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc4f1",
+    "regionCode": "MA-04",
+    "regionName": {
+      "ar": "الرباط - سلا - القنيطرة",
+      "fr": "Rabat-Salé-Kénitra"
+    },
+    "cityName": {
+      "ar": "الرباط",
+      "fr": "Rabat"
+    },
+    "slug": "rabat",
+    "isMajorCity": true,
+    "order": 2,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.842Z",
+    "updatedAt": "2026-12-18T18:54:03.842Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc4f2",
+    "regionCode": "MA-01",
+    "regionName": {
+      "ar": "طنجة - تطوان - الحسيمة",
+      "fr": "Tanger-Tétouan-Al Hoceïma"
+    },
+    "cityName": {
+      "ar": "طنجة",
+      "fr": "Tanger"
+    },
+    "slug": "tanger",
+    "isMajorCity": true,
+    "order": 3,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.842Z",
+    "updatedAt": "2026-12-18T18:54:03.842Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc4f3",
+    "regionCode": "MA-07",
+    "regionName": {
+      "ar": "مراكش - آسفي",
+      "fr": "Marrakech-Safi"
+    },
+    "cityName": {
+      "ar": "مراكش",
+      "fr": "Marrakech"
+    },
+    "slug": "marrakech",
+    "isMajorCity": true,
+    "order": 4,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.843Z",
+    "updatedAt": "2026-12-18T18:54:03.843Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc4f4",
+    "regionCode": "MA-03",
+    "regionName": {
+      "ar": "فاس - مكناس",
+      "fr": "Fès-Meknès"
+    },
+    "cityName": {
+      "ar": "فاس",
+      "fr": "Fès"
+    },
+    "slug": "fes",
+    "isMajorCity": true,
+    "order": 5,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.843Z",
+    "updatedAt": "2026-12-18T18:54:03.843Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc4f5",
+    "regionCode": "MA-09",
+    "regionName": {
+      "ar": "سوس - ماسة",
+      "fr": "Souss-Massa"
+    },
+    "cityName": {
+      "ar": "أكادير",
+      "fr": "Agadir"
+    },
+    "slug": "agadir",
+    "isMajorCity": true,
+    "order": 6,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.843Z",
+    "updatedAt": "2026-12-18T18:54:03.843Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc4f6",
+    "regionCode": "MA-02",
+    "regionName": {
+      "ar": "الجهة الشرقية",
+      "fr": "Oriental"
+    },
+    "cityName": {
+      "ar": "وجدة",
+      "fr": "Oujda"
+    },
+    "slug": "oujda",
+    "isMajorCity": true,
+    "order": 7,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.844Z",
+    "updatedAt": "2026-12-18T18:54:03.844Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc4f7",
+    "regionCode": "MA-05",
+    "regionName": {
+      "ar": "بني ملال - خنيفرة",
+      "fr": "Béni Mellal-Khénifra"
+    },
+    "cityName": {
+      "ar": "بني ملال",
+      "fr": "Béni Mellal"
+    },
+    "slug": "beni-mellal",
+    "isMajorCity": true,
+    "order": 8,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.844Z",
+    "updatedAt": "2026-12-18T18:54:03.844Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc4f8",
+    "regionCode": "MA-08",
+    "regionName": {
+      "ar": "درعة - تافيلالت",
+      "fr": "Drâa-Tafilalet"
+    },
+    "cityName": {
+      "ar": "الرشيدية",
+      "fr": "Errachidia"
+    },
+    "slug": "errachidia",
+    "isMajorCity": true,
+    "order": 9,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.844Z",
+    "updatedAt": "2026-12-18T18:54:03.844Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc4f9",
+    "regionCode": "MA-10",
+    "regionName": {
+      "ar": "كلميم - واد نون",
+      "fr": "Guelmim-Oued Noun"
+    },
+    "cityName": {
+      "ar": "كلميم",
+      "fr": "Guelmim"
+    },
+    "slug": "guelmim",
+    "isMajorCity": true,
+    "order": 10,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.844Z",
+    "updatedAt": "2026-12-18T18:54:03.844Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc4fa",
+    "regionCode": "MA-11",
+    "regionName": {
+      "ar": "العيون - الساقية الحمراء",
+      "fr": "Laâyoune-Sakia El Hamra"
+    },
+    "cityName": {
+      "ar": "العيون",
+      "fr": "Laâyoune"
+    },
+    "slug": "laayoune",
+    "isMajorCity": true,
+    "order": 11,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.844Z",
+    "updatedAt": "2026-12-18T18:54:03.844Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc4fb",
+    "regionCode": "MA-12",
+    "regionName": {
+      "ar": "الداخلة - وادي الذهب",
+      "fr": "Dakhla-Oued Ed-Dahab"
+    },
+    "cityName": {
+      "ar": "الداخلة",
+      "fr": "Dakhla"
+    },
+    "slug": "dakhla",
+    "isMajorCity": true,
+    "order": 12,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.845Z",
+    "updatedAt": "2026-12-18T18:54:03.845Z"
+  },
+  {
+    "_id": "6b267be9a3dce908a7a8c74a",
+    "regionCode": "MEKNES",
+    "regionName": {
+      "fr": "Meknès",
+      "ar": "Meknès"
+    },
+    "cityName": {
+      "fr": "Meknès",
+      "ar": "Meknès"
+    },
+    "slug": "meknes-agropolis",
+    "isMajorCity": false,
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:21.346Z",
+    "updatedAt": "2026-12-19T12:43:21.346Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267beaa3dce908a7a8c75b",
+    "regionCode": "SOPHIA",
+    "regionName": {
+      "fr": "Sophia Antipolis",
+      "ar": "Sophia Antipolis"
+    },
+    "cityName": {
+      "fr": "Sophia Antipolis",
+      "ar": "Sophia Antipolis"
+    },
+    "slug": "sophia-antipolis-france",
+    "isMajorCity": false,
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:22.354Z",
+    "updatedAt": "2026-12-19T12:43:22.354Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267beba3dce908a7a8c769",
+    "regionCode": "NON",
+    "regionName": {
+      "ar": "Non précisé",
+      "fr": "Non précisé"
+    },
+    "cityName": {
+      "ar": "Non précisé",
+      "fr": "Non précisé"
+    },
+    "slug": "non-precise",
+    "isMajorCity": false,
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:23.175Z",
+    "updatedAt": "2026-12-19T12:43:23.175Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267beda3dce908a7a8c790",
+    "regionCode": "HAD",
+    "regionName": {
+      "ar": "Had Soualem",
+      "fr": "Had Soualem"
+    },
+    "cityName": {
+      "ar": "Had Soualem",
+      "fr": "Had Soualem"
+    },
+    "slug": "had-soualem",
+    "isMajorCity": false,
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:25.540Z",
+    "updatedAt": "2026-12-19T12:43:25.540Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bf4a3dce908a7a8c7f8",
+    "regionCode": "ILE",
+    "regionName": {
+      "fr": "Île-de-France",
+      "ar": "Île-de-France"
+    },
+    "cityName": {
+      "fr": "Île-de-France",
+      "ar": "Île-de-France"
+    },
+    "slug": "ile-de-france-france",
+    "isMajorCity": false,
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:32.387Z",
+    "updatedAt": "2026-12-19T12:43:32.387Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bf9a3dce908a7a8c849",
+    "regionCode": "KENITRA",
+    "regionName": {
+      "ar": "Kénitra",
+      "fr": "Kénitra"
+    },
+    "cityName": {
+      "ar": "Kénitra",
+      "fr": "Kénitra"
+    },
+    "slug": "kenitra",
+    "isMajorCity": false,
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:37.550Z",
+    "updatedAt": "2026-12-19T12:43:37.550Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b268565fae78e9ed6b88956",
+    "regionCode": "PROVINCE",
+    "regionName": {
+      "ar": "Province de Fquih Ben Salah",
+      "fr": "Province de Fquih Ben Salah"
+    },
+    "cityName": {
+      "ar": "Province de Fquih Ben Salah",
+      "fr": "Province de Fquih Ben Salah"
+    },
+    "slug": "province-de-fquih-ben-salah",
+    "isMajorCity": false,
+    "order": 999,
+    "createdAt": "2026-12-19T13:23:49.517Z",
+    "updatedAt": "2026-12-19T13:23:49.517Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2685893ddee5dd100799d7",
+    "regionCode": "COMMISSION",
+    "regionName": {
+      "ar": "Commission régionale des droits de l'Homme, région l'Oriental",
+      "fr": "Commission régionale des droits de l'Homme, région l'Oriental"
+    },
+    "cityName": {
+      "ar": "Commission régionale des droits de l'Homme, région l'Oriental",
+      "fr": "Commission régionale des droits de l'Homme, région l'Oriental"
+    },
+    "slug": "commission-regionale-des-droits-de-lhomme-region-loriental",
+    "isMajorCity": false,
+    "order": 999,
+    "createdAt": "2026-12-19T13:24:25.242Z",
+    "updatedAt": "2026-12-19T13:24:25.242Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58a3f470e16d158f756",
+    "regionCode": "MAROC",
+    "regionName": {
+      "ar": "Maroc",
+      "fr": "Maroc"
+    },
+    "cityName": {
+      "ar": "Maroc",
+      "fr": "Maroc"
+    },
+    "slug": "maroc",
+    "isMajorCity": false,
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:02.046Z",
+    "updatedAt": "2026-12-19T20:14:02.046Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58d3f470e16d158f7c0",
+    "regionCode": "ILE",
+    "regionName": {
+      "ar": "Île-de-France, France",
+      "fr": "Île-de-France, France"
+    },
+    "cityName": {
+      "ar": "Île-de-France, France",
+      "fr": "Île-de-France, France"
+    },
+    "slug": "ile-de-france-france-2",
+    "isMajorCity": false,
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:05.830Z",
+    "updatedAt": "2026-12-19T20:14:05.830Z",
+    "__v": 0
+  }
+]

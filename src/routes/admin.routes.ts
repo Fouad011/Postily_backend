@@ -26,6 +26,7 @@ import {
 import { ANNOUNCEMENT_CSV_COLUMNS, announcementToCsvRow, parseCsv, toCsv } from '../services/csv.service.js';
 import { computeStatus, getAdUnitId, sanitizeCustomHtml, syncCampaignStatuses } from '../services/campaign.service.js';
 import { fetchOfficialAdSenseStats, getConfiguredPublisherId, normalizePublisherId } from '../services/adsense.service.js';
+import { DIPLOMA_LEVELS, normalizeAnnouncementRefs, normalizeSelectItem } from '../utils/normalize.js';
 
 const router = Router();
 router.use(requireAuth);
@@ -191,7 +192,7 @@ router.get('/announcements', async (req, res, next) => {
         .lean(),
       Announcement.countDocuments(filter),
     ]);
-    res.json({ items, total, page, totalPages: Math.ceil(total / limit) });
+    res.json({ items: items.map(normalizeAnnouncementRefs), total, page, totalPages: Math.ceil(total / limit) });
   } catch (err) {
     next(err);
   }
@@ -219,7 +220,7 @@ router.get('/announcements/export', async (req, res, next) => {
       .sort({ createdAt: -1 })
       .lean();
 
-    const rows = items.map((doc) => announcementToCsvRow(doc));
+    const rows = items.map((doc) => announcementToCsvRow(normalizeAnnouncementRefs(doc)));
     const csv = toCsv(rows, ANNOUNCEMENT_CSV_COLUMNS);
     const filename = `postily-announcements-${new Date().toISOString().slice(0, 10)}.csv`;
 
@@ -575,7 +576,7 @@ router.delete('/announcements/:id', async (req, res, next) => {
 router.get('/organizations', async (_req, res, next) => {
   try {
     const items = await Organization.find().sort({ 'name.fr': 1 }).lean();
-    res.json({ items });
+    res.json({ items: items.map(normalizeSelectItem) });
   } catch (err) {
     next(err);
   }
@@ -623,7 +624,7 @@ router.delete('/organizations/:id', requireRole('admin'), async (req, res, next)
 router.get('/categories', async (_req, res, next) => {
   try {
     const items = await Category.find().sort({ order: 1 }).lean();
-    res.json({ items });
+    res.json({ items: items.map(normalizeSelectItem) });
   } catch (err) {
     next(err);
   }
@@ -667,11 +668,19 @@ router.delete('/categories/:id', requireRole('admin'), async (req, res, next) =>
   }
 });
 
+router.get('/diploma-levels', async (_req, res, next) => {
+  try {
+    res.json({ items: DIPLOMA_LEVELS });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // Regions list for dropdowns
 router.get('/regions', async (_req, res, next) => {
   try {
     const items = await CityRegion.find().sort({ order: 1 }).lean();
-    res.json({ items });
+    res.json({ items: items.map(normalizeSelectItem) });
   } catch (err) {
     next(err);
   }

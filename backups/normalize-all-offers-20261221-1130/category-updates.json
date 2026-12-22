@@ -1,0 +1,453 @@
+[
+  {
+    "_id": "6b25814b8a576f3fe54cc4ff",
+    "before": {
+      "ar": "الهندسة والمعلوميات",
+      "fr": "Ingénierie & IT"
+    },
+    "after": {
+      "fr": "Ingénierie & IT",
+      "ar": "الهندسة وتكنولوجيا المعلومات"
+    }
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc503",
+    "before": {
+      "ar": "الصناعة والطاقة والمعادن",
+      "fr": "Industrie, Énergie & Mines"
+    },
+    "after": {
+      "fr": "Industrie, Énergie & Mines",
+      "ar": "الصناعة والطاقة والمناجم"
+    }
+  },
+  {
+    "_id": "6b25972344542b9f271f325a",
+    "before": {
+      "ar": "السمعي البصري والتواصل",
+      "fr": "Audiovisuel & Communication"
+    },
+    "after": {
+      "fr": "Audiovisuel & Communication",
+      "ar": "السمع البصري والاتصال"
+    }
+  },
+  {
+    "_id": "6b2597272ac77aecd443713c",
+    "before": {
+      "ar": "التعمير والبناء والأشغال العمومية",
+      "fr": "Urbanisme & BTP"
+    },
+    "after": {
+      "fr": "Urbanisme & BTP",
+      "ar": "التخطيط العمراني والبناء"
+    }
+  },
+  {
+    "_id": "6b25972aa0a55fb3c020945c",
+    "before": {
+      "ar": "المعلوميات وتقنية المعلومات",
+      "fr": "Informatique & IT"
+    },
+    "after": {
+      "fr": "Informatique & IT",
+      "ar": "المعلوماتية وتكنولوجيا المعلومات"
+    }
+  },
+  {
+    "_id": "6b267be8a3dce908a7a8c73d",
+    "before": {
+      "ar": "RH / BTP",
+      "fr": "RH / BTP"
+    },
+    "after": {
+      "fr": "RH / BTP",
+      "ar": "الموارد البشرية / البناء"
+    }
+  },
+  {
+    "_id": "6b267be9a3dce908a7a8c74e",
+    "before": {
+      "ar": "Logistique / Supply Chain",
+      "fr": "Logistique / Supply Chain"
+    },
+    "after": {
+      "fr": "Logistique / Supply Chain",
+      "ar": "اللوجستيات / سلسلة الإمداد"
+    }
+  },
+  {
+    "_id": "6b267beca3dce908a7a8c778",
+    "before": {
+      "ar": "Automobile / Ingénierie",
+      "fr": "Automobile / Ingénierie"
+    },
+    "after": {
+      "fr": "Automobile / Ingénierie",
+      "ar": "السيارات / الهندسة"
+    }
+  },
+  {
+    "_id": "6b267beca3dce908a7a8c783",
+    "before": {
+      "ar": "IT / Conseil",
+      "fr": "IT / Conseil"
+    },
+    "after": {
+      "fr": "IT / Conseil",
+      "ar": "تقنية المعلومات / الاستشارات"
+    }
+  },
+  {
+    "_id": "6b267bf0a3dce908a7a8c7b5",
+    "before": {
+      "ar": "IT / Cybersécurité",
+      "fr": "IT / Cybersécurité"
+    },
+    "after": {
+      "fr": "IT / Cybersécurité",
+      "ar": "تقنية المعلومات / الأمن السيبراني"
+    }
+  },
+  {
+    "_id": "6b267bf4a3dce908a7a8c7fc",
+    "before": {
+      "ar": "IT / Réseaux et sécurité",
+      "fr": "IT / Réseaux et sécurité"
+    },
+    "after": {
+      "fr": "IT / Réseaux et sécurité",
+      "ar": "تقنية المعلومات / الشبكات والأمن"
+    }
+  },
+  {
+    "_id": "6b267bf9a3dce908a7a8c84d",
+    "before": {
+      "ar": "Textile",
+      "fr": "Textile"
+    },
+    "after": {
+      "fr": "Textile",
+      "ar": "النسيج"
+    }
+  },
+  {
+    "_id": "6b267bfaa3dce908a7a8c85b",
+    "before": {
+      "ar": "IT / Cloud",
+      "fr": "IT / Cloud"
+    },
+    "after": {
+      "fr": "IT / Cloud",
+      "ar": "تقنية المعلومات / الحوسبة السحابية"
+    }
+  },
+  {
+    "_id": "6b267bfba3dce908a7a8c869",
+    "before": {
+      "ar": "Conseil / Expertise métier",
+      "fr": "Conseil / Expertise métier"
+    },
+    "after": {
+      "fr": "Conseil / Expertise métier",
+      "ar": "الاستشارات / الخبرة القطاعية"
+    }
+  },
+  {
+    "_id": "6b267bffa3dce908a7a8c8a4",
+    "before": {
+      "ar": "Conseil, secteur bancaire et financier",
+      "fr": "Conseil, secteur bancaire et financier"
+    },
+    "after": {
+      "fr": "Conseil, secteur bancaire et financier",
+      "ar": "الاستشارات / القطاع البنكي والمالي"
+    }
+  },
+  {
+    "_id": "6b267c00a3dce908a7a8c8bd",
+    "before": {
+      "ar": "Industrie / Câblage",
+      "fr": "Industrie / Câblage"
+    },
+    "after": {
+      "fr": "Industrie / Câblage",
+      "ar": "الصناعة / التمديدات"
+    }
+  },
+  {
+    "_id": "6b267c01a3dce908a7a8c8cb",
+    "before": {
+      "ar": "Éducation / Formation",
+      "fr": "Éducation / Formation"
+    },
+    "after": {
+      "fr": "Éducation / Formation",
+      "ar": "التعليم / التكوين"
+    }
+  },
+  {
+    "_id": "6b267c01a3dce908a7a8c8d6",
+    "before": {
+      "ar": "Distribution / Retail",
+      "fr": "Distribution / Retail"
+    },
+    "after": {
+      "fr": "Distribution / Retail",
+      "ar": "التوزيع / التجزئة"
+    }
+  },
+  {
+    "_id": "6b267c03a3dce908a7a8c8f4",
+    "before": {
+      "ar": "Marketing digital",
+      "fr": "Marketing digital"
+    },
+    "after": {
+      "fr": "Marketing digital",
+      "ar": "التسويق الرقمي"
+    }
+  },
+  {
+    "_id": "6b267c05a3dce908a7a8c90a",
+    "before": {
+      "ar": "Télécoms / Services",
+      "fr": "Télécoms / Services"
+    },
+    "after": {
+      "fr": "Télécoms / Services",
+      "ar": "الاتصالات / الخدمات"
+    }
+  },
+  {
+    "_id": "6b268565fae78e9ed6b8895c",
+    "before": {
+      "ar": "Génie civil",
+      "fr": "Génie civil"
+    },
+    "after": {
+      "fr": "Génie civil",
+      "ar": "الهندسة المدنية"
+    }
+  },
+  {
+    "_id": "6b268566fae78e9ed6b88966",
+    "before": {
+      "ar": "Architecture",
+      "fr": "Architecture"
+    },
+    "after": {
+      "fr": "Architecture",
+      "ar": "العمارة"
+    }
+  },
+  {
+    "_id": "6b268567fae78e9ed6b8897a",
+    "before": {
+      "ar": "Gestion des ressources humaines",
+      "fr": "Gestion des ressources humaines"
+    },
+    "after": {
+      "fr": "Gestion des ressources humaines",
+      "ar": "إدارة الموارد البشرية"
+    }
+  },
+  {
+    "_id": "6b268568fae78e9ed6b8898b",
+    "before": {
+      "ar": "Droit privé ou Sciences économiques",
+      "fr": "Droit privé ou Sciences économiques"
+    },
+    "after": {
+      "fr": "Droit privé ou Sciences économiques",
+      "ar": "القانون الخاص أو العلوم الاقتصادية"
+    }
+  },
+  {
+    "_id": "6b268569fae78e9ed6b889a2",
+    "before": {
+      "ar": "Météorologie",
+      "fr": "Météorologie"
+    },
+    "after": {
+      "fr": "Météorologie",
+      "ar": "الأرصاد الجوية"
+    }
+  },
+  {
+    "_id": "6b26e58a3f470e16d158f75c",
+    "before": {
+      "ar": "Télécommunications / Fibre optique",
+      "fr": "Télécommunications / Fibre optique"
+    },
+    "after": {
+      "fr": "Télécommunications / Fibre optique",
+      "ar": "الاتصالات / الألياف البصرية"
+    }
+  },
+  {
+    "_id": "6b26e58a3f470e16d158f768",
+    "before": {
+      "ar": "Automobile / Électronique embarquée",
+      "fr": "Automobile / Électronique embarquée"
+    },
+    "after": {
+      "fr": "Automobile / Électronique embarquée",
+      "ar": "السيارات / الإلكترونيات المدمجة"
+    }
+  },
+  {
+    "_id": "6b26e58b3f470e16d158f778",
+    "before": {
+      "ar": "Banque / Core Banking System",
+      "fr": "Banque / Core Banking System"
+    },
+    "after": {
+      "fr": "Banque / Core Banking System",
+      "ar": "البنوك / نظام الخدمات المصرفية الأساسية"
+    }
+  },
+  {
+    "_id": "6b26e58b3f470e16d158f783",
+    "before": {
+      "ar": "Informatique / Support IT / Réseaux",
+      "fr": "Informatique / Support IT / Réseaux"
+    },
+    "after": {
+      "fr": "Informatique / Support IT / Réseaux",
+      "ar": "المعلوماتية / الدعم التقني / الشبكات"
+    }
+  },
+  {
+    "_id": "6b26e58c3f470e16d158f78f",
+    "before": {
+      "ar": "Informatique / Support / ERP",
+      "fr": "Informatique / Support / ERP"
+    },
+    "after": {
+      "fr": "Informatique / Support / ERP",
+      "ar": "المعلوماتية / الدعم / ERP"
+    }
+  },
+  {
+    "_id": "6b26e58c3f470e16d158f7a5",
+    "before": {
+      "ar": "Cybersécurité / Sécurité réseau",
+      "fr": "Cybersécurité / Sécurité réseau"
+    },
+    "after": {
+      "fr": "Cybersécurité / Sécurité réseau",
+      "ar": "الأمن السيبراني / أمن الشبكات"
+    }
+  },
+  {
+    "_id": "6b26e58d3f470e16d158f7b2",
+    "before": {
+      "ar": "Cybersécurité / IA / Cloud / IoT",
+      "fr": "Cybersécurité / IA / Cloud / IoT"
+    },
+    "after": {
+      "fr": "Cybersécurité / IA / Cloud / IoT",
+      "ar": "الأمن السيبراني / الذكاء الاصطناعي / الحوسبة السحابية / إنترنت الأشياء"
+    }
+  },
+  {
+    "_id": "6b26e58d3f470e16d158f7c4",
+    "before": {
+      "ar": "Réseaux / Cybersécurité",
+      "fr": "Réseaux / Cybersécurité"
+    },
+    "after": {
+      "fr": "Réseaux / Cybersécurité",
+      "ar": "الشبكات / الأمن السيبراني"
+    }
+  },
+  {
+    "_id": "6b26e58e3f470e16d158f7d0",
+    "before": {
+      "ar": "Informatique / IT / Développement / Cloud",
+      "fr": "Informatique / IT / Développement / Cloud"
+    },
+    "after": {
+      "fr": "Informatique / IT / Développement / Cloud",
+      "ar": "المعلوماتية / تقنية المعلومات / التطوير / الحوسبة السحابية"
+    }
+  },
+  {
+    "_id": "6b26e58f3f470e16d158f7e5",
+    "before": {
+      "ar": "Cloud / Microsoft 365 / Azure",
+      "fr": "Cloud / Microsoft 365 / Azure"
+    },
+    "after": {
+      "fr": "Cloud / Microsoft 365 / Azure",
+      "ar": "الحوسبة السحابية / Microsoft 365 / Azure"
+    }
+  },
+  {
+    "_id": "6b26e58f3f470e16d158f7f1",
+    "before": {
+      "ar": "Conseil / Organisation / Juridique / Finance / RH",
+      "fr": "Conseil / Organisation / Juridique / Finance / RH"
+    },
+    "after": {
+      "fr": "Conseil / Organisation / Juridique / Finance / RH",
+      "ar": "الاستشارات / التنظيم / القانون / المالية / الموارد البشرية"
+    }
+  },
+  {
+    "_id": "6b26e58f3f470e16d158f7fd",
+    "before": {
+      "ar": "Conseil / Expertise sectorielle / Banque et finance",
+      "fr": "Conseil / Expertise sectorielle / Banque et finance"
+    },
+    "after": {
+      "fr": "Conseil / Expertise sectorielle / Banque et finance",
+      "ar": "الاستشارات / الخبرة القطاعية / البنوك والمالية"
+    }
+  },
+  {
+    "_id": "6b26e5903f470e16d158f808",
+    "before": {
+      "ar": "Audit / Finance / Contrôle interne",
+      "fr": "Audit / Finance / Contrôle interne"
+    },
+    "after": {
+      "fr": "Audit / Finance / Contrôle interne",
+      "ar": "التدقيق / المالية / الرقابة الداخلية"
+    }
+  },
+  {
+    "_id": "6b26e5903f470e16d158f819",
+    "before": {
+      "ar": "Éducation / Encadrement",
+      "fr": "Éducation / Encadrement"
+    },
+    "after": {
+      "fr": "Éducation / Encadrement",
+      "ar": "التعليم / الإطار"
+    }
+  },
+  {
+    "_id": "6b26e5913f470e16d158f832",
+    "before": {
+      "ar": "Réseaux informatiques",
+      "fr": "Réseaux informatiques"
+    },
+    "after": {
+      "fr": "Réseaux informatiques",
+      "ar": "شبكات الحاسوب"
+    }
+  },
+  {
+    "_id": "6b26e5923f470e16d158f83e",
+    "before": {
+      "ar": "Télécommunications / Réseaux / Coordination opérationnelle",
+      "fr": "Télécommunications / Réseaux / Coordination opérationnelle"
+    },
+    "after": {
+      "fr": "Télécommunications / Réseaux / Coordination opérationnelle",
+      "ar": "الاتصالات / الشبكات / التنسيق العملياتي"
+    }
+  }
+]

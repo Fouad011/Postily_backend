@@ -1,0 +1,71 @@
+[
+  {
+    "_id": "6b267be9a3dce908a7a8c74a",
+    "before": {
+      "cityName": {
+        "ar": "Meknès (Agropolis)",
+        "fr": "Meknès (Agropolis)"
+      },
+      "regionName": {
+        "ar": "Meknès (Agropolis)",
+        "fr": "Meknès (Agropolis)"
+      }
+    },
+    "after": {
+      "cityName": {
+        "fr": "Meknès",
+        "ar": "Meknès"
+      },
+      "regionName": {
+        "fr": "Meknès",
+        "ar": "Meknès"
+      }
+    }
+  },
+  {
+    "_id": "6b267beaa3dce908a7a8c75b",
+    "before": {
+      "cityName": {
+        "ar": "Sophia Antipolis (France)",
+        "fr": "Sophia Antipolis (France)"
+      },
+      "regionName": {
+        "ar": "Sophia Antipolis (France)",
+        "fr": "Sophia Antipolis (France)"
+      }
+    },
+    "after": {
+      "cityName": {
+        "fr": "Sophia Antipolis",
+        "ar": "Sophia Antipolis"
+      },
+      "regionName": {
+        "fr": "Sophia Antipolis",
+        "ar": "Sophia Antipolis"
+      }
+    }
+  },
+  {
+    "_id": "6b267bf4a3dce908a7a8c7f8",
+    "before": {
+      "cityName": {
+        "ar": "Île-de-France (France)",
+        "fr": "Île-de-France (France)"
+      },
+      "regionName": {
+        "ar": "Île-de-France (France)",
+        "fr": "Île-de-France (France)"
+      }
+    },
+    "after": {
+      "cityName": {
+        "fr": "Île-de-France",
+        "ar": "Île-de-France"
+      },
+      "regionName": {
+        "fr": "Île-de-France",
+        "ar": "Île-de-France"
+      }
+    }
+  }
+]

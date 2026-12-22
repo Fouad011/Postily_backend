@@ -1,0 +1,13 @@
+[
+  {
+    "placeholder": "__NEW_ORG_ESHOP__",
+    "name": {
+      "fr": "Eshop",
+      "ar": "Eshop"
+    },
+    "slug": "eshop",
+    "city": "Casablanca",
+    "type": "private_company",
+    "sourceOffer": "6b267c04a3dce908a7a8c8fe"
+  }
+]

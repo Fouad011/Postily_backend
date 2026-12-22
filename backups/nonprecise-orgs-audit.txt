@@ -1,0 +1,55 @@
+--- 6b267bffa3dce908a7a8c8b1 | stagiaire-audit-interne | Stagiaire Audit Interne
+SRC csv:offres_emploi_format_formulaire_arabe
+HOW hajarradihk@gmail.com
+REQ Expérience : Aucune (stage) | Formation : Non précisé | Contrat : Stage rémunéré, 1 mois renouvelable | Candidature / Contact : hajarradihk@gmail.com
+DESC 1. Description de l'annonce (Stagiaire Audit Interne – Non précisée) Offre d'emploi publiée par Non précisée. Poste : « Stagiaire Audit Interne ». Secteur : Finance, Banque & Audit. 2. Présentation de l’opportunité Offre publiée par Non précisée pour « Stagiaire Audit Interne ». Lieu : Casablanca (Casablanca-Settat). Fiche basée sur les informations de l'annonce officielle. 3. Missions principales Extrait source : Stage au sein du département Audit Interne, à Sidi Maârouf (Casablanca). Durée d&#x27;1 mois avec possibilité de prolongation. Type de contrat : Stage rémunéré, 1 mois renouvelable 4
+--- 6b267c02a3dce908a7a8c8d8 | acheteurse | Acheteur(se)
+SRC csv:offres_emploi_format_formulaire_arabe
+HOW recrutementusg@gmail.com
+REQ Expérience : 2 ans min. en achats (retail / PGC) | Formation : Bac+3/5 | Candidature / Contact : recrutementusg@gmail.com | Remarques : L'annonce annonce 2 profils mais un seul est décrit
+DESC 1. Description de l'annonce (Acheteur(se) – Non précisée) Offre d'emploi publiée par Non précisée. Poste : « Acheteur(se) ». Secteur : Distribution / Retail. 2. Présentation de l’opportunité Offre publiée par Non précisée pour « Acheteur(se) ». Lieu : Casablanca (Casablanca-Settat). Fiche basée sur les informations de l'annonce officielle. 3. Missions principales Extrait source : Sourcing fournisseurs, négociation des prix et conditions, gestion de l&#x27;assortiment et optimisation des marges. Très à l&#x27;aise sur Excel. Informations complémentaires : L&#x27;annonce annonce 2 profils mais u
+--- 6b267c02a3dce908a7a8c8e0 | juriste | Juriste
+SRC csv:offres_emploi_format_formulaire_arabe
+HOW recrutement.cim2024@gmail.com
+REQ Expérience : Non précisé | Formation : Bac+5 Droit des affaires ou privé | Contrat : CDI | Candidature / Contact : recrutement.cim2024@gmail.com | Objet de l'email : Référence : JUR-CAS-2026 | Remarques : Disponibilité immédiate. Joindre CV et lettre de motivation
+DESC 1. Description de l'annonce (Juriste – Non précisée) Offre d'emploi publiée par Non précisée. Poste : « Juriste ». Secteur : Industrie, Énergie & Mines. 2. Présentation de l’opportunité Offre publiée par Non précisée pour « Juriste ». Lieu : Casablanca (Casablanca-Settat). 3. Missions principales Extrait source : Veille juridique et réglementaire ; rédaction et révision de contrats commerciaux ; gestion des litiges avec les avocats ; conseil aux directions ; dossiers de conformité (droit du travail, protection des données) ; notes d&#x27;analyse ; négociations ; archives juridiques. 4. Profil 
+--- 6b267c03a3dce908a7a8c8e8 | assistante-rh | Assistante RH
+SRC csv:offres_emploi_format_formulaire_arabe
+HOW yousra.laaroussi732@gmail.com
+REQ Expérience : 1 an souhaité | Formation : Bac+2/3 RH, gestion ou administration | Candidature / Contact : yousra.laaroussi732@gmail.com
+DESC 1. Description de l'annonce (Assistante RH – Non précisée) Offre d'emploi publiée par Non précisée. Poste : « Assistante RH ». Secteur : RH / BTP. 2. Présentation de l’opportunité Offre publiée par Non précisée pour « Assistante RH ». Lieu : Tanger (Tanger-Tétouan-Al Hoceïma). 3. Missions principales Extrait source : Gestion administrative du personnel et des dossiers collaborateurs ; participation au recrutement et à l&#x27;intégration ; suivi des absences, congés et pointages ; attestations ; archivage RH ; suivi de la paie et transmission des éléments variables. Maîtrise de Word et Excel. 4
+--- 6b267c04a3dce908a7a8c8fe | stagiaire-reseaux-informatiques | Stagiaire Réseaux Informatiques
+SRC csv:offres_emploi_format_formulaire_arabe
+HOW ferrami@eshop.ma
+REQ Expérience : Aucune (stage) | Formation : Bac+2 Réseaux informatiques | Contrat : Stage de 2 mois | Candidature / Contact : ferrami@eshop.ma
+DESC 1. Description de l'annonce (Stagiaire Réseaux Informatiques – Non précisée) Offre d'emploi publiée par Non précisée. Poste : « Stagiaire Réseaux Informatiques ». Secteur : IT / Réseaux et sécurité. 2. Présentation de l’opportunité Offre publiée par Non précisée pour « Stagiaire Réseaux Informatiques ». Lieu : Casablanca (Casablanca-Settat). 3. Missions principales Extrait source : Stage de 2 mois pour 2 stagiaires en réseaux informatiques, à Lissasfa (Casablanca). Bonnes connaissances de base en réseaux. Type de contrat : Stage de 2 mois 4. Profil recherché Niveau de diplôme demandé : Bac+2 (
+--- 6b26e58b3f470e16d158f77a | consultant-senior-expert-amplitude-hf | Consultant Senior / Expert Amplitude (H/F)
+SRC xlsx:offres_recrutement_descriptions_bilingues_300_mots | Annonce : candidature par message privé ou e-mail.
+HOW Envoyer votre CV à : zineb.idaoumessaoud@walitservices.com (objet : Consultant Senior / Expert Amplitude ).
+REQ خبرة من 8 إلى 12 سنة على حل CBS Amplitude. إتقان إعداد النظام والواجهات ونشر الوحدات والمعرفة الوظيفية الشاملة.
+DESC 1. Description de l'annonce (Consultant Senior / Expert Amplitude (H/F) – Walit Services (client non précisé)) Offre d'emploi publiée par Walit Services (client non précisé). Poste : « Consultant Senior / Expert Amplitude (H/F) ». Secteur : Banque / Core Banking System. 2. Présentation de l’opportunité Offre publiée par Walit Services (client non précisé) pour « Consultant Senior / Expert Amplitude (H/F) ». Lieu : Casablanca (Casablanca-Settat). 3. Missions principales Extrait source : Consultant Senior / Expert Amplitude (H/F) Présentation de l’opportunité Walit Services recherche un Consulta
+--- 6b26e58e3f470e16d158f7c6 | ingenieur-reseaux-securite-hf | Ingénieur Réseaux & Sécurité (H/F)
+SRC xlsx:offres_recrutement_descriptions_bilingues_300_mots | Île-de-France; télétravail occasionnel.
+HOW Envoyer votre CV à : chayma.aouina@it-explorer.com (objet : Candidature – Ingénieur Réseaux & Sécurité ).
+REQ Bac+2 minimum et 3 à 5 ans d’expérience en réseaux et sécurité.
+DESC 1. Description de l'annonce (Ingénieur Réseaux & Sécurité (H/F) – IT Explorer (client non précisé)) Offre d'emploi publiée par IT Explorer (client non précisé). Poste : « Ingénieur Réseaux & Sécurité (H/F) ». Secteur : Réseaux / Cybersécurité. 2. Présentation de l’opportunité Offre publiée par IT Explorer (client non précisé) pour « Ingénieur Réseaux & Sécurité (H/F) ». Lieu : Île-de-France, France. 3. Missions principales Extrait source : Présentation de l’opportunité IT Explorer recrute un(e) Ingénieur Réseaux & Sécurité (H/F) pour intervenir sur des projets de modernisation des infrastructu
+--- 6b26e5903f470e16d158f80a | stage-audit-interne | Stage – Audit Interne
+SRC xlsx:offres_recrutement_descriptions_bilingues_300_mots | Entreprise non nommée; stage rémunéré.
+HOW Envoyer votre CV à : hajarradihk@gmail.com (objet : Candidature – Stage Audit Interne ).
+REQ Profil et niveau d’études non précisés dans l’annonce. Lieu : Sidi Maârouf, Casablanca.
+DESC 1. Description de l'annonce (Stage – Audit Interne – Non précisée) Offre de stage publiée par Non précisée. Poste : « Stage – Audit Interne ». Secteur : Audit / Finance / Contrôle interne. 2. Présentation de l’opportunité Offre publiée par Non précisée pour « Stage – Audit Interne ». Lieu : Casablanca (Casablanca-Settat). 3. Missions principales Extrait source : Présentation de l’opportunité Une entreprise basée à Casablanca propose une opportunité de Stage – Audit Interne au sein de son département Audit Interne, situé à Sidi Maârouf, Casablanca. Missions principales Participer aux activités 
+--- 6b26e5913f470e16d158f81b | maitresse-dinternat-2 | Maîtresse d’internat
+SRC xlsx:offres_recrutement_descriptions_bilingues_300_mots | Lieu : Al Azhar, Casablanca.
+HOW Envoyer votre CV à : c.casa@forcemploi.ma (objet : Maîtresse d’internat ).
+REQ Niveau Bac ou plus. Sérieuse, responsable et organisée. Bon relationnel, écoute, patience et disponibilité pour travailler de nuit.
+DESC 1. Description de l'annonce (Maîtresse d’internat – Établissement de formation (client non précisé)) Offre d'emploi publiée par Établissement de formation (client non précisé). Poste : « Maîtresse d’internat ». Secteur : Éducation / Encadrement. 2. Présentation de l’opportunité Offre publiée par Établissement de formation (client non précisé) pour « Maîtresse d’internat ». Lieu : Casablanca (Casablanca-Settat). Fiche basée sur les informations de l'annonce officielle. 3. Missions principales Extrait source : Présentation de l’opportunité Un établissement de formation recrute une Maîtresse d’in
+--- 6b26e5913f470e16d158f823 | acheteurse-hf | Acheteur(se) (H/F)
+SRC xlsx:offres_recrutement_descriptions_bilingues_300_mots | Deux profils clés sont annoncés au total, mais le second intitulé n’est pas fourni dans l’extrait.
+HOW Envoyer votre CV à : recrutementusg@gmail.com (objet : Candidature – Acheteur(se) ).
+REQ Bac+3/5. Minimum 2 ans d’expérience en achats, idéalement retail/PGC. Bonnes capacités de négociation et maîtrise d’Excel.
+DESC 1. Description de l'annonce (Acheteur(se) (H/F) – Non précisée) Offre d'emploi publiée par Non précisée. Poste : « Acheteur(se) (H/F) ». Secteur : Distribution / Retail. 2. Présentation de l’opportunité Offre publiée par Non précisée pour « Acheteur(se) (H/F) ». Lieu : Casablanca (Casablanca-Settat). Fiche basée sur les informations de l'annonce officielle. 3. Missions principales Extrait source : Présentation de l’opportunité Une entreprise spécialisée dans la distribution et le retail recrute un(e) Acheteur(se) (H/F) pour renforcer ses équipes à Casablanca (Casablanca-Settat). 4. Profil rech
+--- 6b26e5923f470e16d158f834 | stage-reseaux-informatiques | Stage – Réseaux Informatiques
+SRC xlsx:offres_recrutement_descriptions_bilingues_300_mots | Durée : 2 mois. Deux stagiaires recherchés.
+HOW Envoyer votre CV à : ferrami@eshop.ma (objet : Candidature – Stage Réseaux Informatiques ).
+REQ Niveau Bac+2 en réseaux informatiques ou formation équivalente. Bonnes connaissances de base, motivation, sérieux et esprit d’équipe.
+DESC 1. Description de l'annonce (Stage – Réseaux Informatiques – Non précisée) Offre de stage publiée par Non précisée. Poste : « Stage – Réseaux Informatiques ». Secteur : Réseaux informatiques. 2. Présentation de l’opportunité Offre publiée par Non précisée pour « Stage – Réseaux Informatiques ». Lieu : Casablanca (Casablanca-Settat). 3. Missions principales Extrait source : Stage en Réseaux Informatiques – 2 postes disponibles Présentation de l’opportunité Eshop recrute deux stagiaires en réseaux informatiques pour une durée de deux mois au sein de son établissement situé à Casablanca, dans le 

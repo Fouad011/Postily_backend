@@ -1,0 +1,852 @@
+[
+  {
+    "_id": "6b25814b8a576f3fe54cc4fe",
+    "name": {
+      "ar": "الإدارة العمومية",
+      "fr": "Administration Publique"
+    },
+    "slug": "administration-publique",
+    "icon": "landmark",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 1,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.902Z",
+    "updatedAt": "2026-12-18T18:54:03.902Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc4ff",
+    "name": {
+      "ar": "الهندسة والمعلوميات",
+      "fr": "Ingénierie & IT"
+    },
+    "slug": "ingenieur",
+    "icon": "cpu",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 2,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.902Z",
+    "updatedAt": "2026-12-18T18:54:03.902Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc500",
+    "name": {
+      "ar": "الصحة والطب",
+      "fr": "Santé & Médecine"
+    },
+    "slug": "sante",
+    "icon": "heart-pulse",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 3,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.902Z",
+    "updatedAt": "2026-12-18T18:54:03.902Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc501",
+    "name": {
+      "ar": "التربية والتعليم",
+      "fr": "Éducation & Enseignement"
+    },
+    "slug": "education",
+    "icon": "graduation-cap",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 4,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.902Z",
+    "updatedAt": "2026-12-18T18:54:03.902Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc502",
+    "name": {
+      "ar": "المالية والبنوك والتدقيق",
+      "fr": "Finance, Banque & Audit"
+    },
+    "slug": "finance-banque",
+    "icon": "coins",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 5,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.903Z",
+    "updatedAt": "2026-12-18T18:54:03.903Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc503",
+    "name": {
+      "ar": "الصناعة والطاقة والمعادن",
+      "fr": "Industrie, Énergie & Mines"
+    },
+    "slug": "industrie-energie",
+    "icon": "factory",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 6,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.903Z",
+    "updatedAt": "2026-12-18T18:54:03.903Z"
+  },
+  {
+    "_id": "6b25814b8a576f3fe54cc504",
+    "name": {
+      "ar": "النقل واللوجستيك",
+      "fr": "Transport & Logistique"
+    },
+    "slug": "transport-logistique",
+    "icon": "train",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 7,
+    "__v": 0,
+    "createdAt": "2026-12-18T18:54:03.903Z",
+    "updatedAt": "2026-12-18T18:54:03.903Z"
+  },
+  {
+    "_id": "6b25972344542b9f271f3247",
+    "name": {
+      "ar": "القانون والتنظيم",
+      "fr": "Juridique & Réglementation"
+    },
+    "slug": "juridique",
+    "icon": "scale",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 30,
+    "createdAt": "2026-12-18T20:27:15.416Z",
+    "updatedAt": "2026-12-18T20:27:15.416Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b25972344542b9f271f325a",
+    "name": {
+      "ar": "السمعي البصري والتواصل",
+      "fr": "Audiovisuel & Communication"
+    },
+    "slug": "audiovisuel",
+    "icon": "camera",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 22,
+    "createdAt": "2026-12-18T20:27:15.854Z",
+    "updatedAt": "2026-12-18T20:27:15.854Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b25972344542b9f271f325e",
+    "name": {
+      "ar": "العلاقات الدولية والتعاون",
+      "fr": "Relations Internationales & Coopération"
+    },
+    "slug": "relations-internationales",
+    "icon": "globe",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 31,
+    "createdAt": "2026-12-18T20:27:15.977Z",
+    "updatedAt": "2026-12-18T20:27:15.977Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2597272ac77aecd443713c",
+    "name": {
+      "ar": "التعمير والبناء والأشغال العمومية",
+      "fr": "Urbanisme & BTP"
+    },
+    "slug": "urbanisme-btp",
+    "icon": "building-2",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 20,
+    "createdAt": "2026-12-18T20:27:19.216Z",
+    "updatedAt": "2026-12-18T20:27:19.216Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b25972aa0a55fb3c020944f",
+    "name": {
+      "ar": "الاتصالات والشبكات",
+      "fr": "Télécoms & Réseaux"
+    },
+    "slug": "telecoms-reseaux",
+    "icon": "radio-tower",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 25,
+    "createdAt": "2026-12-18T20:27:22.064Z",
+    "updatedAt": "2026-12-18T20:27:22.064Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b25972aa0a55fb3c020945c",
+    "name": {
+      "ar": "المعلوميات وتقنية المعلومات",
+      "fr": "Informatique & IT"
+    },
+    "slug": "informatique-it",
+    "icon": "monitor",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 10,
+    "createdAt": "2026-12-18T20:27:22.302Z",
+    "updatedAt": "2026-12-18T20:27:22.302Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267be8a3dce908a7a8c73d",
+    "name": {
+      "ar": "RH / BTP",
+      "fr": "RH / BTP"
+    },
+    "slug": "rh-btp",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:20.515Z",
+    "updatedAt": "2026-12-19T12:43:20.515Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267be9a3dce908a7a8c74e",
+    "name": {
+      "ar": "Logistique / Supply Chain",
+      "fr": "Logistique / Supply Chain"
+    },
+    "slug": "logistique-supply-chain",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:21.574Z",
+    "updatedAt": "2026-12-19T12:43:21.574Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267beca3dce908a7a8c778",
+    "name": {
+      "ar": "Automobile / Ingénierie",
+      "fr": "Automobile / Ingénierie"
+    },
+    "slug": "automobile-ingenierie",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:24.055Z",
+    "updatedAt": "2026-12-19T12:43:24.055Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267beca3dce908a7a8c783",
+    "name": {
+      "ar": "IT / Conseil",
+      "fr": "IT / Conseil"
+    },
+    "slug": "it-conseil",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:24.722Z",
+    "updatedAt": "2026-12-19T12:43:24.722Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bf0a3dce908a7a8c7b5",
+    "name": {
+      "ar": "IT / Cybersécurité",
+      "fr": "IT / Cybersécurité"
+    },
+    "slug": "it-cybersecurite",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:28.077Z",
+    "updatedAt": "2026-12-19T12:43:28.077Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bf4a3dce908a7a8c7fc",
+    "name": {
+      "ar": "IT / Réseaux et sécurité",
+      "fr": "IT / Réseaux et sécurité"
+    },
+    "slug": "it-reseaux-et-securite",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:32.605Z",
+    "updatedAt": "2026-12-19T12:43:32.605Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bf9a3dce908a7a8c84d",
+    "name": {
+      "ar": "Textile",
+      "fr": "Textile"
+    },
+    "slug": "textile",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:37.749Z",
+    "updatedAt": "2026-12-19T12:43:37.749Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bfaa3dce908a7a8c85b",
+    "name": {
+      "ar": "IT / Cloud",
+      "fr": "IT / Cloud"
+    },
+    "slug": "it-cloud",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:38.512Z",
+    "updatedAt": "2026-12-19T12:43:38.512Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bfba3dce908a7a8c869",
+    "name": {
+      "ar": "Conseil / Expertise métier",
+      "fr": "Conseil / Expertise métier"
+    },
+    "slug": "conseil-expertise-metier",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:39.370Z",
+    "updatedAt": "2026-12-19T12:43:39.370Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267bffa3dce908a7a8c8a4",
+    "name": {
+      "ar": "Conseil, secteur bancaire et financier",
+      "fr": "Conseil, secteur bancaire et financier"
+    },
+    "slug": "conseil-secteur-bancaire-et-financier",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:43.065Z",
+    "updatedAt": "2026-12-19T12:43:43.065Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267c00a3dce908a7a8c8bd",
+    "name": {
+      "ar": "Industrie / Câblage",
+      "fr": "Industrie / Câblage"
+    },
+    "slug": "industrie-cablage",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:44.564Z",
+    "updatedAt": "2026-12-19T12:43:44.564Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267c01a3dce908a7a8c8cb",
+    "name": {
+      "ar": "Éducation / Formation",
+      "fr": "Éducation / Formation"
+    },
+    "slug": "education-formation",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:45.343Z",
+    "updatedAt": "2026-12-19T12:43:45.343Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267c01a3dce908a7a8c8d6",
+    "name": {
+      "ar": "Distribution / Retail",
+      "fr": "Distribution / Retail"
+    },
+    "slug": "distribution-retail",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:45.960Z",
+    "updatedAt": "2026-12-19T12:43:45.960Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267c03a3dce908a7a8c8f4",
+    "name": {
+      "ar": "Marketing digital",
+      "fr": "Marketing digital"
+    },
+    "slug": "marketing-digital",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:47.749Z",
+    "updatedAt": "2026-12-19T12:43:47.749Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b267c05a3dce908a7a8c90a",
+    "name": {
+      "ar": "Télécoms / Services",
+      "fr": "Télécoms / Services"
+    },
+    "slug": "telecoms-services",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T12:43:49.091Z",
+    "updatedAt": "2026-12-19T12:43:49.091Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b268564fae78e9ed6b88945",
+    "name": {
+      "ar": "Doctorat en Sciences Économiques",
+      "fr": "Doctorat en Sciences Économiques"
+    },
+    "slug": "doctorat-en-sciences-economiques",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T13:23:48.919Z",
+    "updatedAt": "2026-12-19T13:23:48.919Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b268565fae78e9ed6b8895c",
+    "name": {
+      "ar": "Génie civil",
+      "fr": "Génie civil"
+    },
+    "slug": "genie-civil",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T13:23:49.742Z",
+    "updatedAt": "2026-12-19T13:23:49.742Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b268566fae78e9ed6b88966",
+    "name": {
+      "ar": "Architecture",
+      "fr": "Architecture"
+    },
+    "slug": "architecture",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T13:23:50.326Z",
+    "updatedAt": "2026-12-19T13:23:50.326Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b268567fae78e9ed6b8897a",
+    "name": {
+      "ar": "Gestion des ressources humaines",
+      "fr": "Gestion des ressources humaines"
+    },
+    "slug": "gestion-des-ressources-humaines",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T13:23:51.549Z",
+    "updatedAt": "2026-12-19T13:23:51.549Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b268568fae78e9ed6b8898b",
+    "name": {
+      "ar": "Droit privé ou Sciences économiques",
+      "fr": "Droit privé ou Sciences économiques"
+    },
+    "slug": "droit-prive-ou-sciences-economiques",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T13:23:52.572Z",
+    "updatedAt": "2026-12-19T13:23:52.572Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b268569fae78e9ed6b889a2",
+    "name": {
+      "ar": "Météorologie",
+      "fr": "Météorologie"
+    },
+    "slug": "meteorologie",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T13:23:53.908Z",
+    "updatedAt": "2026-12-19T13:23:53.908Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58a3f470e16d158f75c",
+    "name": {
+      "ar": "Télécommunications / Fibre optique",
+      "fr": "Télécommunications / Fibre optique"
+    },
+    "slug": "telecommunications-fibre-optique",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:02.227Z",
+    "updatedAt": "2026-12-19T20:14:02.227Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58a3f470e16d158f768",
+    "name": {
+      "ar": "Automobile / Électronique embarquée",
+      "fr": "Automobile / Électronique embarquée"
+    },
+    "slug": "automobile-electronique-embarquee",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:02.705Z",
+    "updatedAt": "2026-12-19T20:14:02.705Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58b3f470e16d158f778",
+    "name": {
+      "ar": "Banque / Core Banking System",
+      "fr": "Banque / Core Banking System"
+    },
+    "slug": "banque-core-banking-system",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:03.276Z",
+    "updatedAt": "2026-12-19T20:14:03.276Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58b3f470e16d158f783",
+    "name": {
+      "ar": "Informatique / Support IT / Réseaux",
+      "fr": "Informatique / Support IT / Réseaux"
+    },
+    "slug": "informatique-support-it-reseaux",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:03.660Z",
+    "updatedAt": "2026-12-19T20:14:03.660Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58c3f470e16d158f78f",
+    "name": {
+      "ar": "Informatique / Support / ERP",
+      "fr": "Informatique / Support / ERP"
+    },
+    "slug": "informatique-support-erp",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:04.094Z",
+    "updatedAt": "2026-12-19T20:14:04.094Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58c3f470e16d158f7a5",
+    "name": {
+      "ar": "Cybersécurité / Sécurité réseau",
+      "fr": "Cybersécurité / Sécurité réseau"
+    },
+    "slug": "cybersecurite-securite-reseau",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:04.894Z",
+    "updatedAt": "2026-12-19T20:14:04.894Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58d3f470e16d158f7b2",
+    "name": {
+      "ar": "Cybersécurité / IA / Cloud / IoT",
+      "fr": "Cybersécurité / IA / Cloud / IoT"
+    },
+    "slug": "cybersecurite-ia-cloud-iot",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:05.354Z",
+    "updatedAt": "2026-12-19T20:14:05.354Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58d3f470e16d158f7c4",
+    "name": {
+      "ar": "Réseaux / Cybersécurité",
+      "fr": "Réseaux / Cybersécurité"
+    },
+    "slug": "reseaux-cybersecurite",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:05.957Z",
+    "updatedAt": "2026-12-19T20:14:05.957Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58e3f470e16d158f7d0",
+    "name": {
+      "ar": "Informatique / IT / Développement / Cloud",
+      "fr": "Informatique / IT / Développement / Cloud"
+    },
+    "slug": "informatique-it-developpement-cloud",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:06.385Z",
+    "updatedAt": "2026-12-19T20:14:06.385Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58f3f470e16d158f7e5",
+    "name": {
+      "ar": "Cloud / Microsoft 365 / Azure",
+      "fr": "Cloud / Microsoft 365 / Azure"
+    },
+    "slug": "cloud-microsoft-365-azure",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:07.149Z",
+    "updatedAt": "2026-12-19T20:14:07.149Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58f3f470e16d158f7f1",
+    "name": {
+      "ar": "Conseil / Organisation / Juridique / Finance / RH",
+      "fr": "Conseil / Organisation / Juridique / Finance / RH"
+    },
+    "slug": "conseil-organisation-juridique-finance-rh",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:07.561Z",
+    "updatedAt": "2026-12-19T20:14:07.561Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e58f3f470e16d158f7fd",
+    "name": {
+      "ar": "Conseil / Expertise sectorielle / Banque et finance",
+      "fr": "Conseil / Expertise sectorielle / Banque et finance"
+    },
+    "slug": "conseil-expertise-sectorielle-banque-et-finance",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:07.984Z",
+    "updatedAt": "2026-12-19T20:14:07.984Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e5903f470e16d158f808",
+    "name": {
+      "ar": "Audit / Finance / Contrôle interne",
+      "fr": "Audit / Finance / Contrôle interne"
+    },
+    "slug": "audit-finance-controle-interne",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:08.384Z",
+    "updatedAt": "2026-12-19T20:14:08.384Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e5903f470e16d158f819",
+    "name": {
+      "ar": "Éducation / Encadrement",
+      "fr": "Éducation / Encadrement"
+    },
+    "slug": "education-encadrement",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:08.978Z",
+    "updatedAt": "2026-12-19T20:14:08.978Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e5913f470e16d158f832",
+    "name": {
+      "ar": "Réseaux informatiques",
+      "fr": "Réseaux informatiques"
+    },
+    "slug": "reseaux-informatiques",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:09.991Z",
+    "updatedAt": "2026-12-19T20:14:09.991Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b26e5923f470e16d158f83e",
+    "name": {
+      "ar": "Télécommunications / Réseaux / Coordination opérationnelle",
+      "fr": "Télécommunications / Réseaux / Coordination opérationnelle"
+    },
+    "slug": "telecommunications-reseaux-coordination-operationnelle",
+    "icon": "briefcase",
+    "description": {
+      "ar": "",
+      "fr": ""
+    },
+    "order": 999,
+    "createdAt": "2026-12-19T20:14:10.414Z",
+    "updatedAt": "2026-12-19T20:14:10.414Z",
+    "__v": 0
+  }
+]
