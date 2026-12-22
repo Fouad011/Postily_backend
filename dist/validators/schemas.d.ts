@@ -193,11 +193,11 @@ export declare const bulkActionSchema: z.ZodObject<{
     ids: z.ZodArray<z.ZodString, "many">;
     action: z.ZodEnum<["publish", "expire", "delete", "feature", "unfeature"]>;
 }, "strip", z.ZodTypeAny, {
-    ids: string[];
     action: "delete" | "publish" | "expire" | "feature" | "unfeature";
+    ids: string[];
 }, {
-    ids: string[];
     action: "delete" | "publish" | "expire" | "feature" | "unfeature";
+    ids: string[];
 }>;
 export declare const organizationInputSchema: z.ZodObject<{
     name: z.ZodObject<{

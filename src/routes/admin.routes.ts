@@ -29,9 +29,43 @@ import { fetchOfficialAdSenseStats, getConfiguredPublisherId, normalizePublisher
 import { DIPLOMA_LEVELS, normalizeAnnouncementRefs, normalizeSelectItem } from '../utils/normalize.js';
 import { getOverview, getDayDetail, getAnnouncementOverview, getAnnouncementDayDetail } from '../services/dashboard.service.js';
 
+import { z } from 'zod';
+import { AdminAuditLog } from '../models/index.js';
+import { requireObjectIdParam, sensitiveAdminRateLimit, auditAdmin, adminMutationOriginCheck } from '../middleware/adminSecurity.js';
+import { validateQuery } from '../middleware/errorHandler.js';
+
+
 const router = Router();
+const adminWriteLimiter = sensitiveAdminRateLimit(120);
+const adminSensitiveLimiter = sensitiveAdminRateLimit(30);
+const adminUploadLimiter = sensitiveAdminRateLimit(60);
+
+const dashboardQuerySchema = z.object({
+  preset: z.enum(['today','7d','30d','12m','custom']).optional(),
+  from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+});
+
+const dayDetailQuerySchema = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
+
+const listAnnouncementsQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).max(10000).optional().default(1),
+  limit: z.coerce.number().int().min(1).max(100).optional().default(20),
+  status: z.enum(['draft','published','expired']).optional(),
+  type: z.enum(['job','concours','internship','result','guide']).optional(),
+  q: z.string().trim().max(120).optional(),
+});
+
+const listQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).max(10000).optional().default(1),
+  limit: z.coerce.number().int().min(1).max(100).optional().default(50),
+  q: z.string().trim().max(120).optional(),
+});
 router.use(requireAuth);
 router.use(requirePasswordChanged);
+router.use(adminMutationOriginCheck);
 
 async function uniqueSlug(
   model: typeof Announcement | typeof Organization | typeof Category | typeof Article,
@@ -50,7 +84,7 @@ async function uniqueSlug(
   }
 }
 
-router.get('/dashboard/overview', async (req, res, next) => {
+router.get('/dashboard/overview', validateQuery(dashboardQuerySchema), async (req, res, next) => {
   try {
     const data = await getOverview(req.query as Record<string, unknown>);
     res.json(data);
@@ -59,7 +93,7 @@ router.get('/dashboard/overview', async (req, res, next) => {
   }
 });
 
-router.get('/dashboard/day-detail', async (req, res, next) => {
+router.get('/dashboard/day-detail', validateQuery(dayDetailQuerySchema), async (req, res, next) => {
   try {
     const date = String(req.query.date || '');
     const data = await getDayDetail(date);
@@ -69,9 +103,10 @@ router.get('/dashboard/day-detail', async (req, res, next) => {
   }
 });
 
-router.get('/dashboard/announcement/:id/overview', async (req, res, next) => {
+router.get('/dashboard/announcement/:id/overview', requireObjectIdParam('id'), validateQuery(dashboardQuerySchema), async (req, res, next) => {
   try {
-    const data = await getAnnouncementOverview(req.params.id, req.query as Record<string, unknown>);
+    const id = String(req.params.id);
+    const data = await getAnnouncementOverview(id, req.query as Record<string, unknown>);
     if (!data) throw new AppError('Annonce introuvable', 404);
     res.json(data);
   } catch (err) {
@@ -79,9 +114,10 @@ router.get('/dashboard/announcement/:id/overview', async (req, res, next) => {
   }
 });
 
-router.get('/dashboard/announcement/:id/day-detail', async (req, res, next) => {
+router.get('/dashboard/announcement/:id/day-detail', requireObjectIdParam('id'), validateQuery(dayDetailQuerySchema), async (req, res, next) => {
   try {
-    const data = await getAnnouncementDayDetail(req.params.id, String(req.query.date || ''));
+    const id = String(req.params.id);
+    const data = await getAnnouncementDayDetail(id, String(req.query.date || ''));
     res.json(data);
   } catch (err) {
     next(err);
@@ -191,7 +227,7 @@ router.get('/stats', async (_req, res, next) => {
 });
 
 // File upload (PDF / images -> WebP)
-router.post('/upload', uploadMiddleware.array('files', 5), async (req, res, next) => {
+router.post('/upload', adminUploadLimiter, auditAdmin('upload','file'), uploadMiddleware.array('files', 5), async (req, res, next) => {
   try {
     const files = req.files as Express.Multer.File[] | undefined;
     if (!files || files.length === 0) {
@@ -205,7 +241,7 @@ router.post('/upload', uploadMiddleware.array('files', 5), async (req, res, next
 });
 
 // Announcements CRUD
-router.get('/announcements', async (req, res, next) => {
+router.get('/announcements', validateQuery(listAnnouncementsQuerySchema), async (req, res, next) => {
   try {
     const page = Math.max(1, parseInt(String(req.query.page || '1'), 10) || 1);
     const limit = Math.min(50, Math.max(1, parseInt(String(req.query.limit || '20'), 10) || 20));
@@ -239,7 +275,7 @@ router.get('/announcements', async (req, res, next) => {
 });
 
 // Export announcements as CSV (admin + editor)
-router.get('/announcements/export', async (req, res, next) => {
+router.get('/announcements/export', adminSensitiveLimiter, auditAdmin('export','announcement'), async (req, res, next) => {
   try {
     const status = req.query.status as string | undefined;
     const type = req.query.type as string | undefined;
@@ -371,7 +407,7 @@ function parseDateValue(value: string): Date | undefined {
 }
 
 // Import announcements from CSV (admin + editor)
-router.post('/announcements/import', csvUploadMiddleware.single('file'), async (req, res, next) => {
+router.post('/announcements/import', requireRole('admin'), adminSensitiveLimiter, auditAdmin('import','announcement'), csvUploadMiddleware.single('file'), async (req, res, next) => {
   try {
     const file = req.file;
     if (!file) throw new AppError('CSV file is required (field name: file)', 400);
@@ -512,7 +548,7 @@ router.post('/announcements/import', csvUploadMiddleware.single('file'), async (
   }
 });
 
-router.get('/announcements/:id', async (req, res, next) => {
+router.get('/announcements/:id', requireObjectIdParam('id'), async (req, res, next) => {
   try {
     const doc = await Announcement.findById(req.params.id).lean();
     if (!doc) throw new AppError('Announcement not found', 404);
@@ -522,7 +558,7 @@ router.get('/announcements/:id', async (req, res, next) => {
   }
 });
 
-router.post('/announcements', validateBody(announcementInputSchema), async (req, res, next) => {
+router.post('/announcements', adminWriteLimiter, auditAdmin('create','announcement'), validateBody(announcementInputSchema), async (req, res, next) => {
   try {
     const data = req.body;
     const slug = await uniqueSlug(Announcement, data.slug || data.title.fr);
@@ -537,7 +573,7 @@ router.post('/announcements', validateBody(announcementInputSchema), async (req,
   }
 });
 
-router.put('/announcements/:id', validateBody(announcementInputSchema), async (req, res, next) => {
+router.put('/announcements/:id', requireObjectIdParam('id'), adminWriteLimiter, auditAdmin('update','announcement'), validateBody(announcementInputSchema), async (req, res, next) => {
   try {
     const data = req.body;
     const id = String(req.params.id);
@@ -556,7 +592,7 @@ router.put('/announcements/:id', validateBody(announcementInputSchema), async (r
   }
 });
 
-router.post('/announcements/:id/duplicate', async (req, res, next) => {
+router.post('/announcements/:id/duplicate', requireObjectIdParam('id'), adminWriteLimiter, auditAdmin('duplicate','announcement'), async (req, res, next) => {
   try {
     const source = await Announcement.findById(req.params.id).lean();
     if (!source) throw new AppError('Announcement not found', 404);
@@ -581,7 +617,7 @@ router.post('/announcements/:id/duplicate', async (req, res, next) => {
   }
 });
 
-router.post('/announcements/bulk', validateBody(bulkActionSchema), async (req, res, next) => {
+router.post('/announcements/bulk', adminWriteLimiter, auditAdmin('bulk','announcement'), validateBody(bulkActionSchema), async (req, res, next) => {
   try {
     const { ids, action } = req.body as { ids: string[]; action: string };
     let result;
@@ -602,7 +638,7 @@ router.post('/announcements/bulk', validateBody(bulkActionSchema), async (req, r
   }
 });
 
-router.delete('/announcements/:id', async (req, res, next) => {
+router.delete('/announcements/:id', requireRole('admin'), requireObjectIdParam('id'), adminWriteLimiter, auditAdmin('delete','announcement'), async (req, res, next) => {
   try {
     const deleted = await Announcement.findByIdAndDelete(req.params.id);
     if (!deleted) throw new AppError('Announcement not found', 404);
@@ -622,7 +658,7 @@ router.get('/organizations', async (_req, res, next) => {
   }
 });
 
-router.post('/organizations', validateBody(organizationInputSchema), async (req, res, next) => {
+router.post('/organizations', adminWriteLimiter, auditAdmin('create','organization'), validateBody(organizationInputSchema), async (req, res, next) => {
   try {
     const data = req.body;
     const slug = await uniqueSlug(Organization, data.slug || data.name.fr);
@@ -633,7 +669,7 @@ router.post('/organizations', validateBody(organizationInputSchema), async (req,
   }
 });
 
-router.put('/organizations/:id', validateBody(organizationInputSchema), async (req, res, next) => {
+router.put('/organizations/:id', requireObjectIdParam('id'), adminWriteLimiter, auditAdmin('update','organization'), validateBody(organizationInputSchema), async (req, res, next) => {
   try {
     const data = req.body;
     const id = String(req.params.id);
@@ -650,7 +686,7 @@ router.put('/organizations/:id', validateBody(organizationInputSchema), async (r
   }
 });
 
-router.delete('/organizations/:id', requireRole('admin'), async (req, res, next) => {
+router.delete('/organizations/:id', requireRole('admin'), requireObjectIdParam('id'), adminWriteLimiter, auditAdmin('delete','organization'), async (req, res, next) => {
   try {
     const deleted = await Organization.findByIdAndDelete(req.params.id);
     if (!deleted) throw new AppError('Organization not found', 404);
@@ -670,7 +706,7 @@ router.get('/categories', async (_req, res, next) => {
   }
 });
 
-router.post('/categories', validateBody(categoryInputSchema), async (req, res, next) => {
+router.post('/categories', adminWriteLimiter, auditAdmin('create','category'), validateBody(categoryInputSchema), async (req, res, next) => {
   try {
     const data = req.body;
     const slug = await uniqueSlug(Category, data.slug || data.name.fr);
@@ -681,7 +717,7 @@ router.post('/categories', validateBody(categoryInputSchema), async (req, res, n
   }
 });
 
-router.put('/categories/:id', validateBody(categoryInputSchema), async (req, res, next) => {
+router.put('/categories/:id', requireObjectIdParam('id'), adminWriteLimiter, auditAdmin('update','category'), validateBody(categoryInputSchema), async (req, res, next) => {
   try {
     const data = req.body;
     const id = String(req.params.id);
@@ -698,7 +734,7 @@ router.put('/categories/:id', validateBody(categoryInputSchema), async (req, res
   }
 });
 
-router.delete('/categories/:id', requireRole('admin'), async (req, res, next) => {
+router.delete('/categories/:id', requireRole('admin'), requireObjectIdParam('id'), adminWriteLimiter, auditAdmin('delete','category'), async (req, res, next) => {
   try {
     const deleted = await Category.findByIdAndDelete(req.params.id);
     if (!deleted) throw new AppError('Category not found', 404);
@@ -736,7 +772,7 @@ router.get('/articles', async (_req, res, next) => {
   }
 });
 
-router.post('/articles', validateBody(articleInputSchema), async (req, res, next) => {
+router.post('/articles', adminWriteLimiter, auditAdmin('create','article'), validateBody(articleInputSchema), async (req, res, next) => {
   try {
     const data = req.body;
     const slug = await uniqueSlug(Article, data.slug || data.title.fr);
@@ -747,7 +783,7 @@ router.post('/articles', validateBody(articleInputSchema), async (req, res, next
   }
 });
 
-router.put('/articles/:id', validateBody(articleInputSchema), async (req, res, next) => {
+router.put('/articles/:id', requireObjectIdParam('id'), adminWriteLimiter, auditAdmin('update','article'), validateBody(articleInputSchema), async (req, res, next) => {
   try {
     const data = req.body;
     const id = String(req.params.id);
@@ -764,7 +800,7 @@ router.put('/articles/:id', validateBody(articleInputSchema), async (req, res, n
   }
 });
 
-router.delete('/articles/:id', async (req, res, next) => {
+router.delete('/articles/:id', requireRole('admin'), requireObjectIdParam('id'), adminWriteLimiter, auditAdmin('delete','article'), async (req, res, next) => {
   try {
     const deleted = await Article.findByIdAndDelete(req.params.id);
     if (!deleted) throw new AppError('Article not found', 404);
@@ -863,7 +899,7 @@ router.get('/ads/stats', async (_req, res, next) => {
 });
 
 // Official AdSense figures, only when server-side API access is configured.
-router.get('/ads/adsense-stats', requireRole('admin'), async (_req, res, next) => {
+router.get('/ads/adsense-stats', requireRole('admin'), adminSensitiveLimiter, async (_req, res, next) => {
   try {
     res.json(await fetchOfficialAdSenseStats());
   } catch (err) {
@@ -905,7 +941,7 @@ router.get('/ads', async (_req, res, next) => {
   }
 });
 
-router.get('/ads/:id', async (req, res, next) => {
+router.get('/ads/:id', requireObjectIdParam('id'), async (req, res, next) => {
   try {
     const doc = await Ad.findById(req.params.id).lean();
     if (!doc) throw new AppError('Campagne introuvable', 404);
@@ -915,7 +951,7 @@ router.get('/ads/:id', async (req, res, next) => {
   }
 });
 
-router.post('/ads', requireRole('admin'), validateBody(campaignInputSchema), async (req, res, next) => {
+router.post('/ads', requireRole('admin'), adminWriteLimiter, auditAdmin('create','ad'), validateBody(campaignInputSchema), async (req, res, next) => {
   try {
     const created = await Ad.create({ ...buildCampaignPayload(req.body), createdBy: req.admin?.id });
     res.status(201).json({ ad: withComputedStatus(created) });
@@ -924,7 +960,7 @@ router.post('/ads', requireRole('admin'), validateBody(campaignInputSchema), asy
   }
 });
 
-router.put('/ads/:id', requireRole('admin'), validateBody(campaignInputSchema), async (req, res, next) => {
+router.put('/ads/:id', requireRole('admin'), requireObjectIdParam('id'), adminWriteLimiter, auditAdmin('update','ad'), validateBody(campaignInputSchema), async (req, res, next) => {
   try {
     const updated = await Ad.findByIdAndUpdate(
       req.params.id,
@@ -938,7 +974,7 @@ router.put('/ads/:id', requireRole('admin'), validateBody(campaignInputSchema), 
   }
 });
 
-router.post('/ads/:id/status', requireRole('admin'), validateBody(campaignStatusSchema), async (req, res, next) => {
+router.post('/ads/:id/status', requireRole('admin'), requireObjectIdParam('id'), adminWriteLimiter, auditAdmin('status','ad'), validateBody(campaignStatusSchema), async (req, res, next) => {
   try {
     const { action } = req.body as { action: 'activate' | 'pause' | 'archive' };
     const doc = await Ad.findById(req.params.id);
@@ -961,7 +997,7 @@ router.post('/ads/:id/status', requireRole('admin'), validateBody(campaignStatus
   }
 });
 
-router.delete('/ads/:id', requireRole('admin'), async (req, res, next) => {
+router.delete('/ads/:id', requireRole('admin'), requireObjectIdParam('id'), adminWriteLimiter, auditAdmin('delete','ad'), async (req, res, next) => {
   try {
     const deleted = await Ad.findByIdAndDelete(req.params.id);
     if (!deleted) throw new AppError('Campagne introuvable', 404);
@@ -983,7 +1019,7 @@ router.get('/users', requireRole('admin'), async (_req, res, next) => {
   }
 });
 
-router.post('/users', requireRole('admin'), async (req, res, next) => {
+router.post('/users', requireRole('admin'), adminSensitiveLimiter, auditAdmin('create','user'), async (req, res, next) => {
   try {
     const { name, email, password, role } = req.body as {
       name: string;
