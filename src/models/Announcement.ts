@@ -31,12 +31,14 @@ export interface IAnnouncement extends Document {
   requirements?: Partial<BilingualText>;
   howToApply?: Partial<BilingualText>;
   officialLink?: string;
+  applicationEmail?: string;
   attachments: AttachmentItem[];
   source?: string;
   status: AnnouncementStatus;
   views: number;
   featured: boolean;
   tags: string[];
+  isActive: boolean;
   createdBy?: Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
@@ -85,13 +87,15 @@ const AnnouncementSchema = new Schema<IAnnouncement>(
     requirements: { type: OptionalBilingualSchema, default: () => ({ ar: '', fr: '' }) },
     howToApply: { type: OptionalBilingualSchema, default: () => ({ ar: '', fr: '' }) },
     officialLink: { type: String, default: '' },
+    applicationEmail: { type: String, default: '' },
     attachments: { type: [AttachmentSchema], default: [] },
     source: { type: String, default: '' },
-    status: {
-      type: String,
-      enum: ['draft', 'published', 'expired'],
-      default: 'published',
-    },
+  status: {
+    type: String,
+    enum: ['draft', 'published', 'expired'],
+    default: 'published',
+  },
+  isActive: { type: Boolean, default: true },
     views: { type: Number, default: 0 },
     featured: { type: Boolean, default: false },
     tags: { type: [String], default: [] },

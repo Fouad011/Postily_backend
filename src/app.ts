@@ -16,6 +16,18 @@ import seoRoutes from './routes/seo.routes.js';
 import adminRoutes from './routes/admin.routes.js';
 import analyticsRoutes from './routes/analytics.routes.js';
 
+import userAuthRoutes from './routes/user.auth.routes.js';
+import walletRoutes from './routes/wallet.routes.js';
+import adminSettingsRoutes from './routes/admin.settings.routes.js';
+import adminPaymentsRoutes from './routes/admin.payments.routes.js';
+import userCvRoutes from './routes/user.cv.routes.js';
+import gmailRoutes from './routes/gmail.routes.js';
+import userApplicationsRoutes from './routes/user.applications.routes.js';
+import userNotificationsRoutes from './routes/user.notifications.routes.js';
+import userFilesRoutes from './routes/user.files.routes.js';
+import adminFilesRoutes from './routes/admin.files.routes.js';
+import userAgentRoutes from './routes/user.agent.routes.js';
+
 function buildAllowedOrigins(): Set<string> {
   const allowed = new Set<string>();
   for (const raw of [env.CLIENT_URL, env.SITE_URL]) {
@@ -112,7 +124,20 @@ export function createApp() {
   app.use('/api/ads', adsRoutes);
   app.use('/api/subscribers', subscribersRoutes);
   app.use('/api/admin', adminRoutes);
+  app.use('/api/admin/settings', adminSettingsRoutes);
+  app.use('/api/admin/payments', adminPaymentsRoutes);
   app.use('/api/analytics', analyticsRoutes);
+
+  // User-facing (job seeker) API
+  app.use('/api/user/auth', userAuthRoutes);
+  app.use('/api/user/wallet', walletRoutes);
+  app.use('/api/user/cv', userCvRoutes);
+  app.use('/api/user/gmail', gmailRoutes);
+  app.use('/api/user/applications', userApplicationsRoutes);
+  app.use('/api/user/notifications', userNotificationsRoutes);
+  app.use('/api/user/files', userFilesRoutes);
+  app.use('/api/user/agent', userAgentRoutes);
+  app.use('/api/admin/files', adminFilesRoutes);
   app.use('/', seoRoutes);
 
   // Optionally serve built client in production

@@ -46,6 +46,7 @@ export const announcementInputSchema = z.object({
   requirements: bilingualOptional,
   howToApply: bilingualOptional,
   officialLink: z.string().optional().default(''),
+  applicationEmail: z.string().max(200).optional().default(''),
   attachments: z
     .array(
       z.object({

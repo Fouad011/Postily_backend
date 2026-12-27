@@ -443,8 +443,7 @@ router.get('/articles/:slug', async (req, res, next) => {
 
 router.post('/contact', validateBody(contactInputSchema), async (req, res) => {
   // In production, forward via SMTP/Resend/Nodemailer. Logged safely here.
-  const { name, email, subject } = req.body as { name: string; email: string; subject: string };
-  console.log(`[Contact] Inquiry from ${name} <${email}>: ${subject}`);
+  console.log('[Contact] New inquiry received');
   res.status(201).json({ message: 'Message received. Our editorial team will reply shortly.' });
 });
 

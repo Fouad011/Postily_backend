@@ -65,6 +65,7 @@ const listQuerySchema = z.object({
 });
 router.use(requireAuth);
 router.use(requirePasswordChanged);
+router.use(requireRole('admin', 'editor'));
 router.use(adminMutationOriginCheck);
 
 async function uniqueSlug(

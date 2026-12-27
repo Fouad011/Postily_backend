@@ -1,0 +1,180 @@
+import assert from 'node:assert/strict';
+import test, { after, before } from 'node:test';
+import { google } from 'googleapis';
+import mongoose from 'mongoose';
+import { startTestDb, stopTestDb, clearTestDb, seedActiveAiPrompts } from './testDb.js';
+import { Announcement, Category, CityRegion, GmailConnection, JobApplication, Organization, User, UserCv } from '../models/index.js';
+import { buildGoogleAuthUrl, verifyOauthState, sendApplicationEmail, disconnectGmail } from '../services/gmail.service.js';
+import { getOrCreateSettings } from '../services/settings.service.js';
+import { encryptString, decryptString } from '../utils/crypto.js';
+import { scoreCvAgainstOffer, generateApplicationEmail } from '../services/ai.service.js';
+import { findAndPrepareMatchesForUser } from '../services/matching.service.js';
+import { processAutonomousUsers, getAgentOverview } from '../services/agentRunner.service.js';
+import { ignorePreparedApplication, restoreIgnoredApplication } from '../services/application.service.js';
+
+process.env.TOKEN_ENCRYPTION_KEY = 'a'.repeat(64);
+process.env.GOOGLE_CLIENT_ID = 'test-client-id.apps.googleusercontent.com';
+process.env.GOOGLE_CLIENT_SECRET = 'test-client-secret';
+process.env.GOOGLE_REDIRECT_URI = 'https://www.postily.ma/api/user/gmail/callback';
+
+before(() => startTestDb());
+after(() => stopTestDb());
+
+test('Gmail OAuth state is signed and scoped, tokens are encrypted, disconnect clears secrets', async () => {
+  await clearTestDb();
+  const user = await User.create({ name: 'Gmail User', email: 'gmail@test.ma', passwordHash: 'x', walletBalanceCents: 1000 });
+  const { url, state } = buildGoogleAuthUrl(String(user._id));
+  assert.match(url, /accounts\.google\.com/);
+  assert.match(url, /gmail\.send/);
+  assert.match(url, /access_type=offline/);
+  assert.equal(verifyOauthState(state).userId, String(user._id));
+  assert.throws(() => verifyOauthState('invalid.state.token'));
+
+  await GmailConnection.create({
+    user: user._id,
+    googleEmail: 'gmail@test.ma',
+    encryptedAccessToken: encryptString('access-secret'),
+    encryptedRefreshToken: encryptString('refresh-secret'),
+    status: 'connected',
+  });
+  const saved = await GmailConnection.findOne({ user: user._id }).lean();
+  assert.notEqual(saved!.encryptedRefreshToken, 'refresh-secret');
+  assert.equal(decryptString(saved!.encryptedRefreshToken!), 'refresh-secret');
+
+  await disconnectGmail(String(user._id));
+  const afterDisconnect = await GmailConnection.findOne({ user: user._id }).lean();
+  assert.equal(afterDisconnect!.status, 'disconnected');
+  assert.equal(afterDisconnect!.encryptedAccessToken, '');
+  assert.equal(afterDisconnect!.encryptedRefreshToken, '');
+});
+
+test('Gmail MIME send includes recipient and PDF attachment', async () => {
+  const calls: any[] = [];
+  const originalGmail = google.gmail;
+  (google as any).gmail = () => ({
+    users: {
+      messages: {
+        send: async (args: any) => { calls.push(args); return { data: { id: 'msg-123' } }; },
+      },
+    },
+  });
+  const userId = new mongoose.Types.ObjectId();
+  await GmailConnection.create({
+    user: userId,
+    googleEmail: 'sender@test.ma',
+    encryptedAccessToken: encryptString('access'),
+    encryptedRefreshToken: encryptString('refresh'),
+    status: 'connected',
+  });
+  try {
+    const res = await sendApplicationEmail({
+      userId: userId.toString(),
+      to: 'recrutement@test.ma',
+      subject: 'Candidature',
+      bodyText: 'Bonjour, voici ma candidature.',
+      attachment: { filename: 'cv.pdf', content: Buffer.from('%PDF-1.4 test'), mimeType: 'application/pdf' },
+    });
+    assert.equal(res.messageId, 'msg-123');
+    assert.equal(calls.length, 1);
+    const raw = Buffer.from(calls[0].requestBody.raw.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8');
+    assert.match(raw, /To: recrutement@test\.ma/);
+    assert.match(raw, /Content-Disposition: attachment; filename="cv\.pdf"/);
+    assert.match(raw, /JVBERi0xLjQ/);
+  } finally {
+    (google as any).gmail = originalGmail;
+  }
+});
+
+test('AI matching prepares application with announcement applicationEmail and autonomous runner respects consent and caps', async () => {
+  await clearTestDb();
+  await seedActiveAiPrompts();
+  const settings = await getOrCreateSettings();
+  settings.autonomousEnabledGlobal = true;
+  settings.maxAutonomousApplicationsPerDay = 1;
+  settings.maxAutonomousApplicationsPerRun = 1;
+  settings.jobMatchThreshold = 20;
+  settings.minMatchScore = 60;
+  await settings.save();
+
+  const user = await User.create({
+    name: 'Fatima El Amrani',
+    email: 'fatima@test.ma',
+    passwordHash: 'x',
+    walletBalanceCents: 1000,
+    active: true,
+    autonomousEnabled: false,
+    maxAutonomousApplicationsPerDay: 1,
+  });
+  await UserCv.create({
+    user: user._id,
+    fullName: 'Fatima El Amrani',
+    email: 'fatima@test.ma',
+    professionalTitle: 'Développeuse full stack',
+    summary: 'Expérience en TypeScript, React, Node.js et MongoDB à Casablanca',
+    skills: ['TypeScript', 'React', 'Node.js', 'MongoDB'],
+    location: 'Casablanca',
+    isActive: true,
+  });
+  const sector = await Category.create({ name: { fr: 'Informatique', ar: 'المعلوميات' }, slug: 'informatique-test' });
+  const cityRegion = await CityRegion.create({
+    regionCode: '06',
+    regionName: { fr: 'Casablanca-Settat', ar: 'الدار البيضاء-سطات' },
+    cityName: { fr: 'Casablanca', ar: 'الدار البيضاء' },
+    slug: 'casablanca-test',
+  });
+  const organization = await Organization.create({
+    name: { fr: 'Entreprise Test', ar: 'شركة اختبار' },
+    slug: 'entreprise-test',
+    type: 'private_company',
+  });
+  await Announcement.create({
+    title: { fr: 'Développeur Full Stack TypeScript React', ar: 'مطور متكامل' },
+    description: { fr: 'Nous recherchons un profil TypeScript React Node.js MongoDB à Casablanca.', ar: 'وصف' },
+    slug: 'developpeur-full-stack-test',
+    type: 'job',
+    status: 'published',
+    organization: organization._id,
+    cityRegion: cityRegion._id,
+    sector: sector._id,
+    applicationEmail: 'recrutement@entreprise.ma',
+  });
+
+  const scan = await findAndPrepareMatchesForUser(String(user._id), { autoPrepare: true, limit: 5, mode: 'semi_auto' });
+  assert.ok(scan.matches.length >= 1);
+  assert.equal(scan.prepared, 1);
+  const app = await JobApplication.findOne({ user: user._id }).lean();
+  assert.equal(app!.status, 'PREPARED');
+  assert.equal(app!.recipientEmail, 'recrutement@entreprise.ma');
+
+  const cv = await UserCv.findOne({ user: user._id }).lean();
+  const ann = await Announcement.findOne({}).populate('organization', 'name').populate('cityRegion', 'cityName').lean();
+  const offer = {
+    title: (ann as any).title?.fr || '',
+    organization: (ann as any).organization?.name?.fr || '',
+    location: (ann as any).cityRegion?.cityName?.fr || '',
+    description: (ann as any).description?.fr || '',
+    requirements: '',
+    diplomaLevel: (ann as any).diplomaLevel || '',
+    type: (ann as any).type || '',
+  };
+  const score = scoreCvAgainstOffer(cv as any, offer);
+  assert.ok(score.score > 20);
+  const email = await generateApplicationEmail(cv as any, offer, 'fr');
+  assert.ok(email.subject.length > 3);
+  assert.ok(email.body.includes('Fatima'));
+  assert.ok(!email.body.toLowerCase().includes('python'));
+
+  const beforeConsent = await processAutonomousUsers();
+  assert.equal(beforeConsent.processed, 0);
+  assert.equal(beforeConsent.sent, 0);
+
+  const overview = await getAgentOverview(String(user._id));
+  assert.equal(overview!.status, 'inactif');
+  assert.equal(overview!.pendingCount, 1);
+
+  await ignorePreparedApplication(String(user._id), String(app!._id));
+  assert.equal((await JobApplication.findById(app!._id).lean())!.status, 'IGNORED');
+  assert.equal((await getAgentOverview(String(user._id)))!.pendingCount, 0);
+  await restoreIgnoredApplication(String(user._id), String(app!._id));
+  assert.equal((await JobApplication.findById(app!._id).lean())!.status, 'PREPARED');
+});

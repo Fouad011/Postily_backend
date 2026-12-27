@@ -11,7 +11,12 @@
     "create-admin": "tsx src/scripts/create-admin-user.ts",
     "import:offres-arabe": "tsx src/scripts/import-offres-arabe.ts",
     "import:adsterra": "tsx src/scripts/import-adsterra.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "migrate:consent": "tsx src/scripts/migrate-consent-v1.ts",
+    "migrate:ai": "tsx src/scripts/migrate-ai-v2.ts",
+    "migrate:cv": "tsx src/scripts/migrate-cv-v3.ts",
+    "test": "tsx --test --test-concurrency=1 src/__tests__/unit.test.ts src/__tests__/integration.test.ts src/__tests__/gmail.test.ts src/__tests__/consent.test.ts src/__tests__/ai-foundation.test.ts src/__tests__/cv-processing.test.ts src/__tests__/admin-rbac.test.ts src/__tests__/agent-limits.test.ts",
+    "test:unit": "tsx --test src/__tests__/unit.test.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -29,7 +34,9 @@
     "node-cron": "^3.0.3",
     "sanitize-html": "^2.19.0",
     "sharp": "^0.33.5",
-    "zod": "^3.24.1"
+    "zod": "^3.24.1",
+    "googleapis": "^191.0.0",
+    "pdf-parse": "^2.4.5"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
@@ -39,6 +46,7 @@
     "@types/jsonwebtoken": "^9.0.7",
     "@types/multer": "^1.4.12",
     "@types/node": "^22.10.7",
+    "@types/pdf-parse": "^1.1.5",
     "@types/sanitize-html": "^2.16.2",
     "tsx": "^4.19.2",
     "typescript": "^5.7.3"
