@@ -5,7 +5,11 @@ import { GmailConnection } from '../models/index.js';
 import { encryptString, decryptString } from '../utils/crypto.js';
 import { AppError } from '../middleware/errorHandler.js';
 
-const SCOPES = [env.GOOGLE_OAUTH_SCOPES || 'https://www.googleapis.com/auth/gmail.send'];
+const baseScopes = (env.GOOGLE_OAUTH_SCOPES || 'https://www.googleapis.com/auth/gmail.send')
+  .split(/[\s,]+/)
+  .map((s) => s.trim())
+  .filter(Boolean);
+const SCOPES = Array.from(new Set([...baseScopes, 'openid', 'email']));
 
 function getOAuthClient() {
   const clientId = process.env.GOOGLE_CLIENT_ID || env.GOOGLE_CLIENT_ID;
@@ -42,16 +46,38 @@ export async function handleGoogleCallback(code: string, state: string) {
   const { tokens } = await client.getToken(code);
   client.setCredentials(tokens);
 
-  // Gmail API getProfile works with gmail.send-only scope (no userinfo scope needed)
-  const gmail = google.gmail({ version: 'v1', auth: client });
-  const profile = await gmail.users.getProfile({ userId: 'me' });
-  const googleEmail = profile.data.emailAddress || '';
+  // gmail.send alone does not allow gmail.users.getProfile (insufficient scopes).
+  // Read email from id_token or oauth2 userinfo (enabled by openid/email), and never fail the callback if unavailable.
+  const existing = await GmailConnection.findOne({ user: userId });
+  let googleEmail = '';
+  if (tokens.id_token) {
+    try {
+      const parts = tokens.id_token.split('.');
+      if (parts.length >= 2) {
+        const claims = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'));
+        if (typeof claims?.email === 'string') googleEmail = claims.email;
+      }
+    } catch { /* ignore */ }
+  }
+  if (!googleEmail) {
+    try {
+      const oauth2 = google.oauth2({ version: 'v2', auth: client });
+      const info = await oauth2.userinfo.get();
+      googleEmail = info.data.email || '';
+    } catch { /* ignore */ }
+  }
+  if (!googleEmail) {
+    try {
+      const gmail = google.gmail({ version: 'v1', auth: client });
+      const profile = await gmail.users.getProfile({ userId: 'me' });
+      googleEmail = profile.data.emailAddress || '';
+    } catch { /* ignore */ }
+  }
+  if (!googleEmail) googleEmail = existing?.googleEmail || '';
 
   const refreshToken = tokens.refresh_token || '';
   const accessToken = tokens.access_token || '';
   const expiry = tokens.expiry_date ? new Date(tokens.expiry_date) : undefined;
-
-  const existing = await GmailConnection.findOne({ user: userId });
   // Google may not return refresh_token on subsequent consents; keep existing one.
   const finalRefresh = refreshToken || (existing?.encryptedRefreshToken ? decryptString(existing.encryptedRefreshToken) : '');
   if (!finalRefresh) {
