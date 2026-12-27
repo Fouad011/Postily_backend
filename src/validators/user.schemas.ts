@@ -114,6 +114,9 @@ export const adminSettingsSchema = z.object({
   maxAutonomousApplicationsPerDay: z.coerce.number().int().min(0).max(1000).optional(),
   maxAutonomousApplicationsPerRun: z.coerce.number().int().min(0).max(100).optional(),
   jobMatchThreshold: z.coerce.number().min(0).max(100).optional(),
+  maxAgeWithoutDeadlineDays: z.coerce.number().int().refine((v) => v === 30 || v === 90, {
+    message: 'maxAgeWithoutDeadlineDays must be 30 or 90',
+  }).optional(),
   autonomousEnabledGlobal: z.boolean().optional(),
 });
 

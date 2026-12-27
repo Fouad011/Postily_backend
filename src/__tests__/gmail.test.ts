@@ -3,7 +3,8 @@ import test, { after, before } from 'node:test';
 import { google } from 'googleapis';
 import mongoose from 'mongoose';
 import { startTestDb, stopTestDb, clearTestDb, seedActiveAiPrompts } from './testDb.js';
-import { Announcement, Category, CityRegion, GmailConnection, JobApplication, Organization, User, UserCv } from '../models/index.js';
+import { AdminSetting, Announcement, Category, CityRegion, GmailConnection, JobApplication, Organization, User, UserCv } from '../models/index.js';
+import { adminSettingsSchema } from '../validators/user.schemas.js';
 import { buildGoogleAuthUrl, verifyOauthState, sendApplicationEmail, disconnectGmail } from '../services/gmail.service.js';
 import { getOrCreateSettings } from '../services/settings.service.js';
 import { encryptString, decryptString } from '../utils/crypto.js';
@@ -177,4 +178,69 @@ test('AI matching prepares application with announcement applicationEmail and au
   assert.equal((await getAgentOverview(String(user._id)))!.pendingCount, 0);
   await restoreIgnoredApplication(String(user._id), String(app!._id));
   assert.equal((await JobApplication.findById(app!._id).lean())!.status, 'PREPARED');
+});
+
+test('maxAgeWithoutDeadlineDays filters only jobs without deadlineDate using publicationDate', async () => {
+  await clearTestDb();
+  await seedActiveAiPrompts();
+  const settings = await getOrCreateSettings();
+  assert.equal(settings.maxAgeWithoutDeadlineDays, 30);
+  assert.equal(adminSettingsSchema.safeParse({ maxAgeWithoutDeadlineDays: 90 }).success, true);
+  assert.equal(adminSettingsSchema.safeParse({ maxAgeWithoutDeadlineDays: 15 }).success, false);
+  settings.minMatchScore = 10;
+  await settings.save();
+
+  const user = await User.create({ name: 'Sara', email: 'sara@test.ma', passwordHash: 'x', walletBalanceCents: 1000 });
+  await UserCv.create({
+    user: user._id, fullName: 'Sara', email: 'sara@test.ma', professionalTitle: 'Développeuse React',
+    skills: ['React', 'TypeScript'], isActive: true,
+  });
+
+  const cat = await Category.create({ name: { fr: 'IT', ar: 'IT' }, slug: 'it-age' });
+  const org = await Organization.create({ name: { fr: 'Atlas', ar: 'Atlas' }, slug: 'atlas-age', type: 'private_company' });
+  const reg = await CityRegion.create({ cityName: { fr: 'Casablanca', ar: 'الدار البيضاء' }, regionName: { fr: 'Casa', ar: 'الدار البيضاء' }, slug: 'casa-age', regionCode: '06' });
+
+  const now = Date.now();
+  const daysAgo = (d: number) => new Date(now - d * 24 * 60 * 60 * 1000);
+
+  const makeAnn = (slug: string, extra: Record<string, unknown>) => Announcement.create({
+    title: { fr: `Développeuse React ${slug}`, ar: `React ${slug}` }, slug, type: 'job', status: 'published', isActive: true,
+    organization: org._id, sector: cat._id, cityRegion: reg._id,
+    description: { fr: 'Développeuse React TypeScript', ar: 'React TypeScript' }, applicationEmail: 'hr@atlas.ma',
+    ...extra,
+  });
+
+  // 1) No deadline, 10 days old -> eligible under 30d and 90d
+  const recentNoDeadline = await makeAnn('recent-no-dl', { publicationDate: daysAgo(10) });
+  // 2) No deadline (null), 45 days old -> excluded under 30d, eligible under 90d
+  const midNoDeadline = await makeAnn('mid-no-dl', { publicationDate: daysAgo(45), deadlineDate: null });
+  // 3) No deadline, 120 days old -> excluded under 30d and 90d
+  await makeAnn('old-no-dl', { publicationDate: daysAgo(120) });
+  // 4) Valid future deadline, 120 days old -> ALWAYS eligible regardless of publicationDate
+  const oldWithDeadline = await makeAnn('old-with-dl', {
+    publicationDate: daysAgo(120),
+    deadlineDate: new Date(now + 10 * 24 * 60 * 60 * 1000),
+  });
+  // 5) No deadline and missing publicationDate -> safely excluded
+  const missingPub = await makeAnn('missing-pub', {});
+  await Announcement.updateOne({ _id: missingPub._id }, { $unset: { publicationDate: 1 } });
+
+  // Default 30 days
+  const res30 = await findAndPrepareMatchesForUser(String(user._id), { limit: 10 });
+  const ids30 = new Set(res30.matches.map((m) => m.announcementId));
+  assert.equal(ids30.has(String(recentNoDeadline._id)), true);
+  assert.equal(ids30.has(String(oldWithDeadline._id)), true);
+  assert.equal(ids30.has(String(midNoDeadline._id)), false);
+  assert.equal(ids30.has(String(missingPub._id)), false);
+  assert.equal(res30.matches.length, 2);
+
+  // Switch setting to 90 days (3 months)
+  await AdminSetting.updateOne({ key: 'global' }, { $set: { maxAgeWithoutDeadlineDays: 90 } });
+  const res90 = await findAndPrepareMatchesForUser(String(user._id), { limit: 10 });
+  const ids90 = new Set(res90.matches.map((m) => m.announcementId));
+  assert.equal(ids90.has(String(recentNoDeadline._id)), true);
+  assert.equal(ids90.has(String(midNoDeadline._id)), true);
+  assert.equal(ids90.has(String(oldWithDeadline._id)), true);
+  assert.equal(ids90.has(String(missingPub._id)), false);
+  assert.equal(res90.matches.length, 3);
 });

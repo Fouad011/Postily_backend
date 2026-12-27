@@ -27,6 +27,7 @@ export async function getOrCreateSettings(): Promise<IAdminSetting> {
         maxJobsAnalyzedPerUserPerDay: env.DEFAULT_MAX_JOBS_ANALYZED_PER_USER_PER_DAY,
         maxEmailsPerUserPerDay: env.DEFAULT_MAX_EMAILS_PER_USER_PER_DAY,
         maxAutonomousApplicationsPerDay: env.DEFAULT_MAX_EMAILS_PER_USER_PER_DAY,
+        maxAgeWithoutDeadlineDays: 30,
       });
     } catch (err: any) {
       if (err?.code === 11000) doc = await AdminSetting.findOne({ key: 'global' });

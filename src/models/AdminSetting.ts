@@ -19,6 +19,7 @@ export interface IAdminSetting extends Document {
   maxAutonomousApplicationsPerDay: number;
   maxAutonomousApplicationsPerRun: number;
   jobMatchThreshold: number;
+  maxAgeWithoutDeadlineDays: 30 | 90;
   autonomousEnabledGlobal: boolean;
   updatedBy?: mongoose.Types.ObjectId;
   createdAt: Date;
@@ -45,6 +46,7 @@ const AdminSettingSchema = new Schema<IAdminSetting>(
     maxAutonomousApplicationsPerDay: { type: Number, default: 10, min: 0 },
     maxAutonomousApplicationsPerRun: { type: Number, default: 3, min: 0 },
     jobMatchThreshold: { type: Number, default: 60, min: 0, max: 100 },
+    maxAgeWithoutDeadlineDays: { type: Number, enum: [30, 90], default: 30 },
     autonomousEnabledGlobal: { type: Boolean, default: false },
     updatedBy: { type: Schema.Types.ObjectId, ref: 'AdminUser' },
   },

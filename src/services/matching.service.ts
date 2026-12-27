@@ -8,15 +8,25 @@ export async function findAndPrepareMatchesForUser(userId: string, options?: { l
   if (!cv) return { matches: [], prepared: 0, reason: 'NO_CV' };
 
   const existing = await JobApplication.find({ user: userId }).select('announcement status').lean();
-  const existingIds = new Set(existing.map((a) => String(a.announcement)));
+  const existingIds = existing.map((a) => a.announcement);
 
   const now = new Date();
+  const maxAgeDays = settings.maxAgeWithoutDeadlineDays === 90 ? 90 : 30;
+  const minPublicationDate = new Date(now.getTime() - maxAgeDays * 24 * 60 * 60 * 1000);
+
   const announcements = await Announcement.find({
     status: 'published',
     isActive: true,
+    _id: { $nin: existingIds },
+    applicationEmail: { $exists: true, $nin: ['', null] },
     $or: [
-      { deadlineDate: { $exists: false } },
       { deadlineDate: { $gte: now } },
+      {
+        $and: [
+          { $or: [{ deadlineDate: { $exists: false } }, { deadlineDate: null }] },
+          { publicationDate: { $type: 'date', $gte: minPublicationDate } },
+        ],
+      },
     ],
   })
     .populate('organization', 'name')
@@ -35,12 +45,16 @@ export async function findAndPrepareMatchesForUser(userId: string, options?: { l
   const limit = options?.limit ?? 10;
 
   for (const ann of announcements) {
+    if (!ann.applicationEmail || ann.applicationEmail.trim().length === 0) continue;
+    if (!ann.deadlineDate) {
+      const pub = ann.publicationDate ? new Date(ann.publicationDate) : null;
+      if (!pub || Number.isNaN(pub.getTime()) || pub < minPublicationDate) continue;
+    }
     jobsAnalyzed++;
     if (jobsAnalyzed > maxJobsAnalyzed) {
       // stop analyzing further offers for this user, but still return what we have
       break;
     }
-    if (existingIds.has(String(ann._id))) continue; // already applied
 
     const offer = {
       title: (ann as any).title?.fr || (ann as any).title?.ar || '',
@@ -52,26 +66,11 @@ export async function findAndPrepareMatchesForUser(userId: string, options?: { l
       type: (ann as any).type || '',
     };
 
-    // Pre-filter: skip offers without a valid application email
-    if (!ann.applicationEmail || ann.applicationEmail.trim().length === 0) continue;
-
-    // Pre-filter: skip if user already applied for this exact announcement (existingIds already excludes)
-
-    // Pre-filter: skip offers where deadline has passed (handled by DB query above, but extra safety)
-    // if (ann.deadlineDate && ann.deadlineDate < now) continue;
-
     const match = scoreCvAgainstOffer(cv as any, offer);
     if (match.score < minMatchScore) {
       // still count as analyzed but skip
       continue;
     }
-
-    // Additional keyword/must-have filter: ensure at least one requirement word appears in CV summary/skills
-    // Simple: if offer requirements string contains words from cv professionalTitle or skills, keep.
-    const reqWords = (offer.requirements || '').toLowerCase().split(/\s+/).filter((w: string) => w.length > 3);
-    const cvText = (cv.professionalTitle || '').toLowerCase() + ' ' + (cv.skills || []).join(' ').toLowerCase();
-    const hasKeyword = reqWords.some((w: string) => cvText.includes(w));
-    if (reqWords.length > 0 && !hasKeyword) continue; // no matching keyword
 
     let email = { subject: `Candidature - ${offer.title}`, body: '' };
     if (options?.autoPrepare) {
