@@ -243,4 +243,15 @@ test('maxAgeWithoutDeadlineDays filters only jobs without deadlineDate using pub
   assert.equal(ids90.has(String(oldWithDeadline._id)), true);
   assert.equal(ids90.has(String(missingPub._id)), false);
   assert.equal(res90.matches.length, 3);
+
+  // Announcement with mailto: in officialLink and empty applicationEmail is also eligible
+  const mailtoAnn = await makeAnn('mailto-only', {
+    applicationEmail: '',
+    officialLink: 'mailto:jobs@atlas.ma',
+    publicationDate: daysAgo(2),
+  });
+  const resMailto = await findAndPrepareMatchesForUser(String(user._id), { limit: 10, autoPrepare: true });
+  assert.equal(resMailto.matches.some((m) => m.announcementId === String(mailtoAnn._id)), true);
+  const mailtoApp = await JobApplication.findOne({ user: user._id, announcement: mailtoAnn._id }).lean();
+  assert.equal(mailtoApp?.recipientEmail, 'jobs@atlas.ma');
 });

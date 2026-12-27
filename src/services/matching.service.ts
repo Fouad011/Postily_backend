@@ -2,6 +2,16 @@ import { Announcement, User, UserCv, JobApplication } from '../models/index.js';
 import { scoreCvAgainstOffer, generateApplicationEmail, deterministicFallback } from './ai.service.js';
 import { getOrCreateSettings, getPricingCents } from './settings.service.js';
 
+function resolveApplicationEmail(ann: { applicationEmail?: string; officialLink?: string }): string {
+  const direct = (ann.applicationEmail || '').trim();
+  if (direct) return direct;
+  const link = (ann.officialLink || '').trim();
+  if (/^mailto:/i.test(link)) {
+    return link.replace(/^mailto:/i, '').split('?')[0].trim();
+  }
+  return '';
+}
+
 export async function findAndPrepareMatchesForUser(userId: string, options?: { limit?: number; autoPrepare?: boolean; mode?: 'semi_auto' | 'auto' }) {
   const [settings, cv, user] = await Promise.all([
     getOrCreateSettings(),
@@ -21,13 +31,22 @@ export async function findAndPrepareMatchesForUser(userId: string, options?: { l
     status: 'published',
     isActive: true,
     _id: { $nin: existingIds },
-    applicationEmail: { $exists: true, $nin: ['', null] },
-    $or: [
-      { deadlineDate: { $gte: now } },
+    $and: [
       {
-        $and: [
-          { $or: [{ deadlineDate: { $exists: false } }, { deadlineDate: null }] },
-          { publicationDate: { $type: 'date', $gte: minPublicationDate } },
+        $or: [
+          { applicationEmail: { $exists: true, $nin: ['', null] } },
+          { officialLink: { $regex: /^mailto:[^?\s]+@[^?\s]+/i } },
+        ],
+      },
+      {
+        $or: [
+          { deadlineDate: { $gte: now } },
+          {
+            $and: [
+              { $or: [{ deadlineDate: { $exists: false } }, { deadlineDate: null }] },
+              { publicationDate: { $type: 'date', $gte: minPublicationDate } },
+            ],
+          },
         ],
       },
     ],
@@ -48,7 +67,8 @@ export async function findAndPrepareMatchesForUser(userId: string, options?: { l
   const limit = options?.limit ?? 10;
 
   for (const ann of announcements) {
-    if (!ann.applicationEmail || ann.applicationEmail.trim().length === 0) continue;
+    const recipientEmail = resolveApplicationEmail(ann as any);
+    if (!recipientEmail) continue;
     if (!ann.deadlineDate) {
       const pub = ann.publicationDate ? new Date(ann.publicationDate) : null;
       if (!pub || Number.isNaN(pub.getTime()) || pub < minPublicationDate) continue;
@@ -113,7 +133,7 @@ export async function findAndPrepareMatchesForUser(userId: string, options?: { l
             matchReasons: match.reasons,
             emailSubject: email.subject,
             emailBody: email.body,
-            recipientEmail: ann.applicationEmail || '',
+            recipientEmail,
             applicationPriceCents: pricing.applicationPriceCents,
             cancellationFeeCents: pricing.cancellationFeeCents,
             preparedAt: new Date(),
