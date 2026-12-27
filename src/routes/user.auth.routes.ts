@@ -30,6 +30,7 @@ function publicUser(user: any) {
     agentMode: user.agentMode || 'semi_auto',
     autonomousEnabled: Boolean(user.autonomousEnabled),
     maxAutonomousApplicationsPerDay: user.maxAutonomousApplicationsPerDay ?? 5,
+    maxAgeWithoutDeadlineDays: user.maxAgeWithoutDeadlineDays === 90 ? 90 : 30,
     walletBalanceCents: user.walletBalanceCents ?? 0,
     walletBalanceMad: fromCentimes(user.walletBalanceCents ?? 0),
     consentRequired: !hasValidConsent(user),

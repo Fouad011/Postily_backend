@@ -3,8 +3,8 @@ import test, { after, before } from 'node:test';
 import { google } from 'googleapis';
 import mongoose from 'mongoose';
 import { startTestDb, stopTestDb, clearTestDb, seedActiveAiPrompts } from './testDb.js';
-import { AdminSetting, Announcement, Category, CityRegion, GmailConnection, JobApplication, Organization, User, UserCv } from '../models/index.js';
-import { adminSettingsSchema } from '../validators/user.schemas.js';
+import { Announcement, Category, CityRegion, GmailConnection, JobApplication, Organization, User, UserCv } from '../models/index.js';
+import { userProfileUpdateSchema } from '../validators/user.schemas.js';
 import { buildGoogleAuthUrl, verifyOauthState, sendApplicationEmail, disconnectGmail } from '../services/gmail.service.js';
 import { getOrCreateSettings } from '../services/settings.service.js';
 import { encryptString, decryptString } from '../utils/crypto.js';
@@ -184,13 +184,13 @@ test('maxAgeWithoutDeadlineDays filters only jobs without deadlineDate using pub
   await clearTestDb();
   await seedActiveAiPrompts();
   const settings = await getOrCreateSettings();
-  assert.equal(settings.maxAgeWithoutDeadlineDays, 30);
-  assert.equal(adminSettingsSchema.safeParse({ maxAgeWithoutDeadlineDays: 90 }).success, true);
-  assert.equal(adminSettingsSchema.safeParse({ maxAgeWithoutDeadlineDays: 15 }).success, false);
   settings.minMatchScore = 10;
   await settings.save();
 
   const user = await User.create({ name: 'Sara', email: 'sara@test.ma', passwordHash: 'x', walletBalanceCents: 1000 });
+  assert.equal(user.maxAgeWithoutDeadlineDays, 30);
+  assert.equal(userProfileUpdateSchema.safeParse({ maxAgeWithoutDeadlineDays: 90 }).success, true);
+  assert.equal(userProfileUpdateSchema.safeParse({ maxAgeWithoutDeadlineDays: 15 }).success, false);
   await UserCv.create({
     user: user._id, fullName: 'Sara', email: 'sara@test.ma', professionalTitle: 'Développeuse React',
     skills: ['React', 'TypeScript'], isActive: true,
@@ -234,8 +234,8 @@ test('maxAgeWithoutDeadlineDays filters only jobs without deadlineDate using pub
   assert.equal(ids30.has(String(missingPub._id)), false);
   assert.equal(res30.matches.length, 2);
 
-  // Switch setting to 90 days (3 months)
-  await AdminSetting.updateOne({ key: 'global' }, { $set: { maxAgeWithoutDeadlineDays: 90 } });
+  // Switch client setting to 90 days (3 months)
+  await User.updateOne({ _id: user._id }, { $set: { maxAgeWithoutDeadlineDays: 90 } });
   const res90 = await findAndPrepareMatchesForUser(String(user._id), { limit: 10 });
   const ids90 = new Set(res90.matches.map((m) => m.announcementId));
   assert.equal(ids90.has(String(recentNoDeadline._id)), true);

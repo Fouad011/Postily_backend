@@ -1,17 +1,20 @@
-import { Announcement, UserCv, JobApplication, AdminSetting } from '../models/index.js';
+import { Announcement, User, UserCv, JobApplication } from '../models/index.js';
 import { scoreCvAgainstOffer, generateApplicationEmail, deterministicFallback } from './ai.service.js';
 import { getOrCreateSettings, getPricingCents } from './settings.service.js';
 
 export async function findAndPrepareMatchesForUser(userId: string, options?: { limit?: number; autoPrepare?: boolean; mode?: 'semi_auto' | 'auto' }) {
-  const settings = await getOrCreateSettings();
-  const cv = await UserCv.findOne({ user: userId, isActive: true }).lean();
+  const [settings, cv, user] = await Promise.all([
+    getOrCreateSettings(),
+    UserCv.findOne({ user: userId, isActive: true }).lean(),
+    User.findById(userId).select('maxAgeWithoutDeadlineDays').lean(),
+  ]);
   if (!cv) return { matches: [], prepared: 0, reason: 'NO_CV' };
 
   const existing = await JobApplication.find({ user: userId }).select('announcement status').lean();
   const existingIds = existing.map((a) => a.announcement);
 
   const now = new Date();
-  const maxAgeDays = settings.maxAgeWithoutDeadlineDays === 90 ? 90 : 30;
+  const maxAgeDays = user?.maxAgeWithoutDeadlineDays === 90 ? 90 : 30;
   const minPublicationDate = new Date(now.getTime() - maxAgeDays * 24 * 60 * 60 * 1000);
 
   const announcements = await Announcement.find({

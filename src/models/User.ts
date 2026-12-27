@@ -18,6 +18,7 @@ export interface IUser extends Document {
   autonomousEnabled: boolean;
   autonomousConsentAt?: Date;
   maxAutonomousApplicationsPerDay: number;
+  maxAgeWithoutDeadlineDays: 30 | 90;
   preferredLanguage: 'fr' | 'ar';
   consent?: IUserConsent;
   createdAt: Date;
@@ -40,6 +41,7 @@ const UserSchema = new Schema<IUser>(
     autonomousEnabled: { type: Boolean, default: false },
     autonomousConsentAt: { type: Date },
     maxAutonomousApplicationsPerDay: { type: Number, default: 5, min: 0 },
+    maxAgeWithoutDeadlineDays: { type: Number, enum: [30, 90], default: 30 },
     preferredLanguage: { type: String, enum: ['fr', 'ar'], default: 'fr' },
     consent: {
       termsAcceptedAt: { type: Date },

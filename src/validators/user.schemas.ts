@@ -32,6 +32,9 @@ export const userProfileUpdateSchema = z.object({
   agentMode: z.enum(['paused', 'semi_auto', 'auto']).optional(),
   autonomousEnabled: z.boolean().optional(),
   maxAutonomousApplicationsPerDay: z.coerce.number().int().min(0).max(100).optional(),
+  maxAgeWithoutDeadlineDays: z.coerce.number().int().refine((v) => v === 30 || v === 90, {
+    message: 'maxAgeWithoutDeadlineDays must be 30 or 90',
+  }).optional(),
 });
 
 const stringList = z.preprocess((v) => Array.isArray(v) ? v : (typeof v === 'string' ? v.split(',').map((x) => x.trim()).filter(Boolean) : []), z.array(z.string().max(120)));
@@ -114,9 +117,6 @@ export const adminSettingsSchema = z.object({
   maxAutonomousApplicationsPerDay: z.coerce.number().int().min(0).max(1000).optional(),
   maxAutonomousApplicationsPerRun: z.coerce.number().int().min(0).max(100).optional(),
   jobMatchThreshold: z.coerce.number().min(0).max(100).optional(),
-  maxAgeWithoutDeadlineDays: z.coerce.number().int().refine((v) => v === 30 || v === 90, {
-    message: 'maxAgeWithoutDeadlineDays must be 30 or 90',
-  }).optional(),
   autonomousEnabledGlobal: z.boolean().optional(),
 });
 
