@@ -1,0 +1,46 @@
+﻿id,title_fr,title_ar,slug,type,organization,organization_ar,organization_slug,cityRegion,cityRegion_slug,sector,sector_slug,diplomaLevel,contractType,numberOfPositions,publicationDate,deadlineDate,examDate,description_fr,description_ar,requirements_fr,requirements_ar,howToApply_fr,howToApply_ar,officialLink,source,status,featured,tags
+,Stage PFE de Data et Intelligence Artificielle – Banking Analytics chez JAAG Advisory,تدريب PFE في مجال البيانات والذكاء الاصطناعي – التحليل المصرفي لدى JAAG Advisory,stage-pfe-data-ia-banking-analytics-jaag-advisory-casablanca,internship,JAAG Advisory,جاغ أدفايزوري,,Casablanca,casablanca,Informatique & IT,informatique-it,bac5,stage,1,,,,"<h3>1. Description de l'annonce (Stage PFE – JAAG Advisory Casablanca)</h3>
+<p>Chez JAAG Advisory, un(e) stagiaire PFE en Data / IA est recruté(e) à Technopark Casablanca pour développer une plateforme d'analyse automatique de la santé financière des banques européennes à partir des données réglementaires (Pillar 3). Durée : 4 à 6 mois, démarrage ASAP.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>Le projet Banking Analytics vise à construire une plateforme d'analyse de la santé financière des banques européennes à partir des données Pillar 3. Il combine extraction de données, analyse financière, NLP et visualisation dans un projet à fort impact à Technopark Casablanca.</p>
+<h3>3. Missions principales</h3>
+<ul>
+<li>Extraction et traitement de données XBRL / CSV (Pillar 3).</li>
+<li>Analyse de données financières des banques européennes.</li>
+<li>Développement de modèles NLP d'extraction depuis PDF.</li>
+<li>Mise en place de pipelines data.</li>
+<li>Création de dashboards analytiques.</li>
+</ul>
+<h3>4. Profil recherché</h3>
+<p>Étudiant(e) en dernière année d'école d'ingénieur (INSEA, ENSIAS UM5 ou équivalent), spécialisation Data Science, IA, Big Data, Statistiques ou Data Engineering. Compétences : Python, Pandas, Machine Learning, NLP/LLM, Power BI, Streamlit ; Big Data / Spark est un plus.</p>
+<h3>5. Informations pratiques</h3>
+<ul>
+<li>JAAG Advisory – Technopark Casablanca ; Stage PFE Data / IA.</li>
+<li>Durée : 4 à 6 mois ; début : ASAP ; date limite : non précisée.</li>
+<li>CV + relevés (+ GitHub) à ali.goumar@jaagadvisory.com ou par DM.</li>
+<li>Objet : « PFE Data & AI – Banking Analytics ».</li>
+</ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Mettez en avant vos projets Data Science, IA ou NLP et votre maîtrise de Python, Pandas, Power BI et Streamlit. Envoyez CV, relevés et lien GitHub à l'adresse indiquée (ou par DM) avec l'objet demandé, en précisant votre disponibilité ASAP pour 4 à 6 mois.</p>","<h3>1. وصف الإعلان (تدريب PFE – JAAG Advisory الدار البيضاء)</h3>
+<p>تعلن JAAG Advisory عن توظيف متدرب(ة) PFE في البيانات والذكاء الاصطناعي بـTechnopark الدار البيضاء لتطوير منصة تحلل تلقائياً الصحة المالية للبنوك الأوروبية من المعطيات التنظيمية (Pillar 3). المدة 4 إلى 6 أشهر، والبداية ASAP.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>يرتكز مشروع Banking Analytics على معطيات Pillar 3 الأوروبية، ويجمع بين استخراج البيانات والتحليل المالي وNLP والتصور البياني ضمن مشروع ذي أثر قوي لدى JAAG Advisory بالدار البيضاء.</p>
+<h3>3. المهام الرئيسية</h3>
+<ul>
+<li>استخراج ومعالجة بيانات XBRL / CSV المرتبطة بـPillar 3.</li>
+<li>تحليل البيانات المالية للبنوك الأوروبية.</li>
+<li>تطوير نماذج NLP لاستخراج المعلومات من PDF.</li>
+<li>إعداد مسارات البيانات (data pipelines).</li>
+<li>إنشاء لوحات معلومات تحليلية.</li>
+</ul>
+<h3>4. الملف المطلوب</h3>
+<p>طالب(ة) في السنة الأخيرة بمدرسة مهندسين (INSEA أو ENSIAS UM5 أو ما يعادلهما)، بتخصص Data Science أو IA أو Big Data أو الإحصاء أو Data Engineering. المطلوب: Python، Pandas، Machine Learning، NLP/LLM، Power BI، Streamlit؛ وSpark/Big Data ميزة إضافية.</p>
+<h3>5. معلومات عملية</h3>
+<ul>
+<li>JAAG Advisory – Technopark الدار البيضاء؛ تدريب PFE بيانات/IA.</li>
+<li>المدة: 4 إلى 6 أشهر؛ البداية: ASAP؛ آخر أجل: غير محدد.</li>
+<li>السيرة الذاتية + كشف النقط (+ GitHub) إلى ali.goumar@jaagadvisory.com أو DM.</li>
+<li>الموضوع: « PFE Data & AI – Banking Analytics ».</li>
+</ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>أبرز مشاريعك في Data Science أو IA أو NLP وإتقانك لـPython وPandas وPower BI وStreamlit. أرسل سيرتك الذاتية وكشف النقط ورابط GitHub إلى العنوان المذكور (أو عبر DM) مع الموضوع المطلوب، محدداً توفرك ASAP لمدة 4 إلى 6 أشهر.</p>","Étudiant(e) en dernière année d'école d'ingénieur (INSEA, ENSIAS UM5 ou équivalent). Spécialisation : Data Science, IA, Big Data, Statistiques, Data Engineering. Stack : Python, Pandas, Machine Learning, NLP/LLM, Power BI, Streamlit ; Big Data / Spark est un plus. Durée : 4 à 6 mois. Début : ASAP. Localisation : Technopark Casablanca.",طالب(ة) في السنة الأخيرة من مدرسة مهندسين (INSEA أو ENSIAS UM5 أو ما يعادلهما). التخصص: Data Science، الذكاء الاصطناعي، Big Data، الإحصاء، Data Engineering. التقنيات: Python، Pandas، Machine Learning، NLP/LLM، Power BI، Streamlit؛ وBig Data / Spark ميزة إضافية. المدة: 4 إلى 6 أشهر. البداية: في أقرب وقت (ASAP). المكان: Technopark الدار البيضاء.,Envoyez votre CV + relevés (+ GitHub si disponible) à ali.goumar@jaagadvisory.com ou par DM. Objet : PFE Data & AI – Banking Analytics.,أرسل سيرتك الذاتية + كشف النقط (+ GitHub إن وُجد) إلى ali.goumar@jaagadvisory.com أو عبر رسالة خاصة (DM). الموضوع: PFE Data & AI – Banking Analytics.,,csv-import,draft,false,PFE|Stage|Data|IA|MachineLearning|NLP|BankingAnalytics|PowerBI|Python|Casablanca|JAAGAdvisory|Maroc

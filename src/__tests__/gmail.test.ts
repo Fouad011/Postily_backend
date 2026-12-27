@@ -3,7 +3,7 @@ import test, { after, before } from 'node:test';
 import { google } from 'googleapis';
 import mongoose from 'mongoose';
 import { startTestDb, stopTestDb, clearTestDb, seedActiveAiPrompts } from './testDb.js';
-import { Announcement, Category, CityRegion, GmailConnection, JobApplication, Organization, User, UserCv } from '../models/index.js';
+import { Announcement, Category, CityRegion, GmailConnection, JobApplication, Organization, User, UserCv, WalletTransaction } from '../models/index.js';
 import { userProfileUpdateSchema } from '../validators/user.schemas.js';
 import { buildGoogleAuthUrl, verifyOauthState, sendApplicationEmail, disconnectGmail } from '../services/gmail.service.js';
 import { getOrCreateSettings } from '../services/settings.service.js';
@@ -93,8 +93,6 @@ test('AI matching prepares application with announcement applicationEmail and au
   settings.autonomousEnabledGlobal = true;
   settings.maxAutonomousApplicationsPerDay = 1;
   settings.maxAutonomousApplicationsPerRun = 1;
-  settings.jobMatchThreshold = 20;
-  settings.minMatchScore = 60;
   await settings.save();
 
   const user = await User.create({
@@ -105,6 +103,7 @@ test('AI matching prepares application with announcement applicationEmail and au
     active: true,
     autonomousEnabled: false,
     maxAutonomousApplicationsPerDay: 1,
+    minMatchScore: 60,
   });
   await UserCv.create({
     user: user._id,
@@ -146,6 +145,12 @@ test('AI matching prepares application with announcement applicationEmail and au
   const app = await JobApplication.findOne({ user: user._id }).lean();
   assert.equal(app!.status, 'PREPARED');
   assert.equal(app!.recipientEmail, 'recrutement@entreprise.ma');
+  assert.equal(app!.analysisFeeCents, 15);
+  assert.ok(app!.chargedAnalysisAt);
+  const feeTxs = await WalletTransaction.find({ user: user._id, type: 'ANALYSIS_FEE' }).lean();
+  assert.equal(feeTxs.length, 1);
+  assert.equal(feeTxs[0].amountCents, 15);
+  assert.equal((await User.findById(user._id).lean())!.walletBalanceCents, 985);
 
   const cv = await UserCv.findOne({ user: user._id }).lean();
   const ann = await Announcement.findOne({}).populate('organization', 'name').populate('cityRegion', 'cityName').lean();
@@ -183,11 +188,7 @@ test('AI matching prepares application with announcement applicationEmail and au
 test('maxAgeWithoutDeadlineDays filters only jobs without deadlineDate using publicationDate', async () => {
   await clearTestDb();
   await seedActiveAiPrompts();
-  const settings = await getOrCreateSettings();
-  settings.minMatchScore = 10;
-  await settings.save();
-
-  const user = await User.create({ name: 'Sara', email: 'sara@test.ma', passwordHash: 'x', walletBalanceCents: 1000 });
+  const user = await User.create({ name: 'Sara', email: 'sara@test.ma', passwordHash: 'x', walletBalanceCents: 1000, minMatchScore: 10 });
   assert.equal(user.maxAgeWithoutDeadlineDays, 30);
   assert.equal(userProfileUpdateSchema.safeParse({ maxAgeWithoutDeadlineDays: 90 }).success, true);
   assert.equal(userProfileUpdateSchema.safeParse({ maxAgeWithoutDeadlineDays: 15 }).success, false);
@@ -244,6 +245,17 @@ test('maxAgeWithoutDeadlineDays filters only jobs without deadlineDate using pub
   assert.equal(ids90.has(String(missingPub._id)), false);
   assert.equal(res90.matches.length, 3);
 
+  const settings = await getOrCreateSettings();
+  settings.minMatchScore = 95;
+  await settings.save();
+  const resUserLow = await findAndPrepareMatchesForUser(String(user._id), { limit: 10 });
+  assert.equal(resUserLow.matches.length, 3);
+
+  await User.updateOne({ _id: user._id }, { $set: { minMatchScore: 95 } });
+  const resUserHigh = await findAndPrepareMatchesForUser(String(user._id), { limit: 10 });
+  assert.equal(resUserHigh.matches.length, 0);
+  await User.updateOne({ _id: user._id }, { $set: { minMatchScore: 10 } });
+
   // Announcement with mailto: in officialLink and empty applicationEmail is also eligible
   const mailtoAnn = await makeAnn('mailto-only', {
     applicationEmail: '',
@@ -254,4 +266,58 @@ test('maxAgeWithoutDeadlineDays filters only jobs without deadlineDate using pub
   assert.equal(resMailto.matches.some((m) => m.announcementId === String(mailtoAnn._id)), true);
   const mailtoApp = await JobApplication.findOne({ user: user._id, announcement: mailtoAnn._id }).lean();
   assert.equal(mailtoApp?.recipientEmail, 'jobs@atlas.ma');
+});
+
+test('AI preparation charges analysis fee per email and stops when balance is insufficient', async () => {
+  await clearTestDb();
+  await seedActiveAiPrompts();
+  const user = await User.create({
+    name: 'Low Balance', email: 'low-fee@test.ma', passwordHash: 'x', walletBalanceCents: 15, minMatchScore: 10,
+  });
+  await UserCv.create({
+    user: user._id, fullName: 'Low Balance', email: 'low-fee@test.ma', professionalTitle: 'Développeuse React',
+    skills: ['React', 'TypeScript'], isActive: true,
+  });
+  const cat = await Category.create({ name: { fr: 'IT', ar: 'IT' }, slug: 'it-fee' });
+  const org = await Organization.create({ name: { fr: 'Atlas', ar: 'Atlas' }, slug: 'atlas-fee', type: 'private_company' });
+  const reg = await CityRegion.create({ cityName: { fr: 'Casablanca', ar: 'الدار البيضاء' }, regionName: { fr: 'Casa', ar: 'الدار البيضاء' }, slug: 'casa-fee', regionCode: '06' });
+  for (const slug of ['fee-1', 'fee-2']) {
+    await Announcement.create({
+      title: { fr: `Développeuse React ${slug}`, ar: 'React' }, slug, type: 'job', status: 'published', isActive: true,
+      organization: org._id, sector: cat._id, cityRegion: reg._id,
+      description: { fr: 'Développeuse React TypeScript', ar: 'React' }, applicationEmail: 'hr@atlas.ma',
+    });
+  }
+
+  const scan = await findAndPrepareMatchesForUser(String(user._id), { autoPrepare: true, limit: 10 });
+  assert.equal(scan.prepared, 1);
+  const apps = await JobApplication.find({ user: user._id }).lean();
+  assert.equal(apps.length, 1);
+  const feeTxs = await WalletTransaction.find({ user: user._id, type: 'ANALYSIS_FEE' }).lean();
+  assert.equal(feeTxs.length, 1);
+  assert.equal((await User.findById(user._id).lean())!.walletBalanceCents, 0);
+});
+
+test('legacy published announcements without isActive are still eligible', async () => {
+  await clearTestDb();
+  await seedActiveAiPrompts();
+  const user = await User.create({
+    name: 'Legacy Ann', email: 'legacy-ann@test.ma', passwordHash: 'x', walletBalanceCents: 1000, minMatchScore: 10,
+  });
+  await UserCv.create({
+    user: user._id, fullName: 'Legacy Ann', email: 'legacy-ann@test.ma', professionalTitle: 'Développeuse React',
+    skills: ['React', 'TypeScript'], isActive: true,
+  });
+  const cat = await Category.create({ name: { fr: 'IT', ar: 'IT' }, slug: 'it-legacy' });
+  const org = await Organization.create({ name: { fr: 'Atlas', ar: 'Atlas' }, slug: 'atlas-legacy', type: 'private_company' });
+  const reg = await CityRegion.create({ cityName: { fr: 'Casablanca', ar: 'الدار البيضاء' }, regionName: { fr: 'Casa', ar: 'الدار البيضاء' }, slug: 'casa-legacy', regionCode: '06' });
+  const ann = await Announcement.create({
+    title: { fr: 'Développeuse React legacy', ar: 'React' }, slug: 'legacy-no-isactive', type: 'job', status: 'published',
+    organization: org._id, sector: cat._id, cityRegion: reg._id,
+    description: { fr: 'Développeuse React TypeScript', ar: 'React' }, applicationEmail: 'hr@atlas.ma',
+  });
+  await Announcement.updateOne({ _id: ann._id }, { $unset: { isActive: 1 } });
+  const scan = await findAndPrepareMatchesForUser(String(user._id), { autoPrepare: true, limit: 5 });
+  assert.ok(scan.matches.some((m) => m.announcementId === String(ann._id)));
+  assert.equal(scan.prepared, 1);
 });

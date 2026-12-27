@@ -4,7 +4,7 @@ export type WalletTransactionType =
   | 'FREE_CREDIT'
   | 'RECHARGE'
   | 'APPLICATION_DEBIT'
-  | 'CANCELLATION_FEE'
+  | 'ANALYSIS_FEE'
   | 'REFUND'
   | 'ADMIN_ADJUSTMENT';
 
@@ -33,7 +33,7 @@ const WalletTransactionSchema = new Schema<IWalletTransaction>(
     amountCents: { type: Number, required: true, min: 0 },
     type: {
       type: String,
-      enum: ['FREE_CREDIT', 'RECHARGE', 'APPLICATION_DEBIT', 'CANCELLATION_FEE', 'REFUND', 'ADMIN_ADJUSTMENT'],
+      enum: ['FREE_CREDIT', 'RECHARGE', 'APPLICATION_DEBIT', 'ANALYSIS_FEE', 'REFUND', 'ADMIN_ADJUSTMENT'],
       required: true,
     },
     direction: { type: String, enum: ['credit', 'debit'], required: true },

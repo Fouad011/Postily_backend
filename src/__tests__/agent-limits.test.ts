@@ -9,7 +9,7 @@ import { consentAcceptanceTimestamps } from '../config/consent.js';
 before(() => startTestDb());
 after(() => stopTestDb());
 
-test('daily limit is min(user, admin) and counts SENT, SENDING and TO_VERIFY', async () => {
+test('daily limit is set by the user only and counts SENT, SENDING and TO_VERIFY', async () => {
   await clearTestDb();
   await seedActiveAiPrompts();
   const settings = await getOrCreateSettings();
@@ -29,8 +29,8 @@ test('daily limit is min(user, admin) and counts SENT, SENDING and TO_VERIFY', a
   });
 
   const overview0 = await getAgentOverview(String(user._id));
-  assert.equal(overview0!.dailyLimit, 2);
-  assert.equal(overview0!.dailyRemaining, 2);
+  assert.equal(overview0!.dailyLimit, 5);
+  assert.equal(overview0!.dailyRemaining, 5);
 
   const now = new Date();
   const base = {
@@ -38,7 +38,7 @@ test('daily limit is min(user, admin) and counts SENT, SENDING and TO_VERIFY', a
     announcement: new (await import('mongoose')).Types.ObjectId(),
     mode: 'auto' as const,
     applicationPriceCents: 30,
-    cancellationFeeCents: 15,
+    analysisFeeCents: 15,
   };
   await JobApplication.create([
     { ...base, status: 'SENT', sentAt: now },
@@ -48,8 +48,14 @@ test('daily limit is min(user, admin) and counts SENT, SENDING and TO_VERIFY', a
 
   assert.equal(await countDailyUsed(user._id), 3);
   const overview1 = await getAgentOverview(String(user._id));
-  assert.equal(overview1!.dailyLimit, 2);
-  assert.equal(overview1!.dailyRemaining, 0);
+  assert.equal(overview1!.dailyLimit, 5);
+  assert.equal(overview1!.dailyRemaining, 2);
+
+  user.maxAutonomousApplicationsPerDay = 7;
+  await user.save();
+  const overviewUp = await getAgentOverview(String(user._id));
+  assert.equal(overviewUp!.dailyLimit, 7);
+  assert.equal(overviewUp!.dailyRemaining, 4);
 
   user.maxAutonomousApplicationsPerDay = 1;
   await user.save();

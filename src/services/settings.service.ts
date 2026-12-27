@@ -13,7 +13,7 @@ export async function getOrCreateSettings(): Promise<IAdminSetting> {
         key: 'global',
         freeBalanceMad: env.DEFAULT_FREE_BALANCE_MAD,
         applicationPriceMad: env.DEFAULT_APPLICATION_PRICE_MAD,
-        cancellationFeeMad: env.DEFAULT_CANCELLATION_FEE_MAD,
+        analysisFeeMad: env.DEFAULT_ANALYSIS_FEE_MAD,
         aiProvider,
         aiModel: isValidModel(aiProvider, env.OPENAI_MODEL) && aiProvider === 'openai'
           ? env.OPENAI_MODEL
@@ -33,6 +33,15 @@ export async function getOrCreateSettings(): Promise<IAdminSetting> {
       else throw err;
     }
   }
+  const legacy = doc as any;
+  if (legacy && (legacy.analysisFeeMad == null || legacy.cancellationFeeMad != null)) {
+    const fee = legacy.analysisFeeMad ?? legacy.cancellationFeeMad ?? env.DEFAULT_ANALYSIS_FEE_MAD;
+    await AdminSetting.updateOne(
+      { _id: doc!._id },
+      { $set: { analysisFeeMad: fee }, $unset: { cancellationFeeMad: '' } }
+    );
+    doc = await AdminSetting.findOne({ key: 'global' });
+  }
   return doc!;
 }
 
@@ -45,7 +54,7 @@ export async function getPricingCents() {
   return {
     freeBalanceCents: toCentimes(s.freeBalanceMad),
     applicationPriceCents: toCentimes(s.applicationPriceMad),
-    cancellationFeeCents: toCentimes(s.cancellationFeeMad),
+    analysisFeeCents: toCentimes(s.analysisFeeMad),
     settings: s,
   };
 }

@@ -28,9 +28,9 @@ export interface IJobApplication extends Document {
   recipientEmail?: string;
   gmailMessageId?: string;
   applicationPriceCents: number;
-  cancellationFeeCents: number;
+  analysisFeeCents: number;
   chargedApplicationAt?: Date;
-  chargedCancellationAt?: Date;
+  chargedAnalysisAt?: Date;
   cancelReason?: string;
   failureReason?: string;
   sentAt?: Date;
@@ -60,9 +60,9 @@ const JobApplicationSchema = new Schema<IJobApplication>(
     recipientEmail: { type: String, default: '' },
     gmailMessageId: { type: String, default: '' },
     applicationPriceCents: { type: Number, required: true, min: 0 },
-    cancellationFeeCents: { type: Number, required: true, min: 0 },
+    analysisFeeCents: { type: Number, required: true, min: 0 },
     chargedApplicationAt: { type: Date },
-    chargedCancellationAt: { type: Date },
+    chargedAnalysisAt: { type: Date },
     cancelReason: { type: String, default: '' },
     failureReason: { type: String, default: '' },
     sentAt: { type: Date },

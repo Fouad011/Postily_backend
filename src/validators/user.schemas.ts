@@ -32,9 +32,11 @@ export const userProfileUpdateSchema = z.object({
   agentMode: z.enum(['paused', 'semi_auto', 'auto']).optional(),
   autonomousEnabled: z.boolean().optional(),
   maxAutonomousApplicationsPerDay: z.coerce.number().int().min(0).max(100).optional(),
+  minMatchScore: z.coerce.number().int().min(0).max(100).optional(),
   maxAgeWithoutDeadlineDays: z.coerce.number().int().refine((v) => v === 30 || v === 90, {
     message: 'maxAgeWithoutDeadlineDays must be 30 or 90',
   }).optional(),
+  preferredOfferType: z.enum(['all', 'job', 'internship']).optional(),
 });
 
 const stringList = z.preprocess((v) => Array.isArray(v) ? v : (typeof v === 'string' ? v.split(',').map((x) => x.trim()).filter(Boolean) : []), z.array(z.string().max(120)));
@@ -102,7 +104,7 @@ export const rechargeRequestSchema = z.object({
 export const adminSettingsSchema = z.object({
   freeBalanceMad: z.coerce.number().min(0).max(100000).optional(),
   applicationPriceMad: z.coerce.number().min(0).max(10000).optional(),
-  cancellationFeeMad: z.coerce.number().min(0).max(10000).optional(),
+  analysisFeeMad: z.coerce.number().min(0).max(10000).optional(),
   bankName: z.string().max(200).optional(),
   bankAccountName: z.string().max(200).optional(),
   bankAccountIban: z.string().max(80).optional(),

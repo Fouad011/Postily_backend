@@ -1,0 +1,29 @@
+[
+  {
+    "_id": "6b2c64c4e32094bb09bc011d",
+    "key": "global",
+    "freeBalanceMad": 1,
+    "applicationPriceMad": 0.3,
+    "cancellationFeeMad": 0,
+    "bankName": "X BANK",
+    "bankAccountName": "Postly",
+    "bankAccountIban": "",
+    "bankAccountRib": "1111111111111111111111",
+    "bankSwift": "",
+    "bankInstructions": "",
+    "aiProvider": "gemini",
+    "aiModel": "gemini-3.5-flash-lite",
+    "maxAutonomousApplicationsPerDay": 7,
+    "maxAutonomousApplicationsPerRun": 3,
+    "jobMatchThreshold": 70,
+    "autonomousEnabledGlobal": false,
+    "createdAt": "2026-12-24T00:18:12.417Z",
+    "updatedAt": "2026-12-27T16:52:15.185Z",
+    "__v": 0,
+    "updatedBy": "6b266b78ffe6d2e882f323e6",
+    "maxEmailsPerUserPerDay": 20,
+    "maxJobsAnalyzedPerUserPerDay": 50,
+    "minMatchScore": 70,
+    "maxAgeWithoutDeadlineDays": 30
+  }
+]

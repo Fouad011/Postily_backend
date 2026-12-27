@@ -1,0 +1,1001 @@
+[
+  {
+    "_id": "6b2ec8759a60b2e30d3fffad",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "fullName": "Fouad Mourchid",
+    "email": "",
+    "phone": "",
+    "address": "",
+    "location": "",
+    "professionalTitle": "",
+    "summary": "",
+    "education": [],
+    "experience": [],
+    "skills": [],
+    "languages": [],
+    "certifications": [],
+    "otherInformation": "",
+    "originalPdf": {
+      "name": "MOURCHID_fouad_FlowCV_Resume_2026-12-25.pdf",
+      "url": "/api/user/files/cv/1798228084674-6830a1a50dc38215-MOURCHID_fouad_FlowCV_Resume_2026-12-25.pdf",
+      "storagePath": "C:\\space\\github\\Postily\\server\\storage\\private\\cv\\1798228084674-6830a1a50dc38215-MOURCHID_fouad_FlowCV_Resume_2026-12-25.pdf",
+      "mimeType": "application/pdf",
+      "size": 738978,
+      "uploadedAt": "2026-12-25T19:48:05.854Z"
+    },
+    "extractedText": "MOURCHID fouad Network Operations Engineer fouad.mourchid@icloud.com +2126 37 087 340 Casablanca, Maroc 1999-11-17 Permit B linkedin.com/in/fouad011 Professional Experience Global Network Operations Center, INWI •Supervision et monitoring en temps réel des infrastructures télécom •Détection, diagnostic et escalade des incidents dans le respect des SLA 10/2025 – Present Casablanca, sur site •Analyse des performances, isolation des pannes et coordination avec les équipes techniques pour assurer la disponibilité du réseau. •Création de plusieurs outils internes (extensions navigateur, scripts Python) automatisant les tâches répétitives du NOC. •Corrélation Supervisor Project: •Développement d'un système intelligent de supervision temps réel couvrant radio, transport et transmission, corrélant automatiquement les alarmes multi-domaines et réduisant significativement le temps de diagnostic des pannes •Conception d'un moteur de scoring de corrélation (géo/temps/tech) unifiant la supervision radio-transport-transmission avec localisation précise des liaisons impactées (source/destination) •Automatisation du rapprochement des tickets ServiceNow aux incidents, améliorant la traçabilité et la réactivité du NOC •Création d'une topologie pour le suivi graphique des incidents et leur rattachement aux équipements et liaisons concernés Évaluation et amélioration des performances des systèmes d'IA, Outlier Évaluation et optimisation des systèmes d'IA pour améliorer leur efficacité 07/2024 – 10/2024 Béni Mellal, télétravail SKILLS Networking Fundamentals & Protocols — OSI & TCP/IP Models LAN / WAN Architecture IPv4 / IPv6 Addressing, Subnetting, NAT TCP / UDP, Port Management DNS, DHCP, HTTP / HTTPS FTP / FTPS, SSH / Telnet Switching, Routing & High Availability — VLAN (Access / Trunk), STP Link Aggregation (LACP), SVI (Interface VLAN) Static Routing, OSPF, EIGRP, BGP Autonomous Systems (AS), Route Exchange HSRP, VRRP Network Security & Analysis — SSL / TLS Wireshark Network & Security Tools: Nmap, Nessus Development & Management Tools — (GitHub, AWS EC2, CI/CD, Automatisation) Programming Languages — (C++, Python, JAVA, Bash, Shell Script) Operating Systems — (Linux, Windows, Android, IOS, Virtual Machines) Cryptography — (RSA, AES, DES) Server Tools — (Apache, NGINX, PHPMYADMIN) Artificial Intelligence — (Python, APIs, TensorFlow, Keras, PyTorch) Database Management — (SQL, MySQL, Firebase) Mobile Development — (Flutter, Java, XML, MVVM,) Web Development — (PHP, JavaScript, HTML, CSS, Bootstrap) EDUCATION Master en Réseaux Informatiques et Systèmes de Télécommunications, Université Sultan Moulay Slimane 2022 – 2024 Béni Mellal, Maroc | | | | | | | | | | | MOURCHID fouad fouad.mourchid@icloud.com -- 1 of 2 -- COURSES Certificat en Python pour la science des données, l'IA et le développement, IBM par Coursera Certificat en Analyse de Données avec Python, IBM par Coursera Certificat en PHP et SQL-MYSQL, Shiyar Academy Certificat en HTML, CSS et JavaScript, Shiyar Academy PROJECTS Radio_AI_Supervisor Système de supervision réseau temps réel (radio, transport, transmission) : corrélation intelligente des pannes multi-sites, détection d'instabilité et rattachement automatique aux tickets ServiceNow. Stack : Python, SQLite, Flask, Selenium. ServiceNow NOC Extension Extension navigateur (Tampermonkey + backend Python FastAPI) automatisant la corrélation d'alarmes réseau avec les tickets ServiceNow. Configuration d'un serveur FTP sur (une instance AWS EC2 Ubuntu) Linux pour un transfert sécurisé de données avec FileZilla en utilisant SSH., La configuration d'un serveur SFTP sur AWS EC2 Ubuntu Linux permet un transfert sécurisé de données via SSH, et FileZilla facilite l'échange de fichiers rapidement tout en assurant une sécurité maximale. Mise en œuvre d'une communication chiffrée à distance entre deux systèmes à l'aide de SSH et de SCP pour le transfert sécurisé de fichiers., L'authentification forte utilise une clé publique et une connexion multi-facteurs pour assurer la sécurité, tandis que la commande SCP permet un transfert sécurisé de fichiers via SSH. Automatisation du déploiement de projets à l'aide de GitHub, d'instances AWS EC2 et de SSH pour la communication, Après avoir poussé l'application sur GitHub, un fichier YAML synchronise le code avec le serveur AWS EC2, garantissant qu'il reste à jour. L'intégration de SSH assure une communication sécurisée, permettant un déploiement fluide et sécurisé dans le cloud. Implémentation du protocole HTTPS sous Apache et NGINX, Utilisation d'OpenSSL et mkcert pour générer une paire de clés publique/privée et obtenir une autorité de certification pour un SSL/TLS valide. Agent d'Intelligence Artificielle pour l'Apprentissage Mobile, Utilisation de l'intelligence artificielle dans l'e-learning mobile, avec développement d'une application Android intégrant un agent intelligent pour la personnalisation de l'apprentissage. Implémentation de l'algorithme de chiffrement et de déchiffrement RSA, Script Python pour générer des paires de clés RSA, chiffrer et déchiffrer des messages, et créer des certificats. LANGUAGES Arabe (Maternelle) Français (Courant) Anglais (Intermédiaire) MOURCHID fouad fouad.mourchid@icloud.com -- 2 of 2 --",
+    "aiExtracted": {
+      "fullName": "",
+      "email": "fouad.mourchid@icloud.com",
+      "phone": "+2126 37 087 340",
+      "address": "",
+      "location": "",
+      "professionalTitle": "",
+      "summary": "MOURCHID fouad Network Operations Engineer fouad.mourchid@icloud.com +2126 37 087 340 Casablanca, Maroc 1999-11-17 Permit B linkedin.com/in/fouad011 Professional Experience Global Network Operations Center, INWI •Supervision et monitoring en temps réel des infrastructures télécom •Détection, diagnostic et escalade des incidents dans le respect des SLA 10/2025 – Present Casablanca, sur site •Analyse des performances, isolation des pannes et coordination avec les équipes techniques pour assurer la",
+      "education": [],
+      "experience": [],
+      "skills": [],
+      "languages": [],
+      "certifications": [],
+      "otherInformation": "",
+      "rawPreview": "MOURCHID fouad Network Operations Engineer fouad.mourchid@icloud.com +2126 37 087 340 Casablanca, Maroc 1999-11-17 Permit B linkedin.com/in/fouad011 Professional Experience Global Network Operations Center, INWI •Supervision et monitoring en temps réel des infrastructures télécom •Détection, diagnostic et escalade des incidents dans le respect des SLA 10/2025 – Present Casablanca, sur site •Analyse des performances, isolation des pannes et coordination avec les équipes techniques pour assurer la disponibilité du réseau. •Création de plusieurs outils internes (extensions navigateur, scripts Python) automatisant les tâches répétitives du NOC. •Corrélation Supervisor Project: •Développement d'un système intelligent de supervision temps réel couvrant radio, transport et transmission, corrélant automatiquement les alarmes multi-domaines et réduisant significativement le temps de diagnostic des pannes •Conception d'un moteur de scoring de corrélation (géo/temps/tech) unifiant la supervision radio-transport-transmission avec localisation précise des liaisons impactées (source/destination) •Automatisation du rapprochement des tickets ServiceNow aux incidents, améliorant la traçabilité et la réactivité du NOC •Création d'une topologie pour le suivi graphique des incidents et leur rattachement aux équipements et liaisons concernés Évaluation et amélioration des performances des systèmes d'IA, Outlier Évaluation et optimisation des systèmes d'IA pour améliorer leur efficacité 07/2024 – 10/2024 Béni Mellal, télétravail SKILLS Networking Fundamentals & Protocols — OSI & TCP/IP Models LAN / WAN Architecture IPv4 / IPv6 Addressing, Subnetting, NAT TCP / UDP, Port Management DNS, DHCP, HTTP / HTTPS FTP / FTPS, SSH / Telnet Switching, Routing & High Availability — VLAN (Access / Trunk), STP Link Aggregation (LACP), SVI (Interface VLAN) Static Routing, OSPF, EIGRP, BGP Autonomous Systems (AS), Route Exchange HSRP, VRRP Network Security & Analysis — SSL / TLS Wireshark Network & Secur"
+    },
+    "isActive": false,
+    "version": 3,
+    "createdAt": "2026-12-25T19:48:05.856Z",
+    "updatedAt": "2026-12-26T21:38:59.667Z",
+    "__v": 1,
+    "contentHash": "038759e49e3b19430e1c5d07c72102f83abc0408271cb3c7521d6749274d7d85",
+    "processingError": "",
+    "processingStatus": "ready",
+    "aiProfile": {
+      "title": "",
+      "skills": [],
+      "experiences": [
+        {
+          "title": "",
+          "company": "",
+          "startDate": "",
+          "endDate": "",
+          "description": ""
+        },
+        {
+          "title": "",
+          "company": "",
+          "startDate": "",
+          "endDate": "",
+          "description": ""
+        }
+      ],
+      "education": [],
+      "languages": [],
+      "certifications": [],
+      "level": "",
+      "preferredCity": ""
+    },
+    "aiProfileHash": "038759e49e3b19430e1c5d07c72102f83abc0408271cb3c7521d6749274d7d85",
+    "interests": "",
+    "linkedIn": "",
+    "personalSkills": [],
+    "portfolio": "",
+    "projects": []
+  },
+  {
+    "_id": "6b3033fd2b058cee6426333c",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "fullName": "Fouad Mourchid",
+    "email": "fouad.mourchid@icloud.com",
+    "phone": "+2126 37 087 340",
+    "address": "",
+    "location": "Casablanca, Maroc",
+    "linkedIn": "linkedin.com/in/fouad011",
+    "portfolio": "",
+    "professionalTitle": "Network Operations Engineer",
+    "summary": "MOURCHID fouad Network Operations Engineer fouad.mourchid@icloud.com +2126 37 087 340 Casablanca, Maroc 1999-11-17 Permit B linkedin.com/in/fouad011 Professional Experience Global Network Operations Center, INWI •Supervision et monitoring en temps réel des infrastructures télécom •Détection, diagnostic et escalade des incidents dans le respect des SLA 10/2025 – Present Casablanca, sur site •Analyse des performances, isolation des pannes et coordination avec les équipes techniques pour assurer la disponibilité du réseau. •Création de plusieurs outils internes (extensions navigateur, scripts Python) automatisant les tâches répétitives du NOC. •Corrélation Supervisor Project: •Développement d'u",
+    "education": [
+      {
+        "degree": "Master en Réseaux Informatiques et Systèmes de Télécommunications",
+        "school": "Université Sultan Moulay Slimane",
+        "location": "Béni Mellal, Maroc",
+        "startDate": "2022",
+        "endDate": "2024",
+        "description": ""
+      }
+    ],
+    "experience": [
+      {
+        "title": "Network Operations Engineer",
+        "company": "INWI",
+        "location": "Casablanca, sur site",
+        "startDate": "10/2025",
+        "endDate": "Present",
+        "current": true,
+        "description": "Supervision et monitoring en temps réel des infrastructures télécom. Détection, diagnostic et escalade des incidents dans le respect des SLA. Analyse des performances, isolation des pannes et coordination avec les équipes techniques pour assurer la disponibilité du réseau. Création de plusieurs outils internes (extensions navigateur, scripts Python) automatisant les tâches répétitives du NOC."
+      },
+      {
+        "title": "Évaluation et amélioration des performances des systèmes d'IA",
+        "company": "Outlier",
+        "location": "Béni Mellal, télétravail",
+        "startDate": "07/2024",
+        "endDate": "10/2024",
+        "current": false,
+        "description": "Évaluation et optimisation des systèmes d'IA pour améliorer leur efficacité."
+      }
+    ],
+    "skills": [
+      "OSI & TCP/IP Models",
+      "LAN / WAN Architecture",
+      "IPv4 / IPv6 Addressing",
+      "VLAN",
+      "OSPF",
+      "BGP",
+      "Wireshark",
+      "Nmap",
+      "Nessus",
+      "Python",
+      "C++",
+      "JAVA",
+      "Bash",
+      "Linux",
+      "TensorFlow",
+      "PyTorch",
+      "SQL",
+      "MySQL",
+      "Flutter",
+      "PHP"
+    ],
+    "personalSkills": [],
+    "languages": [
+      {
+        "language": "Arabe",
+        "level": "native"
+      },
+      {
+        "language": "Français",
+        "level": "C1"
+      },
+      {
+        "language": "Anglais",
+        "level": "B1"
+      }
+    ],
+    "certifications": [
+      {
+        "title": "Certificat en Python pour la science des données, l'IA et le développement",
+        "issuer": "IBM par Coursera",
+        "date": ""
+      },
+      {
+        "title": "Certificat en Analyse de Données avec Python",
+        "issuer": "IBM par Coursera",
+        "date": ""
+      },
+      {
+        "title": "Certificat en PHP et SQL-MYSQL",
+        "issuer": "Shiyar Academy",
+        "date": ""
+      },
+      {
+        "title": "Certificat en HTML, CSS et JavaScript",
+        "issuer": "Shiyar Academy",
+        "date": ""
+      }
+    ],
+    "projects": [
+      {
+        "name": "Radio_AI_Supervisor",
+        "description": "Système de supervision réseau temps réel (radio, transport, transmission) : corrélation intelligente des pannes multi-sites, détection d'instabilité et rattachement automatique aux tickets ServiceNow. Stack : Python, SQLite, Flask, Selenium.",
+        "link": ""
+      },
+      {
+        "name": "ServiceNow NOC Extension",
+        "description": "Extension navigateur (Tampermonkey + backend Python FastAPI) automatisant la corrélation d'alarmes réseau avec les tickets ServiceNow.",
+        "link": ""
+      }
+    ],
+    "interests": "",
+    "otherInformation": "Permit B",
+    "originalPdf": {
+      "name": "MOURCHID_fouad_FlowCV_Resume_2026-12-25.pdf",
+      "url": "/api/user/files/cv/1798321147337-9df003c6bba80576-MOURCHID_fouad_FlowCV_Resume_2026-12-25.pdf",
+      "storagePath": "C:\\space\\github\\Postily\\server\\storage\\private\\cv\\1798321147337-9df003c6bba80576-MOURCHID_fouad_FlowCV_Resume_2026-12-25.pdf",
+      "mimeType": "application/pdf",
+      "size": 738978,
+      "uploadedAt": "2026-12-26T21:39:09.372Z"
+    },
+    "extractedText": "MOURCHID fouad Network Operations Engineer fouad.mourchid@icloud.com +2126 37 087 340 Casablanca, Maroc 1999-11-17 Permit B linkedin.com/in/fouad011 Professional Experience Global Network Operations Center, INWI •Supervision et monitoring en temps réel des infrastructures télécom •Détection, diagnostic et escalade des incidents dans le respect des SLA 10/2025 – Present Casablanca, sur site •Analyse des performances, isolation des pannes et coordination avec les équipes techniques pour assurer la disponibilité du réseau. •Création de plusieurs outils internes (extensions navigateur, scripts Python) automatisant les tâches répétitives du NOC. •Corrélation Supervisor Project: •Développement d'un système intelligent de supervision temps réel couvrant radio, transport et transmission, corrélant automatiquement les alarmes multi-domaines et réduisant significativement le temps de diagnostic des pannes •Conception d'un moteur de scoring de corrélation (géo/temps/tech) unifiant la supervision radio-transport-transmission avec localisation précise des liaisons impactées (source/destination) •Automatisation du rapprochement des tickets ServiceNow aux incidents, améliorant la traçabilité et la réactivité du NOC •Création d'une topologie pour le suivi graphique des incidents et leur rattachement aux équipements et liaisons concernés Évaluation et amélioration des performances des systèmes d'IA, Outlier Évaluation et optimisation des systèmes d'IA pour améliorer leur efficacité 07/2024 – 10/2024 Béni Mellal, télétravail SKILLS Networking Fundamentals & Protocols — OSI & TCP/IP Models LAN / WAN Architecture IPv4 / IPv6 Addressing, Subnetting, NAT TCP / UDP, Port Management DNS, DHCP, HTTP / HTTPS FTP / FTPS, SSH / Telnet Switching, Routing & High Availability — VLAN (Access / Trunk), STP Link Aggregation (LACP), SVI (Interface VLAN) Static Routing, OSPF, EIGRP, BGP Autonomous Systems (AS), Route Exchange HSRP, VRRP Network Security & Analysis — SSL / TLS Wireshark Network & Security Tools: Nmap, Nessus Development & Management Tools — (GitHub, AWS EC2, CI/CD, Automatisation) Programming Languages — (C++, Python, JAVA, Bash, Shell Script) Operating Systems — (Linux, Windows, Android, IOS, Virtual Machines) Cryptography — (RSA, AES, DES) Server Tools — (Apache, NGINX, PHPMYADMIN) Artificial Intelligence — (Python, APIs, TensorFlow, Keras, PyTorch) Database Management — (SQL, MySQL, Firebase) Mobile Development — (Flutter, Java, XML, MVVM,) Web Development — (PHP, JavaScript, HTML, CSS, Bootstrap) EDUCATION Master en Réseaux Informatiques et Systèmes de Télécommunications, Université Sultan Moulay Slimane 2022 – 2024 Béni Mellal, Maroc | | | | | | | | | | | MOURCHID fouad fouad.mourchid@icloud.com -- 1 of 2 -- COURSES Certificat en Python pour la science des données, l'IA et le développement, IBM par Coursera Certificat en Analyse de Données avec Python, IBM par Coursera Certificat en PHP et SQL-MYSQL, Shiyar Academy Certificat en HTML, CSS et JavaScript, Shiyar Academy PROJECTS Radio_AI_Supervisor Système de supervision réseau temps réel (radio, transport, transmission) : corrélation intelligente des pannes multi-sites, détection d'instabilité et rattachement automatique aux tickets ServiceNow. Stack : Python, SQLite, Flask, Selenium. ServiceNow NOC Extension Extension navigateur (Tampermonkey + backend Python FastAPI) automatisant la corrélation d'alarmes réseau avec les tickets ServiceNow. Configuration d'un serveur FTP sur (une instance AWS EC2 Ubuntu) Linux pour un transfert sécurisé de données avec FileZilla en utilisant SSH., La configuration d'un serveur SFTP sur AWS EC2 Ubuntu Linux permet un transfert sécurisé de données via SSH, et FileZilla facilite l'échange de fichiers rapidement tout en assurant une sécurité maximale. Mise en œuvre d'une communication chiffrée à distance entre deux systèmes à l'aide de SSH et de SCP pour le transfert sécurisé de fichiers., L'authentification forte utilise une clé publique et une connexion multi-facteurs pour assurer la sécurité, tandis que la commande SCP permet un transfert sécurisé de fichiers via SSH. Automatisation du déploiement de projets à l'aide de GitHub, d'instances AWS EC2 et de SSH pour la communication, Après avoir poussé l'application sur GitHub, un fichier YAML synchronise le code avec le serveur AWS EC2, garantissant qu'il reste à jour. L'intégration de SSH assure une communication sécurisée, permettant un déploiement fluide et sécurisé dans le cloud. Implémentation du protocole HTTPS sous Apache et NGINX, Utilisation d'OpenSSL et mkcert pour générer une paire de clés publique/privée et obtenir une autorité de certification pour un SSL/TLS valide. Agent d'Intelligence Artificielle pour l'Apprentissage Mobile, Utilisation de l'intelligence artificielle dans l'e-learning mobile, avec développement d'une application Android intégrant un agent intelligent pour la personnalisation de l'apprentissage. Implémentation de l'algorithme de chiffrement et de déchiffrement RSA, Script Python pour générer des paires de clés RSA, chiffrer et déchiffrer des messages, et créer des certificats. LANGUAGES Arabe (Maternelle) Français (Courant) Anglais (Intermédiaire) MOURCHID fouad fouad.mourchid@icloud.com -- 2 of 2 --",
+    "aiExtracted": {
+      "fullName": "Fouad Mourchid",
+      "email": "fouad.mourchid@icloud.com",
+      "phone": "+2126 37 087 340",
+      "address": "",
+      "location": "Casablanca, Maroc",
+      "linkedIn": "linkedin.com/in/fouad011",
+      "portfolio": "",
+      "professionalTitle": "Network Operations Engineer",
+      "summary": "",
+      "education": [
+        {
+          "degree": "Master en Réseaux Informatiques et Systèmes de Télécommunications",
+          "school": "Université Sultan Moulay Slimane",
+          "location": "Béni Mellal, Maroc",
+          "startDate": "2022",
+          "endDate": "2024",
+          "description": ""
+        }
+      ],
+      "experience": [
+        {
+          "title": "Network Operations Engineer",
+          "company": "INWI",
+          "location": "Casablanca, sur site",
+          "startDate": "10/2025",
+          "endDate": "Present",
+          "current": true,
+          "description": "Supervision et monitoring en temps réel des infrastructures télécom. Détection, diagnostic et escalade des incidents dans le respect des SLA. Analyse des performances, isolation des pannes et coordination avec les équipes techniques pour assurer la disponibilité du réseau. Création de plusieurs outils internes (extensions navigateur, scripts Python) automatisant les tâches répétitives du NOC."
+        },
+        {
+          "title": "Évaluation et amélioration des performances des systèmes d'IA",
+          "company": "Outlier",
+          "location": "Béni Mellal, télétravail",
+          "startDate": "07/2024",
+          "endDate": "10/2024",
+          "current": false,
+          "description": "Évaluation et optimisation des systèmes d'IA pour améliorer leur efficacité."
+        }
+      ],
+      "skills": [
+        "OSI & TCP/IP Models",
+        "LAN / WAN Architecture",
+        "IPv4 / IPv6 Addressing",
+        "VLAN",
+        "OSPF",
+        "BGP",
+        "Wireshark",
+        "Nmap",
+        "Nessus",
+        "Python",
+        "C++",
+        "JAVA",
+        "Bash",
+        "Linux",
+        "TensorFlow",
+        "PyTorch",
+        "SQL",
+        "MySQL",
+        "Flutter",
+        "PHP"
+      ],
+      "personalSkills": [],
+      "languages": [
+        {
+          "language": "Arabe",
+          "level": "native"
+        },
+        {
+          "language": "Français",
+          "level": "C1"
+        },
+        {
+          "language": "Anglais",
+          "level": "B1"
+        }
+      ],
+      "certifications": [
+        {
+          "title": "Certificat en Python pour la science des données, l'IA et le développement",
+          "issuer": "IBM par Coursera",
+          "date": ""
+        },
+        {
+          "title": "Certificat en Analyse de Données avec Python",
+          "issuer": "IBM par Coursera",
+          "date": ""
+        },
+        {
+          "title": "Certificat en PHP et SQL-MYSQL",
+          "issuer": "Shiyar Academy",
+          "date": ""
+        },
+        {
+          "title": "Certificat en HTML, CSS et JavaScript",
+          "issuer": "Shiyar Academy",
+          "date": ""
+        }
+      ],
+      "projects": [
+        {
+          "name": "Radio_AI_Supervisor",
+          "description": "Système de supervision réseau temps réel (radio, transport, transmission) : corrélation intelligente des pannes multi-sites, détection d'instabilité et rattachement automatique aux tickets ServiceNow. Stack : Python, SQLite, Flask, Selenium.",
+          "link": ""
+        },
+        {
+          "name": "ServiceNow NOC Extension",
+          "description": "Extension navigateur (Tampermonkey + backend Python FastAPI) automatisant la corrélation d'alarmes réseau avec les tickets ServiceNow.",
+          "link": ""
+        }
+      ],
+      "interests": "",
+      "otherInformation": "Permit B",
+      "rawPreview": "MOURCHID fouad Network Operations Engineer fouad.mourchid@icloud.com +2126 37 087 340 Casablanca, Maroc 1999-11-17 Permit B linkedin.com/in/fouad011 Professional Experience Global Network Operations Center, INWI •Supervision et monitoring en temps réel des infrastructures télécom •Détection, diagnostic et escalade des incidents dans le respect des SLA 10/2025 – Present Casablanca, sur site •Analyse des performances, isolation des pannes et coordination avec les équipes techniques pour assurer la disponibilité du réseau. •Création de plusieurs outils internes (extensions navigateur, scripts Python) automatisant les tâches répétitives du NOC. •Corrélation Supervisor Project: •Développement d'un système intelligent de supervision temps réel couvrant radio, transport et transmission, corrélant automatiquement les alarmes multi-domaines et réduisant significativement le temps de diagnostic des pannes •Conception d'un moteur de scoring de corrélation (géo/temps/tech) unifiant la supervision radio-transport-transmission avec localisation précise des liaisons impactées (source/destination) •Automatisation du rapprochement des tickets ServiceNow aux incidents, améliorant la traçabilité et la réactivité du NOC •Création d'une topologie pour le suivi graphique des incidents et leur rattachement aux équipements et liaisons concernés Évaluation et amélioration des performances des systèmes d'IA, Outlier Évaluation et optimisation des systèmes d'IA pour améliorer leur efficacité 07/2024 – 10/2024 Béni Mellal, télétravail SKILLS Networking Fundamentals & Protocols — OSI & TCP/IP Models LAN / WAN Architecture IPv4 / IPv6 Addressing, Subnetting, NAT TCP / UDP, Port Management DNS, DHCP, HTTP / HTTPS FTP / FTPS, SSH / Telnet Switching, Routing & High Availability — VLAN (Access / Trunk), STP Link Aggregation (LACP), SVI (Interface VLAN) Static Routing, OSPF, EIGRP, BGP Autonomous Systems (AS), Route Exchange HSRP, VRRP Network Security & Analysis — SSL / TLS Wireshark Network & Security Tools: Nmap, Nessus Development & Management Tools — (GitHub, AWS EC2, CI/CD, Automatisation) Programming Languages — (C++, Python, JAVA, Bash, Shell Script) Operating Systems — (Linux, Windows, Android, IOS, Virtual Machines) Cryptography — (RSA, AES, DES) Server Tools — (Apache, NGINX, PHPMYADMIN) Artificial Intelligence — (Python, APIs, TensorFlow, Keras, PyTorch) Database Management — (SQL, MySQL, Firebase) Mobile Development — (Flutter, Java, XML, MVVM,) Web Development — (PHP, JavaScript, HTML, CSS, Bootstrap) EDUCATION Master en Réseaux Informatiques et Systèmes de Télécommunications, Université Sultan Moulay Slimane 2022 – 2024 Béni Mellal, Maroc | | | | | | | | | | | MOURCHID fouad fouad.mourchid@icloud.com -- 1 of 2 -- COURSES Certificat en Python pour la science des données, l'IA et le développement, IBM par Coursera Certificat en Analyse de Données avec Python, IBM par Coursera Certificat en PHP et SQL-MYSQL, Shiyar Academy Certificat en HTML, CSS et JavaScript, Shiyar Academy PROJECTS Radio_AI_Supervisor Système de supervision réseau temps réel (radio, transport, transmission) : corrélation intelligente des pannes multi-sites, détection d'instabilité et rattachement automatique aux tickets ServiceNow. Stack : Python, SQLite, Flask, Selenium. ServiceNow NOC Extension Extension navigateur (Tampermonkey + backend Python FastAPI) automatisant la corrélation d'alarmes réseau avec les tickets ServiceNow. Configuration d'un serveur FTP sur (une instance AWS EC2 Ubuntu) Linux pour un transfert sécurisé de données avec FileZilla en utilisant SSH., La configuration d'un serveur SFTP sur AWS EC2 Ubuntu Linux permet un transfert sécurisé de données via SSH, et FileZilla facilite l'échange de fichiers rapidement tout en assurant une sécurité maximale. Mise en œuvre d'une communication chiffrée à distance entre deux systèmes à l'aide de SSH et de SCP pour le transfert sécurisé de fichiers., L'authentification forte utilise une clé publique et une connexion multi-"
+    },
+    "aiProfileHash": "",
+    "contentHash": "79422df2672223b1df48d8c5fda6d7c614bb306b6d0c33e8ba58165b7f63b6d9",
+    "processingStatus": "pending",
+    "processingError": "",
+    "isActive": true,
+    "version": 4,
+    "createdAt": "2026-12-26T21:39:09.378Z",
+    "updatedAt": "2026-12-27T15:38:27.625Z",
+    "__v": 1,
+    "aiProfile": {
+      "title": "Network Operations Engineer",
+      "skills": [
+        "OSI & TCP/IP Models",
+        "LAN / WAN Architecture",
+        "IPv4 / IPv6 Addressing",
+        "VLAN",
+        "OSPF",
+        "BGP",
+        "Wireshark",
+        "Nmap",
+        "Nessus",
+        "Python",
+        "C++",
+        "JAVA",
+        "Bash",
+        "Linux",
+        "TensorFlow",
+        "PyTorch",
+        "SQL",
+        "MySQL",
+        "Flutter",
+        "PHP"
+      ],
+      "experiences": [
+        {
+          "title": "Network Operations Engineer",
+          "company": "INWI",
+          "startDate": "10/2025",
+          "endDate": "Present",
+          "description": "Supervision et monitoring en temps réel des infrastructures télécom. Détection, diagnostic et escalade des incidents dans le respect des SLA. Analyse des performances, isolation des pannes et coordination avec les équipes techniques pour assurer la disponibilité du réseau. Création de plusieurs outils internes (extensions navigateur, scripts Python) automatisant les tâches répétitives du NOC."
+        },
+        {
+          "title": "Évaluation et amélioration des performances des systèmes d'IA",
+          "company": "Outlier",
+          "startDate": "07/2024",
+          "endDate": "10/2024",
+          "description": "Évaluation et optimisation des systèmes d'IA pour améliorer leur efficacité."
+        }
+      ],
+      "education": [
+        {
+          "degree": "Master en Réseaux Informatiques et Systèmes de Télécommunications",
+          "school": "Université Sultan Moulay Slimane",
+          "startDate": "2022",
+          "endDate": "2024",
+          "description": ""
+        }
+      ],
+      "languages": [
+        {
+          "language": "Arabe",
+          "level": "native"
+        },
+        {
+          "language": "Français",
+          "level": "C1"
+        },
+        {
+          "language": "Anglais",
+          "level": "B1"
+        }
+      ],
+      "certifications": [
+        {
+          "title": "Certificat en Python pour la science des données, l'IA et le développement",
+          "issuer": "IBM par Coursera",
+          "date": ""
+        },
+        {
+          "title": "Certificat en Analyse de Données avec Python",
+          "issuer": "IBM par Coursera",
+          "date": ""
+        },
+        {
+          "title": "Certificat en PHP et SQL-MYSQL",
+          "issuer": "Shiyar Academy",
+          "date": ""
+        },
+        {
+          "title": "Certificat en HTML, CSS et JavaScript",
+          "issuer": "Shiyar Academy",
+          "date": ""
+        }
+      ],
+      "level": "Bac+5",
+      "preferredCity": "Casablanca, Maroc"
+    }
+  },
+  {
+    "_id": "6b30f526ba4c3492b68626a5",
+    "user": "6b30f51cba4c3492b6862690",
+    "fullName": "ASAAD FETHALLAH",
+    "email": "assaad2005.fet@gmail.com",
+    "phone": "+212-644175858",
+    "address": "",
+    "location": "",
+    "linkedIn": "",
+    "portfolio": "",
+    "professionalTitle": "",
+    "summary": "ASAAD FETHALLAH Élève ingénieur en Cybersécurité et Confiance Numérique +212-644175858 assaad2005.fet@gmail.com Casablanca, Ain Sebaa, Doha 1 À PROPOS DE MOI",
+    "education": [],
+    "experience": [],
+    "skills": [
+      "Cycle d’ingénieur en Informatique – Cybersécurité 2024 –",
+      "Présent",
+      "ENSET – Cycle d’ingénieur II-CCN",
+      "Dév. Web",
+      "Virtualisation & Cloud (AWS)",
+      "Hacking éthique",
+      "Cryptographie",
+      "Administration Systèmes",
+      "ML",
+      "Technicien Spécialisé en Génie Informatique 2022 –",
+      "2024",
+      "EST – DUT Génie Informatique",
+      "Linux",
+      "Windows Server",
+      "Réseaux Cisco",
+      "Sécurité",
+      "Bases de",
+      "données",
+      "Dév. Web."
+    ],
+    "personalSkills": [],
+    "languages": [
+      {
+        "language": "Français Courant",
+        "level": "niveau professionnel"
+      },
+      {
+        "language": "Anglais Courant",
+        "level": "C2 (EF SET 73/100)"
+      },
+      {
+        "language": "-- 1 of 1 --",
+        "level": ""
+      }
+    ],
+    "certifications": [],
+    "projects": [],
+    "interests": "",
+    "otherInformation": "",
+    "originalPdf": {
+      "name": "AsaadFethallah_CV_PFE_FR.pdf",
+      "url": "/api/user/files/cv/1798370595793-f7e33dc7102e704a-AsaadFethallah_CV_PFE_FR.pdf",
+      "storagePath": "/opt/render/project/src/storage/private/cv/1798370595793-f7e33dc7102e704a-AsaadFethallah_CV_PFE_FR.pdf",
+      "mimeType": "application/pdf",
+      "size": 77354,
+      "uploadedAt": "2026-12-27T11:23:18.181Z"
+    },
+    "extractedText": "ASAAD FETHALLAH\nÉlève ingénieur en Cybersécurité et Confiance Numérique\n+212-644175858 assaad2005.fet@gmail.com Casablanca, Ain Sebaa, Doha 1\nÀ PROPOS DE MOI\nÉlève ingénieur en Cybersécurité et Confiance Numérique à l’ENSET, passionné par le SOC et la sécurité Cloud/DevSecOps, avec\nune expérience pratique des systèmes SOC, d’AWS, de Wazuh et de la détection d’intrusions. Ainsi, une experience travail profile\nR&D. À la recherche d ’un projet de fin d’études (PFE) orienté SOC / R&D.\nFORMATION COMPÉTENCES\nCycle d’ingénieur en Informatique – Cybersécurité 2024 –\nPrésent\nENSET – Cycle d’ingénieur II-CCN\n• Dév. Web, Virtualisation & Cloud (AWS), Hacking éthique,\nCryptographie, Administration Systèmes, ML\nTechnicien Spécialisé en Génie Informatique 2022 –\n2024\nEST – DUT Génie Informatique\n• Linux, Windows Server, Réseaux Cisco, Sécurité, Bases de\ndonnées, Dév. Web.\nEXPÉRIENCE TECHNIQUE\nDéploiement d’une architecture AWS – SIEM Wazuh\n• Provisionnement AWS (EC2, VPC, S3, IAM) dédié au\nSIEM Wazuh\n• Configuration des règles de détection, tableaux de bord et\nalertes en temps réel\nMoteur de priorisation des alertes SOC – ML\n• Pipeline ML pour classer les alertes SOC par criticité\nApplication mobile Flutter/Django — SNRT avr.–juin\n2024\n• Développement Flutter multiplateforme + backend REST\nDjango\nApplication Web – NTT Data fév–juin. 2025\n• Développement full-stack Spring Boot (API REST) +\nAngular (frontend)\nSecureBoard — DevSecOps\n• Pipeline DevSecOps de bout en bout et déploiement\nKubernetes renforcé pour une application\nFastAPI, avec analyse de sécurité automatisée et vérification\nde la chaîne d'approvisionnement logicielle\n.Prédiction salariale\n• Modèle ML (Python) de prédiction salariale par\nprofil/secteur\nR&D –– Talentys Data juin–sept 2026\n• Arcax : Passerelle de médiation sécurisée qui transforme les\nressources d’entreprise en capacités régies pour les agents IA.\n• Technologies utilisées : MCP – OPA – JWT – RBAC/ABAC –\ngVisor – KEDA – CDC – OTEL – HITL – SLA – WASM – PKI\n– JIT\nLangages :\nJava • Python • SQL / NoSQL\nCloud & Infrastructure :\nAWS • Docker • Kubernetes (+ gVisor + KEDA) • VMware\nSystèmes :\nActive Directory • Linux • Red Hat\nFrameworks :\nSpring (Débutant) • Django (Débutant) • React • Angular\nSécurité & Outils :\nWazuh SIEM • Git • CI/CD (Enthousiaste) • ELK\nBloodHound - Mimikatz - Impacket - Rubeus\nCERTIFICATIONS\nCisco Networking Academy\n• Introduction à la cybersécurité\n• Ethical Hacker\n• Linux Unhatched & Essentials\n• CCNA : Introduction aux réseaux\n• Python Essentials 1 & 2\n• eCIR (cours uniquement, sans examen)\nAmazon Web Services (AWS)\n• AWS Academy – Cloud Security Foundations\n• AWS Academy – Cloud Foundations\nRed Hat\n• Red Hat System Administration I (RH124) – Ver. 10\nFortinet NSE\n• Introduction au paysage des menaces 3.0\n• Introduction technique à la cybersécurité 3.0\n• Premiers pas en cybersécurité 3.0\nSécurité offensive & OSINT\n• Ethical Hacker Arabic – ls7ee7\n• Fondamentaux OSINT – TCM Security\nNormes & Gouvernance\n• ISO 27001 : ISMS Certified – SkillFront\nLangue\n• Certificat d’anglais EF SET 73/100 (C2 Maîtrise)\nLANGUES\nFrançais Courant – niveau professionnel\nAnglais Courant – C2 (EF SET 73/100)\n\n-- 1 of 1 --",
+    "aiExtracted": {
+      "fullName": "ASAAD FETHALLAH",
+      "email": "assaad2005.fet@gmail.com",
+      "phone": "+212-644175858",
+      "address": "",
+      "location": "",
+      "linkedIn": "",
+      "portfolio": "",
+      "professionalTitle": "",
+      "summary": "ASAAD FETHALLAH Élève ingénieur en Cybersécurité et Confiance Numérique +212-644175858 assaad2005.fet@gmail.com Casablanca, Ain Sebaa, Doha 1 À PROPOS DE MOI",
+      "education": [],
+      "experience": [],
+      "skills": [
+        "Cycle d’ingénieur en Informatique – Cybersécurité 2024 –",
+        "Présent",
+        "ENSET – Cycle d’ingénieur II-CCN",
+        "Dév. Web",
+        "Virtualisation & Cloud (AWS)",
+        "Hacking éthique",
+        "Cryptographie",
+        "Administration Systèmes",
+        "ML",
+        "Technicien Spécialisé en Génie Informatique 2022 –",
+        "2024",
+        "EST – DUT Génie Informatique",
+        "Linux",
+        "Windows Server",
+        "Réseaux Cisco",
+        "Sécurité",
+        "Bases de",
+        "données",
+        "Dév. Web."
+      ],
+      "personalSkills": [],
+      "languages": [
+        {
+          "language": "Français Courant",
+          "level": "niveau professionnel"
+        },
+        {
+          "language": "Anglais Courant",
+          "level": "C2 (EF SET 73/100)"
+        },
+        {
+          "language": "-- 1 of 1 --",
+          "level": ""
+        }
+      ],
+      "certifications": [],
+      "projects": [],
+      "interests": "",
+      "otherInformation": "",
+      "rawPreview": "ASAAD FETHALLAH\nÉlève ingénieur en Cybersécurité et Confiance Numérique\n+212-644175858 assaad2005.fet@gmail.com Casablanca, Ain Sebaa, Doha 1\nÀ PROPOS DE MOI\nÉlève ingénieur en Cybersécurité et Confiance Numérique à l’ENSET, passionné par le SOC et la sécurité Cloud/DevSecOps, avec\nune expérience pratique des systèmes SOC, d’AWS, de Wazuh et de la détection d’intrusions. Ainsi, une experience travail profile\nR&D. À la recherche d ’un projet de fin d’études (PFE) orienté SOC / R&D.\nFORMATION COMPÉTENCES\nCycle d’ingénieur en Informatique – Cybersécurité 2024 –\nPrésent\nENSET – Cycle d’ingénieur II-CCN\n• Dév. Web, Virtualisation & Cloud (AWS), Hacking éthique,\nCryptographie, Administration Systèmes, ML\nTechnicien Spécialisé en Génie Informatique 2022 –\n2024\nEST – DUT Génie Informatique\n• Linux, Windows Server, Réseaux Cisco, Sécurité, Bases de\ndonnées, Dév. Web.\nEXPÉRIENCE TECHNIQUE\nDéploiement d’une architecture AWS – SIEM Wazuh\n• Provisionnement AWS (EC2, VPC, S3, IAM) dédié au\nSIEM Wazuh\n• Configuration des règles de détection, tableaux de bord et\nalertes en temps réel\nMoteur de priorisation des alertes SOC – ML\n• Pipeline ML pour classer les alertes SOC par criticité\nApplication mobile Flutter/Django — SNRT avr.–juin\n2024\n• Développement Flutter multiplateforme + backend REST\nDjango\nApplication Web – NTT Data fév–juin. 2025\n• Développement full-stack Spring Boot (API REST) +\nAngular (frontend)\nSecureBoard — DevSecOps\n• Pipeline DevSecOps de bout en bout et déploiement\nKubernetes renforcé pour une application\nFastAPI, avec analyse de sécurité automatisée et vérification\nde la chaîne d'approvisionnement logicielle\n.Prédiction salariale\n• Modèle ML (Python) de prédiction salariale par\nprofil/secteur\nR&D –– Talentys Data juin–sept 2026\n• Arcax : Passerelle de médiation sécurisée qui transforme les\nressources d’entreprise en capacités régies pour les agents IA.\n• Technologies utilisées : MCP – OPA – JWT – RBAC/ABAC –\ngVisor – KEDA – CDC – OTEL – HITL – SLA – WASM – PKI\n– JIT\nLangages :\nJava • Python • SQL / NoSQL\nCloud & Infrastructure :\nAWS • Docker • Kubernetes (+ gVisor + KEDA) • VMware\nSystèmes :\nActive Directory • Linux • Red Hat\nFrameworks :\nSpring (Débutant) • Django (Débutant) • React • Angular\nSécurité & Outils :\nWazuh SIEM • Git • CI/CD (Enthousiaste) • ELK\nBloodHound - Mimikatz - Impacket - Rubeus\nCERTIFICATIONS\nCisco Networking Academy\n• Introduction à la cybersécurité\n• Ethical Hacker\n• Linux Unhatched & Essentials\n• CCNA : Introduction aux réseaux\n• Python Essentials 1 & 2\n• eCIR (cours uniquement, sans examen)\nAmazon Web Services (AWS)\n• AWS Academy – Cloud Security Foundations\n• AWS Academy – Cloud Foundations\nRed Hat\n• Red Hat System Administration I (RH124) – Ver. 10\nFortinet NSE\n• Introduction au paysage des menaces 3.0\n• Introduction technique à la cybersécurité 3.0\n• Premiers pas en cybersécurité 3.0\nSécurité offensive & OSINT\n• Ethical Hacker Arabic – ls7ee7\n• Fondamentaux OSINT – TCM Security\nNormes & Gouvernance\n• ISO 27001 : ISMS Certified – SkillFront\nLangue\n• Certificat d’anglais EF SET 73/100 (C2 Maîtrise)\nLANGUES\nFrançais Courant – niveau professionnel\nAnglais Courant – C2 (EF SET 73/100)\n\n-- 1 of 1 --"
+    },
+    "aiProfileHash": "",
+    "contentHash": "1baff50bf25ae3df740dc3775316bc6ea46dbf8b7f8440957d21fa860f87c90d",
+    "processingStatus": "failed",
+    "processingError": "La réponse de l’analyse IA était invalide. Réessayez ou complétez votre CV manuellement.",
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-27T11:23:18.264Z",
+    "updatedAt": "2026-12-27T11:23:23.224Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b31228fba4c3492b686354a",
+    "user": "6b312280ba4c3492b686352e",
+    "fullName": "Wissam Elhariri",
+    "email": "Elharir@gmail.com",
+    "phone": "06 57 10 78 46",
+    "address": "",
+    "location": "Casablanca",
+    "linkedIn": "",
+    "portfolio": "",
+    "professionalTitle": "Support technique",
+    "summary": "Wissam Eddine El Hariri | 06 57 10 78 46 | Elharir@gmail.com WISSAM EDDINE EL HARIRI INGÉNIEUR SYSTÈMES & RÉSEAUX | CYBERSÉCURITÉ | CLOUD & DEVOPS 06 57 10 78 46 | Elharir@gmail.com | Sidi Maarouf, Casablanca",
+    "education": [
+      {
+        "degree": "Master specialisé",
+        "school": "Ensa khouribga",
+        "location": "Khouribga",
+        "startDate": "2025",
+        "endDate": "2027",
+        "description": "Tres bien"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Support technique",
+        "company": "Telus digital",
+        "location": "Casablanca",
+        "startDate": "08/2024",
+        "endDate": "",
+        "current": true,
+        "description": ""
+      }
+    ],
+    "skills": [
+      "Systèmes & administration : Windows 10/11",
+      "Windows Server",
+      "Active Directory",
+      "Linux (Ubuntu",
+      "Fedora",
+      "Kali)",
+      "VMware",
+      "Réseaux : TCP/IP",
+      "connectivité réseau",
+      "diagnostic réseau",
+      "Wireshark",
+      "4G",
+      "LTE",
+      "5G",
+      "Cybersécurité : SIEM",
+      "Splunk",
+      "Fortinet",
+      "Palo Alto",
+      "UTM",
+      "NGFW"
+    ],
+    "personalSkills": [],
+    "languages": [
+      {
+        "language": "Français (courant) | Anglais (courant) | Arabe (courant)",
+        "level": "C2 – Maîtrise"
+      }
+    ],
+    "certifications": [],
+    "projects": [],
+    "interests": "Na",
+    "otherInformation": "Na",
+    "originalPdf": {
+      "name": "CV-X7-FR-MA-WISSAMEDDINE-ELHARIRI.pdf",
+      "url": "/api/user/files/cv/1798382221863-d3d2b8b9ab98b6a5-CV-X7-FR-MA-WISSAMEDDINE-ELHARIRI.pdf",
+      "storagePath": "/opt/render/project/src/storage/private/cv/1798382221863-d3d2b8b9ab98b6a5-CV-X7-FR-MA-WISSAMEDDINE-ELHARIRI.pdf",
+      "mimeType": "application/pdf",
+      "size": 212829,
+      "uploadedAt": "2026-12-27T14:37:03.970Z"
+    },
+    "extractedText": "Wissam Eddine El Hariri | 06 57 10 78 46 | Elharir@gmail.com\nWISSAM EDDINE EL HARIRI\nINGÉNIEUR SYSTÈMES & RÉSEAUX | CYBERSÉCURITÉ | CLOUD & DEVOPS\n06 57 10 78 46 | Elharir@gmail.com | Sidi Maarouf, Casablanca\nPROFIL PROFESSIONNEL\nProfessionnel IT avec 10 ans d’expérience en support technique et administration d’environnements réseaux et systèmes.\nExpérience en diagnostic et résolution d’incidents réseaux de niveau 1 et 2, support technique bilingue français/anglais et\naccompagnement d’équipes techniques. Actuellement en Mastère spécialisé en ingénierie réseaux, systèmes, cybersécurité et\ncloud, avec un projet professionnel orienté administration systèmes et réseaux, cybersécurité, cloud et DevOps.\nCOMPÉTENCES TECHNIQUES\nSystèmes & administration : Windows 10/11, Windows Server, Active Directory, Linux (Ubuntu, Fedora, Kali), VMware\nRéseaux : TCP/IP, connectivité réseau, diagnostic réseau, Wireshark, 4G, LTE, 5G\nCybersécurité : SIEM, Splunk, Fortinet, Palo Alto, UTM, NGFW, IPS/IDS\nCloud & DevOps : Cloud Computing, OpenStack, Docker, Kubernetes, Jenkins, CI/CD, Terraform, Ansible\nMonitoring : Prometheus, Grafana, Zabbix, Cloud Monitoring\nProgrammation : Python, C, C++, C#, Java\nBases de données : MySQL, SQLite, SQL Server, Oracle\nBureautique : Microsoft Office\nEXPÉRIENCE PROFESSIONNELLE\nTELUS Digital — Maroc | Août 2024 – Aujourd’hui\nSupport technique mobilité spécialiste bilingue FR/EN | Temps plein\n• Analyse des problèmes de connectivité liés aux technologies 4G, LTE et 5G.\n• Diagnostic et résolution d’incidents réseaux de niveau 1 et 2.\n• Support technique aux clients professionnels et particuliers.\n• Suivi et respect des KPI de qualité et de satisfaction.\nVidéotron — Canada | Juillet 2014 – Septembre 2022\nSupport technique spécialiste bilingue FR/EN | Temps plein\n• Encadrement de 15 à 20 agents techniques.\n• Gestion des plannings et suivi des indicateurs de performance.\n• Amélioration du taux de résolution au premier contact.\n• Coaching et mentorat des nouvelles recrues.\n\n-- 1 of 2 --\n\nWissam Eddine El Hariri | 06 57 10 78 46 | Elharir@gmail.com\nFORMATION ACADÉMIQUE\nÉcole nationale des sciences appliquées — Khouribga | 2025 – 2027\nMastère spécialisé : Ingénierie réseaux, systèmes, cybersécurité et cloud\nÉcole nationale des sciences appliquées — Khouribga | 2024 – 2025\nLicence professionnelle : Ingénierie réseaux, systèmes, cybersécurité et cloud\nInstitut spécialisé de technologie appliquée — ENMIG | 2022 – 2024\nTechnicien spécialisé : Systèmes et réseaux informatique\nCERTIFICATIONS & FORMATIONS COMPLÉMENTAIRES\n• Certiport — IT Specialist: Cybersécurité — Juin 2026\n• PECB — ISO 21502 Foundation Project Manager — Janvier 2026\n• Certiport — IT Specialist: Cloud Computing — Juillet 2025\n• CompTIA — Cloud+ — Mars 2025\n• CompTIA — Security+ — Mars 2025\n• Certiport — ESB: Entrepreneurship and Small Business — Janvier 2025\n• Cisco — CCNA Routing & Switching — Janvier 2024\nLANGUES\nFrançais (courant) | Anglais (courant) | Arabe (courant)\nAPTITUDES PROFESSIONNELLES\nOrganisation et responsabilité | Gestion du temps et des priorités | Ponctualité | Autonomie | Disponibilité | Communication\n| Travail d’équipe | Résolution de problèmes | Prise d’initiative | Adaptabilité | Discrétion | Honnêteté\nCENTRES D’INTÉRÊT\nLecture | Jeu d’échecs | Karaté : ceinture noire 1er dan\nRéférences sur demande\n\n-- 2 of 2 --",
+    "aiExtracted": {
+      "fullName": "Wissam",
+      "email": "Elharir@gmail.com",
+      "phone": "06 57 10 78 46",
+      "address": "",
+      "location": "Sidi Maarouf, Casablanca",
+      "linkedIn": "",
+      "portfolio": "",
+      "professionalTitle": "Ingénieur Systèmes & Réseaux | Cybersécurité | Cloud & DevOps",
+      "summary": "Professionnel IT avec 10 ans d’expérience en support technique et administration d’environnements réseaux et systèmes. Expérience en diagnostic et résolution d’incidents réseaux de niveau 1 et 2, support technique bilingue français/anglais et accompagnement d’équipes techniques. Actuellement en Mastère spécialisé en ingénierie réseaux, systèmes, cybersécurité et cloud.",
+      "education": [
+        {
+          "degree": "Mastère spécialisé : Ingénierie réseaux, systèmes, cybersécurité et cloud",
+          "school": "École nationale des sciences appliquées — Khouribga",
+          "location": "",
+          "startDate": "2025",
+          "endDate": "2027",
+          "description": ""
+        },
+        {
+          "degree": "Licence professionnelle : Ingénierie réseaux, systèmes, cybersécurité et cloud",
+          "school": "École nationale des sciences appliquées — Khouribga",
+          "location": "",
+          "startDate": "2024",
+          "endDate": "2025",
+          "description": ""
+        },
+        {
+          "degree": "Technicien spécialisé : Systèmes et réseaux informatique",
+          "school": "Institut spécialisé de technologie appliquée — ENMIG",
+          "location": "",
+          "startDate": "2022",
+          "endDate": "2024",
+          "description": ""
+        }
+      ],
+      "experience": [
+        {
+          "title": "Support technique mobilité spécialiste bilingue FR/EN",
+          "company": "TELUS Digital — Maroc",
+          "location": "",
+          "startDate": "Août 2024",
+          "endDate": "Aujourd’hui",
+          "current": true,
+          "description": "• Analyse des problèmes de connectivité liés aux technologies 4G, LTE et 5G.\n• Diagnostic et résolution d’incidents réseaux de niveau 1 et 2.\n• Support technique aux clients professionnels et particuliers.\n• Suivi et respect des KPI de qualité et de satisfaction."
+        },
+        {
+          "title": "Support technique spécialiste bilingue FR/EN",
+          "company": "Vidéotron — Canada",
+          "location": "",
+          "startDate": "Juillet 2014",
+          "endDate": "Septembre 2022",
+          "current": false,
+          "description": "• Encadrement de 15 à 20 agents techniques.\n• Gestion des plannings et suivi des indicateurs de performance.\n• Amélioration du taux de résolution au premier contact.\n• Coaching et mentorat des nouvelles recrues."
+        }
+      ],
+      "skills": [
+        "Windows 10/11",
+        "Windows Server",
+        "Active Directory",
+        "Linux",
+        "VMware",
+        "TCP/IP",
+        "Wireshark",
+        "4G",
+        "LTE",
+        "5G",
+        "SIEM",
+        "Splunk",
+        "Fortinet",
+        "Palo Alto",
+        "Cloud Computing",
+        "OpenStack",
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "Terraform"
+      ],
+      "personalSkills": [
+        "Organisation et responsabilité",
+        "Gestion du temps et des priorités",
+        "Ponctualité",
+        "Autonomie",
+        "Disponibilité",
+        "Communication",
+        "Travail d’équipe",
+        "Résolution de problèmes",
+        "Prise d’initiative",
+        "Adaptabilité",
+        "Discrétion",
+        "Honnêteté"
+      ],
+      "languages": [
+        {
+          "language": "Français",
+          "level": "C1"
+        },
+        {
+          "language": "Anglais",
+          "level": "C1"
+        },
+        {
+          "language": "Arabe",
+          "level": "native"
+        }
+      ],
+      "certifications": [
+        {
+          "title": "IT Specialist: Cybersécurité",
+          "issuer": "Certiport",
+          "date": "Juin 2026"
+        },
+        {
+          "title": "ISO 21502 Foundation Project Manager",
+          "issuer": "PECB",
+          "date": "Janvier 2026"
+        },
+        {
+          "title": "IT Specialist: Cloud Computing",
+          "issuer": "Certiport",
+          "date": "Juillet 2025"
+        },
+        {
+          "title": "Cloud+",
+          "issuer": "CompTIA",
+          "date": "Mars 2025"
+        },
+        {
+          "title": "Security+",
+          "issuer": "CompTIA",
+          "date": "Mars 2025"
+        },
+        {
+          "title": "ESB: Entrepreneurship and Small Business",
+          "issuer": "Certiport",
+          "date": "Janvier 2025"
+        },
+        {
+          "title": "CCNA Routing & Switching",
+          "issuer": "Cisco",
+          "date": "Janvier 2024"
+        }
+      ],
+      "projects": [],
+      "interests": "Lecture | Jeu d’échecs | Karaté : ceinture noire 1er dan",
+      "otherInformation": "Références sur demande",
+      "rawPreview": "Wissam Eddine El Hariri | 06 57 10 78 46 | Elharir@gmail.com\nWISSAM EDDINE EL HARIRI\nINGÉNIEUR SYSTÈMES & RÉSEAUX | CYBERSÉCURITÉ | CLOUD & DEVOPS\n06 57 10 78 46 | Elharir@gmail.com | Sidi Maarouf, Casablanca\nPROFIL PROFESSIONNEL\nProfessionnel IT avec 10 ans d’expérience en support technique et administration d’environnements réseaux et systèmes.\nExpérience en diagnostic et résolution d’incidents réseaux de niveau 1 et 2, support technique bilingue français/anglais et\naccompagnement d’équipes techniques. Actuellement en Mastère spécialisé en ingénierie réseaux, systèmes, cybersécurité et\ncloud, avec un projet professionnel orienté administration systèmes et réseaux, cybersécurité, cloud et DevOps.\nCOMPÉTENCES TECHNIQUES\nSystèmes & administration : Windows 10/11, Windows Server, Active Directory, Linux (Ubuntu, Fedora, Kali), VMware\nRéseaux : TCP/IP, connectivité réseau, diagnostic réseau, Wireshark, 4G, LTE, 5G\nCybersécurité : SIEM, Splunk, Fortinet, Palo Alto, UTM, NGFW, IPS/IDS\nCloud & DevOps : Cloud Computing, OpenStack, Docker, Kubernetes, Jenkins, CI/CD, Terraform, Ansible\nMonitoring : Prometheus, Grafana, Zabbix, Cloud Monitoring\nProgrammation : Python, C, C++, C#, Java\nBases de données : MySQL, SQLite, SQL Server, Oracle\nBureautique : Microsoft Office\nEXPÉRIENCE PROFESSIONNELLE\nTELUS Digital — Maroc | Août 2024 – Aujourd’hui\nSupport technique mobilité spécialiste bilingue FR/EN | Temps plein\n• Analyse des problèmes de connectivité liés aux technologies 4G, LTE et 5G.\n• Diagnostic et résolution d’incidents réseaux de niveau 1 et 2.\n• Support technique aux clients professionnels et particuliers.\n• Suivi et respect des KPI de qualité et de satisfaction.\nVidéotron — Canada | Juillet 2014 – Septembre 2022\nSupport technique spécialiste bilingue FR/EN | Temps plein\n• Encadrement de 15 à 20 agents techniques.\n• Gestion des plannings et suivi des indicateurs de performance.\n• Amélioration du taux de résolution au premier contact.\n• Coaching et mentorat des nouvelles recrues.\n\n-- 1 of 2 --\n\nWissam Eddine El Hariri | 06 57 10 78 46 | Elharir@gmail.com\nFORMATION ACADÉMIQUE\nÉcole nationale des sciences appliquées — Khouribga | 2025 – 2027\nMastère spécialisé : Ingénierie réseaux, systèmes, cybersécurité et cloud\nÉcole nationale des sciences appliquées — Khouribga | 2024 – 2025\nLicence professionnelle : Ingénierie réseaux, systèmes, cybersécurité et cloud\nInstitut spécialisé de technologie appliquée — ENMIG | 2022 – 2024\nTechnicien spécialisé : Systèmes et réseaux informatique\nCERTIFICATIONS & FORMATIONS COMPLÉMENTAIRES\n• Certiport — IT Specialist: Cybersécurité — Juin 2026\n• PECB — ISO 21502 Foundation Project Manager — Janvier 2026\n• Certiport — IT Specialist: Cloud Computing — Juillet 2025\n• CompTIA — Cloud+ — Mars 2025\n• CompTIA — Security+ — Mars 2025\n• Certiport — ESB: Entrepreneurship and Small Business — Janvier 2025\n• Cisco — CCNA Routing & Switching — Janvier 2024\nLANGUES\nFrançais (courant) | Anglais (courant) | Arabe (courant)\nAPTITUDES PROFESSIONNELLES\nOrganisation et responsabilité | Gestion du temps et des priorités | Ponctualité | Autonomie | Disponibilité | Communication\n| Travail d’équipe | Résolution de problèmes | Prise d’initiative | Adaptabilité | Discrétion | Honnêteté\nCENTRES D’INTÉRÊT\nLecture | Jeu d’échecs | Karaté : ceinture noire 1er dan\nRéférences sur demande\n\n-- 2 of 2 --"
+    },
+    "aiProfileHash": "",
+    "contentHash": "9b749968c5ae107e24ef7712a9fb8afab1d4366f2007775500c32a06f07bf001",
+    "processingStatus": "pending",
+    "processingError": "",
+    "isActive": true,
+    "version": 7,
+    "createdAt": "2026-12-27T14:37:03.975Z",
+    "updatedAt": "2026-12-27T14:41:20.760Z",
+    "__v": 4
+  },
+  {
+    "_id": "6b3123f4ba4c3492b68636b5",
+    "user": "6b3123e6ba4c3492b686367a",
+    "fullName": "Nabil Mahjoubi",
+    "email": "nabilmahjoubi06@gmail.com",
+    "phone": "06 94 72 60 42",
+    "address": "",
+    "location": "Casablanca, Maroc",
+    "linkedIn": "linkedin.com/in/nabil-mahjoubi-196baa388",
+    "portfolio": "",
+    "professionalTitle": "Étudiant en Cybersécurité & Infrastructure Digitale",
+    "summary": "Nabil Mahjoubi Étudiant en Cybersécurité & Infrastructure Digitale (2ème année) Ville : Casablanca, Maroc Tél : 06 94 72 60 42 Email : nabilmahjoubi06@gmail.com LinkedIn : linkedin.com/in/nabil-mahjoubi-196baa388",
+    "education": [
+      {
+        "degree": "Technicien Spécialisé en Cybersécurité",
+        "school": "ISGI (Institut Spécialisé de Gestion et d'Informatique)",
+        "location": "Casablanca",
+        "startDate": "2025",
+        "endDate": "2027",
+        "description": "En cours"
+      },
+      {
+        "degree": "Baccalauréat Sciences Physiques",
+        "school": "Lycée El Bahtouri",
+        "location": "Casablanca",
+        "startDate": "2024",
+        "endDate": "2025",
+        "description": ""
+      }
+    ],
+    "experience": [],
+    "skills": [
+      "Sécurité Réseau Pare-feux (pfSense)",
+      "IDS/IPS (Snort)",
+      "VPN",
+      "DMZ",
+      "segmentation réseau",
+      "Sécurité Offensive Tests d'intrusion",
+      "hacking éthique",
+      "analyse de vulnérabilités",
+      "OWASP Top 10",
+      "Opérations (SOC) Audit de sécurité",
+      "analyse de logs",
+      "SIEM (ELK / Splunk)",
+      "réponse aux incidents",
+      "Cryptographie & GRC PKI",
+      "SSL/TLS",
+      "normes ISO 27001/27002",
+      "méthode EBIOS",
+      "Loi",
+      "marocaine 09-08",
+      "Scripting & Données Python"
+    ],
+    "personalSkills": [
+      "Esprit d'analyse et de synthèse",
+      "Résolution méthodique de problèmes",
+      "Travail d'équipe et adaptabilité",
+      "Rigueur et éthique professionnelle"
+    ],
+    "languages": [
+      {
+        "language": "Arabe Langue maternelle",
+        "level": ""
+      },
+      {
+        "language": "Anglais C1 (Avancé)",
+        "level": ""
+      },
+      {
+        "language": "Français B2 (Intermédiaire sup.)",
+        "level": ""
+      },
+      {
+        "language": "Espagnol A1 (Débutant)",
+        "level": ""
+      }
+    ],
+    "certifications": [
+      {
+        "title": "Parcours de la cybersécurité",
+        "issuer": "Cisco Networking Academy",
+        "date": "2026"
+      },
+      {
+        "title": "CCNA : Présentation des réseaux",
+        "issuer": "Cisco Networking Academy",
+        "date": "2026"
+      }
+    ],
+    "projects": [
+      {
+        "name": "Segmentation Réseau & Déploiement de Pare-feu d'Entreprise",
+        "description": "Conception d'une architecture réseau multi-départements intégrant l'isolation par VLAN, le routage dynamique OSPF et des listes de contrôle d'accès (ACL). Configuration d'un pare-feu pfSense avec zone démilitarisée (DMZ) et tunnels VPN pour sécuriser l'accès aux serveurs internes. Outils : GNS3, pfSense, Cisco IOS, VLAN, OSPF.",
+        "link": ""
+      },
+      {
+        "name": "Supervision SIEM & Détection d'Intrusions en Laboratoire",
+        "description": "Déploiement d'une solution de centralisation des journaux (logs) collectant les événements système et réseau sous Linux et Windows. Simulation d'attaques de reconnaissance et par force brute afin de valider les règles de détection Snort et d'élaborer des tableaux de bord d'alerte. Outils : ELK Stack, Snort, Kali Linux, Wireshark.",
+        "link": ""
+      }
+    ],
+    "interests": "",
+    "otherInformation": "",
+    "originalPdf": {
+      "name": "Nabil_Mahjoubi_CV.pdf",
+      "url": "/api/user/files/cv/1798382579360-dd599e11ccb327cb-Nabil_Mahjoubi_CV.pdf",
+      "storagePath": "/opt/render/project/src/storage/private/cv/1798382579360-dd599e11ccb327cb-Nabil_Mahjoubi_CV.pdf",
+      "mimeType": "application/pdf",
+      "size": 117659,
+      "uploadedAt": "2026-12-27T14:43:00.167Z"
+    },
+    "extractedText": "Nabil Mahjoubi\nÉtudiant en Cybersécurité & Infrastructure Digitale (2ème année)\nVille : Casablanca, Maroc Tél : 06 94 72 60 42 Email : nabilmahjoubi06@gmail.com\nLinkedIn : linkedin.com/in/nabil-mahjoubi-196baa388\nRÉSEAUX\nSYSTÈMES\nOUTILS DE SÉCURITÉ\nLANGUES\nArabe Langue maternelle\nAnglais C1 (Avancé)\nFrançais B2 (Intermédiaire sup.)\nEspagnol A1 (Débutant)\nCERTIFICATIONS\nParcours de la cybersécurité\nCisco Networking Academy · 2026\nCCNA : Présentation des réseaux\nCisco Networking Academy · 2026\nSAVOIR-ÊTRE\nPROFIL\nÉtudiant motivé en 2ème année de Cybersécurité à l'ISGI, doté d'une solide\nformation pratique en sécurité réseau, administration système, tests d'intrusion et\nsupervision SIEM. À la recherche d'un stage de fin d'études ou d'un poste de\ntechnicien junior en cybersécurité pour contribuer activement à la protection des\ninfrastructures.\nCOMPÉTENCES TECHNIQUES\nSécurité Réseau Pare-feux (pfSense), IDS/IPS (Snort), VPN, DMZ,\nsegmentation réseau\nSécurité Offensive Tests d'intrusion, hacking éthique, analyse de vulnérabilités,\nOWASP Top 10\nOpérations (SOC) Audit de sécurité, analyse de logs, SIEM (ELK / Splunk),\nréponse aux incidents\nCryptographie & GRC PKI, SSL/TLS, normes ISO 27001/27002, méthode EBIOS, Loi\nmarocaine 09-08\nScripting & Données Python, Bash, PowerShell, SQL\nPROJETS PRATIQUES & ACADÉMIQUES\nSegmentation Réseau & Déploiement de Pare-feu d'Entreprise 2025 – 2026\nOutils : GNS3, pfSense, Cisco IOS, VLAN, OSPF\nSupervision SIEM & Détection d'Intrusions en Laboratoire 2025 – 2026\nOutils : ELK Stack, Snort, Kali Linux, Wireshark\nFORMATION\nTechnicien Spécialisé en Cybersécurité 2025 – 2027 (En cours)\nISGI (Institut Spécialisé de Gestion et d'Informatique), Casablanca\nBaccalauréat Sciences Physiques 2024 – 2025\nLycée El Bahtouri, Casablanca\nModèles OSI / TCP-IP, Subnetting\nIPv4/IPv6\nVLAN, STP, OSPF, ACL, NAT\nCisco IOS, Packet Tracer, GNS3\nWindows Server, Active Directory\nLinux : Ubuntu, Debian, Kali\nVirtualisation : VMware, VirtualBox\nNmap, Wireshark, Nessus\nMetasploit, Burp Suite, Hydra\npfSense, Snort, ELK Stack, Splunk\nEsprit d'analyse et de synthèse\nRésolution méthodique de problèmes\nTravail d'équipe et adaptabilité\nRigueur et éthique professionnelle\nConception d'une architecture réseau multi-départements intégrant l'isolation par\nVLAN, le routage dynamique OSPF et des listes de contrôle d'accès (ACL).\nConfiguration d'un pare-feu pfSense avec zone démilitarisée (DMZ) et tunnels VPN\npour sécuriser l'accès aux serveurs internes.\nDéploiement d'une solution de centralisation des journaux (logs) collectant les\névénements système et réseau sous Linux et Windows.\nSimulation d'attaques de reconnaissance et par force brute afin de valider les règles\nde détection Snort et d'élaborer des tableaux de bord d'alerte.\n\n-- 1 of 1 --",
+    "aiExtracted": {
+      "fullName": "Nabil Mahjoubi",
+      "email": "nabilmahjoubi06@gmail.com",
+      "phone": "06 94 72 60 42",
+      "address": "",
+      "location": "Casablanca, Maroc",
+      "linkedIn": "linkedin.com/in/nabil-mahjoubi-196baa388",
+      "portfolio": "",
+      "professionalTitle": "Étudiant en Cybersécurité & Infrastructure Digitale",
+      "summary": "Étudiant motivé en 2ème année de Cybersécurité à l'ISGI, doté d'une solide formation pratique en sécurité réseau, administration système, tests d'intrusion et supervision SIEM. À la recherche d'un stage de fin d'études ou d'un poste de technicien junior en cybersécurité pour contribuer activement à la protection des infrastructures.",
+      "education": [
+        {
+          "degree": "Technicien Spécialisé en Cybersécurité",
+          "school": "ISGI (Institut Spécialisé de Gestion et d'Informatique)",
+          "location": "Casablanca",
+          "startDate": "2025",
+          "endDate": "2027",
+          "description": "En cours"
+        },
+        {
+          "degree": "Baccalauréat Sciences Physiques",
+          "school": "Lycée El Bahtouri",
+          "location": "Casablanca",
+          "startDate": "2024",
+          "endDate": "2025",
+          "description": ""
+        }
+      ],
+      "experience": [],
+      "skills": [
+        "Modèles OSI / TCP-IP",
+        "Subnetting",
+        "IPv4/IPv6",
+        "VLAN, STP, OSPF, ACL, NAT",
+        "Cisco IOS, Packet Tracer, GNS3",
+        "Windows Server, Active Directory",
+        "Linux : Ubuntu, Debian, Kali",
+        "Virtualisation : VMware, VirtualBox",
+        "Nmap, Wireshark, Nessus",
+        "Metasploit, Burp Suite, Hydra",
+        "pfSense, Snort, ELK Stack, Splunk",
+        "Sécurité Réseau",
+        "Tests d'intrusion",
+        "Opérations (SOC)",
+        "Cryptographie & GRC",
+        "Python, Bash, PowerShell, SQL"
+      ],
+      "personalSkills": [
+        "Esprit d'analyse et de synthèse",
+        "Résolution méthodique de problèmes",
+        "Travail d'équipe et adaptabilité",
+        "Rigueur et éthique professionnelle"
+      ],
+      "languages": [
+        {
+          "language": "Arabe",
+          "level": "native"
+        },
+        {
+          "language": "Anglais",
+          "level": "C1"
+        },
+        {
+          "language": "Français",
+          "level": "B2"
+        },
+        {
+          "language": "Espagnol",
+          "level": "A1"
+        }
+      ],
+      "certifications": [
+        {
+          "title": "Parcours de la cybersécurité",
+          "issuer": "Cisco Networking Academy",
+          "date": "2026"
+        },
+        {
+          "title": "CCNA : Présentation des réseaux",
+          "issuer": "Cisco Networking Academy",
+          "date": "2026"
+        }
+      ],
+      "projects": [
+        {
+          "name": "Segmentation Réseau & Déploiement de Pare-feu d'Entreprise",
+          "description": "Conception d'une architecture réseau multi-départements intégrant l'isolation par VLAN, le routage dynamique OSPF et des listes de contrôle d'accès (ACL). Configuration d'un pare-feu pfSense avec zone démilitarisée (DMZ) et tunnels VPN pour sécuriser l'accès aux serveurs internes. Outils : GNS3, pfSense, Cisco IOS, VLAN, OSPF.",
+          "link": ""
+        },
+        {
+          "name": "Supervision SIEM & Détection d'Intrusions en Laboratoire",
+          "description": "Déploiement d'une solution de centralisation des journaux (logs) collectant les événements système et réseau sous Linux et Windows. Simulation d'attaques de reconnaissance et par force brute afin de valider les règles de détection Snort et d'élaborer des tableaux de bord d'alerte. Outils : ELK Stack, Snort, Kali Linux, Wireshark.",
+          "link": ""
+        }
+      ],
+      "interests": "",
+      "otherInformation": "",
+      "rawPreview": "Nabil Mahjoubi\nÉtudiant en Cybersécurité & Infrastructure Digitale (2ème année)\nVille : Casablanca, Maroc Tél : 06 94 72 60 42 Email : nabilmahjoubi06@gmail.com\nLinkedIn : linkedin.com/in/nabil-mahjoubi-196baa388\nRÉSEAUX\nSYSTÈMES\nOUTILS DE SÉCURITÉ\nLANGUES\nArabe Langue maternelle\nAnglais C1 (Avancé)\nFrançais B2 (Intermédiaire sup.)\nEspagnol A1 (Débutant)\nCERTIFICATIONS\nParcours de la cybersécurité\nCisco Networking Academy · 2026\nCCNA : Présentation des réseaux\nCisco Networking Academy · 2026\nSAVOIR-ÊTRE\nPROFIL\nÉtudiant motivé en 2ème année de Cybersécurité à l'ISGI, doté d'une solide\nformation pratique en sécurité réseau, administration système, tests d'intrusion et\nsupervision SIEM. À la recherche d'un stage de fin d'études ou d'un poste de\ntechnicien junior en cybersécurité pour contribuer activement à la protection des\ninfrastructures.\nCOMPÉTENCES TECHNIQUES\nSécurité Réseau Pare-feux (pfSense), IDS/IPS (Snort), VPN, DMZ,\nsegmentation réseau\nSécurité Offensive Tests d'intrusion, hacking éthique, analyse de vulnérabilités,\nOWASP Top 10\nOpérations (SOC) Audit de sécurité, analyse de logs, SIEM (ELK / Splunk),\nréponse aux incidents\nCryptographie & GRC PKI, SSL/TLS, normes ISO 27001/27002, méthode EBIOS, Loi\nmarocaine 09-08\nScripting & Données Python, Bash, PowerShell, SQL\nPROJETS PRATIQUES & ACADÉMIQUES\nSegmentation Réseau & Déploiement de Pare-feu d'Entreprise 2025 – 2026\nOutils : GNS3, pfSense, Cisco IOS, VLAN, OSPF\nSupervision SIEM & Détection d'Intrusions en Laboratoire 2025 – 2026\nOutils : ELK Stack, Snort, Kali Linux, Wireshark\nFORMATION\nTechnicien Spécialisé en Cybersécurité 2025 – 2027 (En cours)\nISGI (Institut Spécialisé de Gestion et d'Informatique), Casablanca\nBaccalauréat Sciences Physiques 2024 – 2025\nLycée El Bahtouri, Casablanca\nModèles OSI / TCP-IP, Subnetting\nIPv4/IPv6\nVLAN, STP, OSPF, ACL, NAT\nCisco IOS, Packet Tracer, GNS3\nWindows Server, Active Directory\nLinux : Ubuntu, Debian, Kali\nVirtualisation : VMware, VirtualBox\nNmap, Wireshark, Nessus\nMetasploit, Burp Suite, Hydra\npfSense, Snort, ELK Stack, Splunk\nEsprit d'analyse et de synthèse\nRésolution méthodique de problèmes\nTravail d'équipe et adaptabilité\nRigueur et éthique professionnelle\nConception d'une architecture réseau multi-départements intégrant l'isolation par\nVLAN, le routage dynamique OSPF et des listes de contrôle d'accès (ACL).\nConfiguration d'un pare-feu pfSense avec zone démilitarisée (DMZ) et tunnels VPN\npour sécuriser l'accès aux serveurs internes.\nDéploiement d'une solution de centralisation des journaux (logs) collectant les\névénements système et réseau sous Linux et Windows.\nSimulation d'attaques de reconnaissance et par force brute afin de valider les règles\nde détection Snort et d'élaborer des tableaux de bord d'alerte.\n\n-- 1 of 1 --"
+    },
+    "aiProfileHash": "",
+    "contentHash": "061c9b6bbadfbec0a839e1f18247a1e8d48f8d0d583606ec6d802ee05181cee1",
+    "processingStatus": "pending",
+    "processingError": "",
+    "isActive": true,
+    "version": 2,
+    "createdAt": "2026-12-27T14:43:00.168Z",
+    "updatedAt": "2026-12-27T14:44:12.080Z",
+    "__v": 1
+  }
+]

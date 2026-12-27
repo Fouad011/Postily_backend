@@ -29,7 +29,7 @@ export async function prepareApplication(userId: string, announcementId: string,
     existing.recipientEmail = opts.recipientEmail || existing.recipientEmail;
     existing.cvId = cv._id as any;
     existing.applicationPriceCents = pricing.applicationPriceCents;
-    existing.cancellationFeeCents = pricing.cancellationFeeCents;
+      existing.analysisFeeCents = pricing.analysisFeeCents;
     existing.preparedAt = new Date();
     existing.failureReason = '';
     existing.cancelReason = '';
@@ -49,41 +49,26 @@ export async function prepareApplication(userId: string, announcementId: string,
     emailBody: opts.emailBody,
     recipientEmail: opts.recipientEmail || '',
     applicationPriceCents: pricing.applicationPriceCents,
-    cancellationFeeCents: pricing.cancellationFeeCents,
+    analysisFeeCents: pricing.analysisFeeCents,
     preparedAt: new Date(),
   });
 }
 
 export async function cancelPreparedApplication(userId: string, applicationId: string) {
-  return withMongoTransaction(async (session) => {
-    const app = await JobApplication.findOne({ _id: applicationId, user: userId }).session(session || null);
-    if (!app) throw new AppError('Application not found', 404);
-    if (app.status === 'SENDING' || app.status === 'SENT') {
-      throw new AppError('Cancellation is not allowed after sending has started', 409);
-    }
-    if (app.status === 'IGNORED') return app;
-    if (app.status !== 'DRAFT' && app.status !== 'PREPARED') {
-      throw new AppError('Only draft or pending approval applications can be cancelled', 409);
-    }
+  const app = await JobApplication.findOne({ _id: applicationId, user: userId });
+  if (!app) throw new AppError('Application not found', 404);
+  if (app.status === 'SENDING' || app.status === 'SENT') {
+    throw new AppError('Cancellation is not allowed after sending has started', 409);
+  }
+  if (app.status === 'IGNORED') return app;
+  if (app.status !== 'DRAFT' && app.status !== 'PREPARED') {
+    throw new AppError('Only draft or pending approval applications can be cancelled', 409);
+  }
 
-    app.status = 'CANCELLED';
-    app.cancelReason = 'Cancelled by user before sending';
-    app.chargedCancellationAt = new Date();
-    await app.save({ session: session || undefined });
-
-    await applyWalletTransaction({
-      userId,
-      amountCents: app.cancellationFeeCents,
-      type: 'CANCELLATION_FEE',
-      direction: 'debit',
-      description: `Frais d'annulation de candidature`,
-      applicationId: app._id,
-      idempotencyKey: `CANCEL_FEE:${String(app._id)}`,
-      metadata: { announcementId: String(app.announcement) },
-    }, session);
-
-    return app;
-  });
+  app.status = 'CANCELLED';
+  app.cancelReason = 'Cancelled by user before sending';
+  await app.save();
+  return app;
 }
 
 export async function ignorePreparedApplication(userId: string, applicationId: string) {

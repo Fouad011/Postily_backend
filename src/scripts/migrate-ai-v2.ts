@@ -89,7 +89,7 @@ async function getOrCreateMigratedSetting(provider: any, aiModel: string) {
       key: 'global',
       freeBalanceMad: env.DEFAULT_FREE_BALANCE_MAD,
       applicationPriceMad: env.DEFAULT_APPLICATION_PRICE_MAD,
-      cancellationFeeMad: env.DEFAULT_CANCELLATION_FEE_MAD,
+      analysisFeeMad: env.DEFAULT_ANALYSIS_FEE_MAD,
       aiProvider: provider,
       aiModel,
       minMatchScore: env.DEFAULT_MIN_MATCH_SCORE,
@@ -99,6 +99,16 @@ async function getOrCreateMigratedSetting(provider: any, aiModel: string) {
       maxAutonomousApplicationsPerDay: env.DEFAULT_MAX_EMAILS_PER_USER_PER_DAY,
     });
     return setting;
+  }
+  const legacy = setting as any;
+  if (legacy.analysisFeeMad == null || legacy.cancellationFeeMad != null) {
+    const fee = legacy.analysisFeeMad ?? legacy.cancellationFeeMad ?? env.DEFAULT_ANALYSIS_FEE_MAD;
+    await AdminSetting.updateOne(
+      { _id: setting._id },
+      { $set: { analysisFeeMad: fee }, $unset: { cancellationFeeMad: '' } }
+    );
+    setting = await AdminSetting.findOne({ key: 'global' });
+    if (!setting) throw new Error('Global AdminSetting not found after migration');
   }
   const updates: Record<string, unknown> = {};
   if (!isValidProvider(setting.aiProvider)) updates.aiProvider = provider;

@@ -1,0 +1,16 @@
+[
+  {
+    "_id": "6b2c65d3e32094bb09bc01c9",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "type": "payment_approved",
+    "title": "Recharge approuvée",
+    "message": "Votre recharge de 90.00 MAD a été confirmée.",
+    "data": {
+      "paymentRequestId": "6b2c65b0e32094bb09bc01b4",
+      "amountCents": 9000
+    },
+    "createdAt": "2026-12-24T00:22:43.795Z",
+    "updatedAt": "2026-12-24T00:22:43.795Z",
+    "__v": 0
+  }
+]

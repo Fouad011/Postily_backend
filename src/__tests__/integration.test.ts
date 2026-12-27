@@ -70,7 +70,7 @@ test('wallet & applications integration', async (t) => {
   await t.test('admin pricing changes do not alter historical transactions', async () => {
     await clearTestDb();
     const settings = await AdminSetting.findOneAndUpdate({ key: 'global' }, {
-      $set: { applicationPriceMad: 0.30, cancellationFeeMad: 0.15 },
+      $set: { applicationPriceMad: 0.30, analysisFeeMad: 0.15 },
     }, { upsert: true, new: true });
     const user = await User.create({ name: 'Pricing', email: 'pricing@postily.ma', passwordHash: 'hash', walletBalanceCents: 1000 });
 
@@ -82,18 +82,18 @@ test('wallet & applications integration', async (t) => {
       emailSubject: 'Candidature',
       emailBody: 'Bonjour, voici ma candidature.',
       applicationPriceCents: 30,
-      cancellationFeeCents: 15,
+      analysisFeeCents: 15,
     });
 
     settings.applicationPriceMad = 1.5;
-    settings.cancellationFeeMad = 0.75;
+    settings.analysisFeeMad = 0.75;
     await settings.save();
 
     const newPricing = await getPricingCents();
     assert.equal(newPricing.applicationPriceCents, 150);
     const app = await JobApplication.findOne({ user: user._id });
     assert.equal(app!.applicationPriceCents, 30);
-    assert.equal(app!.cancellationFeeCents, 15);
+    assert.equal(app!.analysisFeeCents, 15);
   });
 
   await t.test('payment approval credits once; reject does not credit', async () => {
@@ -131,24 +131,26 @@ test('wallet & applications integration', async (t) => {
     assert.equal(u2!.walletBalanceCents, 5100);
   });
 
-  await t.test('application state: prepared -> cancel charged, sending cannot cancel', async () => {
+  await t.test('application state: cancel does not charge, sending cannot cancel', async () => {
     await clearTestDb();
     const user = await User.create({ name: 'Applicant', email: 'app@postily.ma', passwordHash: 'hash', walletBalanceCents: 1000 });
     const annId = new (await import('mongoose')).Types.ObjectId();
     const app = await JobApplication.create({
       user: user._id, announcement: annId, status: 'PREPARED', mode: 'semi_auto',
       emailSubject: 'Candidature', emailBody: 'Bonjour, ma candidature.',
-      applicationPriceCents: 30, cancellationFeeCents: 15,
+      applicationPriceCents: 30, analysisFeeCents: 15,
     });
     const cancelled = await cancelPreparedApplication(String(user._id), String(app._id));
     assert.equal(cancelled.status, 'CANCELLED');
     const u = await User.findById(user._id).lean();
-    assert.equal(u!.walletBalanceCents, 985);
+    assert.equal(u!.walletBalanceCents, 1000);
+    const feeTxs = await WalletTransaction.countDocuments({ user: user._id, type: 'ANALYSIS_FEE' });
+    assert.equal(feeTxs, 0);
 
     const app2 = await JobApplication.create({
       user: user._id, announcement: new (await import('mongoose')).Types.ObjectId(), status: 'PREPARED', mode: 'semi_auto',
       emailSubject: 'Candidature 2', emailBody: 'Bonjour, ma candidature 2.',
-      applicationPriceCents: 30, cancellationFeeCents: 15,
+      applicationPriceCents: 30, analysisFeeCents: 15,
     });
     await JobApplication.updateOne({ _id: app2._id }, { $set: { status: 'SENDING' } });
     await assert.rejects(cancelPreparedApplication(String(user._id), String(app2._id)), /Cancellation is not allowed/);

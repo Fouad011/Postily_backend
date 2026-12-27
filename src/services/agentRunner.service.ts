@@ -58,7 +58,7 @@ export async function getAgentOverview(userId: string) {
   const effectiveSettings = settings || {
     freeBalanceMad: env.DEFAULT_FREE_BALANCE_MAD,
     applicationPriceMad: env.DEFAULT_APPLICATION_PRICE_MAD,
-    cancellationFeeMad: env.DEFAULT_CANCELLATION_FEE_MAD,
+    analysisFeeMad: env.DEFAULT_ANALYSIS_FEE_MAD,
     maxAutonomousApplicationsPerDay: 5,
     autonomousEnabledGlobal: false,
   };
@@ -66,7 +66,7 @@ export async function getAgentOverview(userId: string) {
   const todayStart = startOfToday();
   const mode = user.agentMode || 'paused';
   const autonomousEnabled = Boolean(user.autonomousEnabled && user.autonomousConsentAt);
-  const dailyLimit = Math.min(user.maxAutonomousApplicationsPerDay ?? 5, effectiveSettings.maxAutonomousApplicationsPerDay);
+  const dailyLimit = user.maxAutonomousApplicationsPerDay ?? 5;
   const usedStatuses = new Set(dailyUsedStatuses());
   const isToday = (a: { sentAt?: Date; sendingStartedAt?: Date; createdAt?: Date }) =>
     Boolean((a.sentAt || a.sendingStartedAt || a.createdAt) && (a.sentAt || a.sendingStartedAt || a.createdAt)! >= todayStart);
@@ -111,7 +111,7 @@ export async function getAgentOverview(userId: string) {
     pricing: {
       freeBalanceMad: effectiveSettings.freeBalanceMad,
       applicationPriceMad: effectiveSettings.applicationPriceMad,
-      cancellationFeeMad: effectiveSettings.cancellationFeeMad,
+      analysisFeeMad: effectiveSettings.analysisFeeMad,
     },
   };
 }
@@ -143,7 +143,7 @@ export async function runAutonomousForUser(userId: string) {
     const gmail = await GmailConnection.findOne({ user: user._id, status: 'connected' });
     if (!gmail) return { sent: 0, prepared: 0, remaining: 0, errors: [] as string[], reason: 'GMAIL_DISCONNECTED' };
 
-    const maxPerDay = Math.min(user.maxAutonomousApplicationsPerDay ?? 5, settings.maxAutonomousApplicationsPerDay);
+    const maxPerDay = user.maxAutonomousApplicationsPerDay ?? 5;
     const usedToday = await countDailyUsed(user._id);
     let remaining = maxPerDay - usedToday;
     if (remaining <= 0) return { sent: 0, prepared: 0, remaining: 0, errors: [] as string[], reason: 'DAILY_LIMIT_REACHED' };

@@ -1,0 +1,30 @@
+[
+  {
+    "_id": "6b2c64c4e32094bb09bc0119",
+    "name": "Fouad Mourchid",
+    "email": "fouad@postily.ma",
+    "phone": "0637087340",
+    "passwordHash": "$2a$12$7Ll9vUVuCt6uRPqxjmf4m.qA4TzfLGCBkakBOs5h4pjMUQ9jTlw3y",
+    "location": "Casablanca",
+    "professionalTitle": "Network Engineering",
+    "active": true,
+    "emailVerified": false,
+    "walletBalanceCents": 10000,
+    "agentMode": "paused",
+    "autonomousEnabled": false,
+    "maxAutonomousApplicationsPerDay": 5,
+    "preferredLanguage": "fr",
+    "createdAt": "2026-12-24T00:18:12.195Z",
+    "updatedAt": "2026-12-26T19:55:53.146Z",
+    "__v": 0,
+    "registrationCreditGrantedAt": "2026-12-24T00:18:12.738Z",
+    "consent": {
+      "termsAcceptedAt": "2026-12-26T19:55:53.145Z",
+      "termsVersion": "2026-12-25.1",
+      "privacyAcceptedAt": "2026-12-26T19:55:53.145Z",
+      "privacyVersion": "2026-12-25.1",
+      "aiProcessingAcceptedAt": "2026-12-26T19:55:53.145Z",
+      "aiProcessingVersion": "2026-12-25.1"
+    }
+  }
+]

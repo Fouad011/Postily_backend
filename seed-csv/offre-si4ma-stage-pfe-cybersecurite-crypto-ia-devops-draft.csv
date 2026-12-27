@@ -1,0 +1,52 @@
+﻿id,title_fr,title_ar,slug,type,organization,organization_ar,organization_slug,cityRegion,cityRegion_slug,sector,sector_slug,diplomaLevel,contractType,numberOfPositions,publicationDate,deadlineDate,examDate,description_fr,description_ar,requirements_fr,requirements_ar,howToApply_fr,howToApply_ar,officialLink,source,status,featured,tags
+,"Stage PFE en Cybersécurité, Cryptographie, IA et DevSecOps chez SI4MA",تدريب PFE في الأمن السيبراني والتشفير والذكاء الاصطناعي وDevSecOps لدى SI4MA,stage-pfe-cybersecurite-cryptographie-ia-devops-si4ma,internship,SI4MA,سي فور ما,,Non précisé,non-precise,IT / Cybersécurité,it-cybersecurite,bac5,stage,1,,,,"<h3>1. Description de l'annonce (Stage PFE – Cybersécurité chez SI4MA)</h3>
+<p>SI4MA recrute des stagiaires PFE (4 à 6 mois, 100 % à distance) pour développer sa plateforme SaaS de cyberdéfense. Pour étudiants en dernière année d'école d'ingénieur ou Master 2 ; binôme apprécié. Axes : cybersécurité, cryptographie, IA, DevSecOps, réseaux et sécurité SI.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>Immersion dans un projet SaaS innovant en cybersécurité, avec pratique sur des cas réels et participation active au développement, avec une équipe pluridisciplinaire sur détection des menaces, protection des données et automatisation.</p>
+<h3>3. Missions principales</h3>
+<ul>
+<li>SIEM : collecte, centralisation et analyse des événements de sécurité.</li>
+<li>EDR : détection et analyse des comportements suspects sur les terminaux.</li>
+<li>SOC managé : supervision et surveillance des infrastructures.</li>
+<li>Réponse à incident : détection, analyse et gestion des incidents.</li>
+<li>Threat Intelligence : collecte et exploitation des renseignements sur les menaces.</li>
+<li>Cryptographie : protection des données, chiffrement et sécurisation des échanges.</li>
+<li>IA : solutions intelligentes de détection et d'analyse des menaces.</li>
+<li>DevSecOps : automatisation, CI/CD et sécurisation des déploiements.</li>
+</ul>
+<h3>4. Profil recherché</h3>
+<p>Dernière année d'école d'ingénieur ou Master 2 (binôme apprécié), spécialité cybersécurité, cryptographie, IA, réseaux ou SI. Administration Linux/Windows, architectures et protocoles réseau, sécurité systèmes/réseaux. Outils de cybersécurité, analyse de vulnérabilités, programmation, scripting, API, automatisation. Plus : DevOps/IA/crypto, projets, open source, certifications.</p>
+<h3>5. Informations pratiques</h3>
+<ul>
+<li>Stage PFE de 4 à 6 mois, 100 % à distance ; localisation non précisée.</li>
+<li>Plateforme SaaS de cyberdéfense chez SI4MA, équipe pluridisciplinaire.</li>
+<li>CV à jour + projets, réalisations techniques ou certifications à joinussi4ma@gmail.com.</li>
+<li>Date limite et objet : non précisés.</li>
+</ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Mettez en avant vos projets SIEM, EDR, SOC, réponse à incident, Threat Intelligence, cryptographie, IA ou DevSecOps. Précisez votre disponibilité (4 à 6 mois à distance) et un éventuel binôme. Envoyez CV et réalisations à joinussi4ma@gmail.com.</p>","<h3>1. وصف الإعلان (تدريب PFE – الأمن السيبراني لدى SI4MA)</h3>
+<p>تعلن SI4MA عن توظيف متدربين PFE (من 4 إلى 6 أشهر، 100 % عن بُعد) للمشاركة في تطوير منصتها السحابية SaaS للدفاع السيبراني. مفتوح لطلاب السنة الأخيرة من كليات الهندسة أو Master 2؛ ويُفضَّل التقدم بثنائي. المحاور: الأمن السيبراني، التشفير، الذكاء الاصطناعي، DevSecOps، الشبكات وأمن أنظمة المعلومات.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>اندماج في مشروع SaaS مبتكر بالأمن السيبراني، مع تطبيق عملي على حالات تقنية واقعية ومشاركة فعلية في التطوير، برفقة فريق متعدد التخصصات في مجالات كشف التهديدات وحماية البيانات وأتمتة النشر.</p>
+<h3>3. المهام الرئيسية</h3>
+<ul>
+<li>SIEM: جمع ومركزة وتحليل أحداث الأمن.</li>
+<li>EDR: كشف وتحليل السلوكيات المشبوهة على الأجهزة الطرفية.</li>
+<li>SOC مُدار: الإشراف والمراقبة على البنى التحتية.</li>
+<li>الاستجابة للحوادث: كشفها وتحليلها وإدارتها.</li>
+<li>استخبارات التهديدات: جمع المعلومات عن التهديدات والاستفادة منها.</li>
+<li>التشفير: حماية البيانات وتشفيرها وتأمين التبادلات.</li>
+<li>الذكاء الاصطناعي: حلول ذكية لكشف التهديدات وتحليلها.</li>
+<li>DevSecOps: الأتمتة وCI/CD وتأمين عمليات النشر.</li>
+</ul>
+<h3>4. الملف المطلوب</h3>
+<p>السنة الأخيرة بمدرسة مهندسين أو Master 2 (ثنائي محبَّذ)، بتخصص الأمن السيبراني أو التشفير أو الذكاء الاصطناعي أو الشبكات أو أنظمة المعلومات. إدارة Linux/Windows، معماريات وبروتوكولات الشبكات، أمن الأنظمة والشبكات. أدوات الأمن، تحليل الثغرات، البرمجة، السكربتات، API والأتمتة. ميزة: DevOps/IA/التشفير، مشاريع، open source وشهادات.</p>
+<h3>5. معلومات عملية</h3>
+<ul>
+<li>تدريب PFE من 4 إلى 6 أشهر، 100 % عن بُعد؛ المكان غير محدد.</li>
+<li>منصة SaaS للدفاع السيبراني لدى SI4MA مع فريق متعدد التخصصات.</li>
+<li>سيرة ذاتية محدثة + مشاريع أو إنجازات تقنية أو شهادات إلى joinussi4ma@gmail.com.</li>
+<li>آخر أجل وموضوع الرسالة: غير محددين.</li>
+</ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>أبرز مشاريعك في SIEM أو EDR أو SOC أو الاستجابة للحوادث أو استخبارات التهديدات أو التشفير أو الذكاء الاصطناعي أو DevSecOps. حدّد توفرك لمدة 4 إلى 6 أشهر عن بُعد، واذكر التقدم بثنائي إن كان ذلك. أرسل السيرة الذاتية وإنجازاتك إلى joinussi4ma@gmail.com.</p>","Étudiant(e) en dernière année d'école d'ingénieur ou Master 2 (binôme apprécié), spécialisé(e) en cybersécurité, cryptographie, IA, réseaux ou SI. Administration Linux et Windows, architectures et protocoles réseau, sécurité systèmes/réseaux. Familiarité avec les outils de cybersécurité, analyse de vulnérabilités, programmation, scripting, API et automatisation. Un plus : DevOps/IA/crypto, projets académiques ou perso, open source et certifications.",طالب(ة) في السنة الأخيرة بمدرسة مهندسين أو Master 2 (يُفضَّل التقدم بثنائي)، بتخصص الأمن السيبراني أو التشفير أو الذكاء الاصطناعي أو الشبكات أو أنظمة المعلومات. إدارة Linux وWindows، معماريات وبروتوكولات الشبكات، وأمن الأنظمة والشبكات. إلمام بأدوات الأمن السيبراني، تحليل الثغرات، البرمجة، السكربتات، API والأتمتة. ميزة إضافية: خبرة DevOps/IA/التشفير، مشاريع، open source وشهادات.,"Envoyez votre CV à jour, accompagné de vos projets, réalisations techniques ou certifications, à joinussi4ma@gmail.com.",أرسل سيرتك الذاتية المحدثة، مرفقة بمشاريعك أو إنجازاتك التقنية أو شهاداتك، إلى joinussi4ma@gmail.com.,,csv-import,draft,false,PFE|Stage|Cybersecurite|Cryptographie|IA|DevSecOps|SIEM|EDR|SOC|ThreatIntelligence|Teletravail|SI4MA|Maroc

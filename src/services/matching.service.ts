@@ -1,6 +1,8 @@
+import { Types } from 'mongoose';
 import { Announcement, User, UserCv, JobApplication } from '../models/index.js';
 import { scoreCvAgainstOffer, generateApplicationEmail, deterministicFallback } from './ai.service.js';
 import { getOrCreateSettings, getPricingCents } from './settings.service.js';
+import { applyWalletTransaction } from './wallet.service.js';
 
 function resolveApplicationEmail(ann: { applicationEmail?: string; officialLink?: string }): string {
   const direct = (ann.applicationEmail || '').trim();
@@ -16,7 +18,7 @@ export async function findAndPrepareMatchesForUser(userId: string, options?: { l
   const [settings, cv, user] = await Promise.all([
     getOrCreateSettings(),
     UserCv.findOne({ user: userId, isActive: true }).lean(),
-    User.findById(userId).select('maxAgeWithoutDeadlineDays').lean(),
+    User.findById(userId).select('minMatchScore maxAgeWithoutDeadlineDays preferredOfferType').lean(),
   ]);
   if (!cv) return { matches: [], prepared: 0, reason: 'NO_CV' };
 
@@ -26,10 +28,14 @@ export async function findAndPrepareMatchesForUser(userId: string, options?: { l
   const now = new Date();
   const maxAgeDays = user?.maxAgeWithoutDeadlineDays === 90 ? 90 : 30;
   const minPublicationDate = new Date(now.getTime() - maxAgeDays * 24 * 60 * 60 * 1000);
+  const offerTypeFilter = user?.preferredOfferType === 'job' || user?.preferredOfferType === 'internship'
+    ? { type: user.preferredOfferType }
+    : {};
 
   const announcements = await Announcement.find({
     status: 'published',
-    isActive: true,
+    isActive: { $ne: false },
+    ...offerTypeFilter,
     _id: { $nin: existingIds },
     $and: [
       {
@@ -58,7 +64,7 @@ export async function findAndPrepareMatchesForUser(userId: string, options?: { l
     .lean();
 
   const pricing = await getPricingCents();
-  const minMatchScore = settings.minMatchScore ?? 70;
+  const minMatchScore = user?.minMatchScore ?? 70;
   const maxJobsAnalyzed = settings.maxJobsAnalyzedPerUserPerDay ?? 50;
   const maxEmailsPerUser = settings.maxEmailsPerUserPerDay ?? 20;
   const results: any[] = [];
@@ -95,16 +101,11 @@ export async function findAndPrepareMatchesForUser(userId: string, options?: { l
       continue;
     }
 
-    let email = { subject: `Candidature - ${offer.title}`, body: '' };
+    let email = deterministicFallback(offer, 'fr');
     if (options?.autoPrepare) {
-      if (match.score >= minMatchScore) {
-        try {
-          email = await generateApplicationEmail(cv as any, offer, 'fr');
-        } catch {
-          // if AI fails, still allow manual send later
-        }
-      } else {
-        // score too low: deterministic fallback with {{SIGNATURE}} filled later
+      try {
+        email = await generateApplicationEmail(cv as any, offer, 'fr');
+      } catch {
         email = deterministicFallback(offer, 'fr');
       }
     }
@@ -117,13 +118,14 @@ export async function findAndPrepareMatchesForUser(userId: string, options?: { l
       missing: match.missing,
       suggestedEmail: email,
     };
-    results.push(item);
 
     if (options?.autoPrepare && prepared < maxEmailsPerUser) {
-      await JobApplication.updateOne(
+      const appId = new Types.ObjectId();
+      const upsert = await JobApplication.updateOne(
         { user: userId, announcement: ann._id },
         {
           $setOnInsert: {
+            _id: appId,
             user: userId,
             announcement: ann._id,
             cvId: cv._id,
@@ -135,14 +137,35 @@ export async function findAndPrepareMatchesForUser(userId: string, options?: { l
             emailBody: email.body,
             recipientEmail,
             applicationPriceCents: pricing.applicationPriceCents,
-            cancellationFeeCents: pricing.cancellationFeeCents,
+            analysisFeeCents: pricing.analysisFeeCents,
             preparedAt: new Date(),
           }
         },
         { upsert: true }
       );
-      prepared++;
+      if (upsert.upsertedCount > 0) {
+        try {
+          if (pricing.analysisFeeCents > 0) {
+            await applyWalletTransaction({
+              userId,
+              amountCents: pricing.analysisFeeCents,
+              type: 'ANALYSIS_FEE',
+              direction: 'debit',
+              description: `Frais d'analyse de candidature`,
+              applicationId: appId,
+              idempotencyKey: `ANALYSIS_FEE:${String(appId)}`,
+              metadata: { announcementId: String(ann._id) },
+            });
+          }
+          await JobApplication.updateOne({ _id: appId }, { $set: { chargedAnalysisAt: new Date() } });
+        } catch {
+          await JobApplication.deleteOne({ _id: appId, status: 'PREPARED' });
+          break;
+        }
+        prepared++;
+      }
     }
+    results.push(item);
     if (results.length >= limit) break;
   }
 

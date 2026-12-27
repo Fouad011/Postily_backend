@@ -1,0 +1,40 @@
+[
+  {
+    "_id": "6b2c64c4e32094bb09bc0121",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 1000,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 1000,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b2c64c4e32094bb09bc0119",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-24T00:18:12.653Z",
+    "updatedAt": "2026-12-24T00:18:12.653Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2c65d3e32094bb09bc01c6",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 9000,
+    "type": "RECHARGE",
+    "direction": "credit",
+    "description": "Recharge approuvée (ref)",
+    "paymentRequestId": "6b2c65b0e32094bb09bc01b4",
+    "balanceBeforeCents": 1000,
+    "balanceAfterCents": 10000,
+    "status": "completed",
+    "idempotencyKey": "RECHARGE:6b2c65b0e32094bb09bc01b4",
+    "metadata": {
+      "bankReference": "ref",
+      "adminId": "6b266b78ffe6d2e882f323e6"
+    },
+    "createdAt": "2026-12-24T00:22:43.660Z",
+    "updatedAt": "2026-12-24T00:22:43.660Z",
+    "__v": 0
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "_id": "6b2c64c4e32094bb09bc011d",
+    "key": "global",
+    "freeBalanceMad": 10,
+    "applicationPriceMad": 0.3,
+    "cancellationFeeMad": 0,
+    "bankName": "X BANK",
+    "bankAccountName": "Postly",
+    "bankAccountIban": "",
+    "bankAccountRib": "1111111111111111111111",
+    "bankSwift": "",
+    "bankInstructions": "",
+    "aiProvider": "openai",
+    "aiModel": "gpt-4o-mini",
+    "maxAutonomousApplicationsPerDay": 7,
+    "maxAutonomousApplicationsPerRun": 3,
+    "jobMatchThreshold": 60,
+    "autonomousEnabledGlobal": false,
+    "createdAt": "2026-12-24T00:18:12.417Z",
+    "updatedAt": "2026-12-25T11:13:44.745Z",
+    "__v": 0,
+    "updatedBy": "6b266b78ffe6d2e882f323e6"
+  }
+]

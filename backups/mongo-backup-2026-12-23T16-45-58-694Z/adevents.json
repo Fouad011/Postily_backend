@@ -1,0 +1,2066 @@
+[
+  {
+    "_id": "6b2aca4000e251f24ce9dbc4",
+    "campaignId": "6b29a78ddb9680c9fc8006cd",
+    "type": "impression",
+    "ipHash": "ba7b117c2c41b24c56a2057777974f4d0cba5100bb6e16477b5d4f0cc92af747",
+    "createdAt": "2026-12-22T19:06:40.264Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2aca4100e251f24ce9dbce",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T19:06:41.671Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2aca4100e251f24ce9dbd0",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T19:06:41.678Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2aca6600e251f24ce9dc28",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T19:07:18.515Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ad3e800e251f24ce9dedd",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T19:47:52.182Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ad3e800e251f24ce9dee0",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T19:47:52.330Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ad3eb00e251f24ce9dee5",
+    "campaignId": "6b297d16acd99a155c36dda8",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T19:47:55.576Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ad3f100e251f24ce9def0",
+    "campaignId": "6b29a78ddb9680c9fc8006cd",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T19:48:01.460Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ad3fe00e251f24ce9df0a",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T19:48:14.574Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ad46000e251f24ce9df30",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "ba7b117c2c41b24c56a2057777974f4d0cba5100bb6e16477b5d4f0cc92af747",
+    "createdAt": "2026-12-22T19:49:52.236Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ad46d00e251f24ce9df37",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T19:50:05.221Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ad6e400e251f24ce9e007",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T20:00:36.378Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ad70700e251f24ce9e01e",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T20:01:11.195Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ad74000e251f24ce9e03f",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "ba7b117c2c41b24c56a2057777974f4d0cba5100bb6e16477b5d4f0cc92af747",
+    "createdAt": "2026-12-22T20:02:08.919Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ad76a00e251f24ce9e05c",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T20:02:50.326Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2adf5cb0e7d4bf84e19feb",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "ba7b117c2c41b24c56a2057777974f4d0cba5100bb6e16477b5d4f0cc92af747",
+    "createdAt": "2026-12-22T20:36:44.119Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2adf7fb0e7d4bf84e19ff2",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T20:37:19.429Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ae023b0e7d4bf84e1a012",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T20:40:03.151Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ae161b0e7d4bf84e1a04e",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T20:45:21.604Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ae1e4b0e7d4bf84e1a05a",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T20:47:32.614Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ae77cb0e7d4bf84e1a0ed",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T21:11:24.401Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ae782b0e7d4bf84e1a11a",
+    "campaignId": "6b297d16acd99a155c36dda8",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T21:11:30.201Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ae788b0e7d4bf84e1a11e",
+    "campaignId": "6b297d16acd99a155c36dda8",
+    "type": "impression",
+    "ipHash": "ba7b117c2c41b24c56a2057777974f4d0cba5100bb6e16477b5d4f0cc92af747",
+    "createdAt": "2026-12-22T21:11:36.101Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2aebc6b0e7d4bf84e1a19e",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T21:29:42.872Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2aebc6b0e7d4bf84e1a1a0",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "ba7b117c2c41b24c56a2057777974f4d0cba5100bb6e16477b5d4f0cc92af747",
+    "createdAt": "2026-12-22T21:29:42.909Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2aef06b0e7d4bf84e1a257",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T21:43:34.027Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2aef11b0e7d4bf84e1a25b",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "ba7b117c2c41b24c56a2057777974f4d0cba5100bb6e16477b5d4f0cc92af747",
+    "createdAt": "2026-12-22T21:43:45.636Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2aef12b0e7d4bf84e1a25f",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T21:43:46.407Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2aef12b0e7d4bf84e1a263",
+    "campaignId": "6b29a78ddb9680c9fc8006cd",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T21:43:46.885Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2aef31b0e7d4bf84e1a282",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T21:44:17.181Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2aef34b0e7d4bf84e1a286",
+    "campaignId": "6b297d16acd99a155c36dda8",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T21:44:20.032Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2aef3cb0e7d4bf84e1a298",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T21:44:28.063Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2af5b1b0e7d4bf84e1a365",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "ba7b117c2c41b24c56a2057777974f4d0cba5100bb6e16477b5d4f0cc92af747",
+    "createdAt": "2026-12-22T22:12:01.411Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2af5b6b0e7d4bf84e1a369",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T22:12:06.673Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2af6d2b0e7d4bf84e1a3c3",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T22:16:50.179Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b03247fe1e7525cbe5056",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T23:09:24.986Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b03257fe1e7525cbe505a",
+    "campaignId": "6b29a78ddb9680c9fc8006cd",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T23:09:25.184Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b07767fe1e7525cbe5126",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T23:27:50.542Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b07917fe1e7525cbe5144",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T23:28:17.602Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b07917fe1e7525cbe5148",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "ba7b117c2c41b24c56a2057777974f4d0cba5100bb6e16477b5d4f0cc92af747",
+    "createdAt": "2026-12-22T23:28:17.787Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b07bf7fe1e7525cbe5160",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T23:29:03.691Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b07bf7fe1e7525cbe5164",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T23:29:03.936Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b08ec7fe1e7525cbe51ba",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T23:34:04.752Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b0c097fe1e7525cbe5325",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "b4add6e888c9fb13e70aad8ca13ea7df23b13faba26507d353dc6b1bf450ae2c",
+    "createdAt": "2026-12-22T23:47:21.181Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b0cf57fe1e7525cbe536a",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T23:51:17.144Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b0cfa7fe1e7525cbe536e",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T23:51:22.547Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b0cfe7fe1e7525cbe5372",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T23:51:26.853Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b0d037fe1e7525cbe5376",
+    "campaignId": "6b29a78ddb9680c9fc8006cd",
+    "type": "impression",
+    "ipHash": "049e48c985b4f8649f88662d05eade53ab5e2122a653c3921e5e3b2d29877b4e",
+    "createdAt": "2026-12-22T23:51:31.565Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b0d7c7fe1e7525cbe539b",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "ba7b117c2c41b24c56a2057777974f4d0cba5100bb6e16477b5d4f0cc92af747",
+    "createdAt": "2026-12-22T23:53:32.904Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b0fd67fe1e7525cbe5413",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T00:03:34.545Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b0ffd7fe1e7525cbe541a",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T00:04:13.455Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b14647fe1e7525cbe54db",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T00:23:00.378Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b148b7fe1e7525cbe54fd",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T00:23:39.763Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b14957fe1e7525cbe551c",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T00:23:49.319Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b14f17fe1e7525cbe5560",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T00:25:21.290Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b18db7fe1e7525cbe55cc",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T00:42:03.855Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b18dc7fe1e7525cbe55d0",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T00:42:04.306Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b19707fe1e7525cbe55e2",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T00:44:32.074Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b19ce7fe1e7525cbe560b",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T00:46:06.792Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b19f67fe1e7525cbe5628",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T00:46:46.681Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b1a257fe1e7525cbe562f",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T00:47:33.824Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b21ddb8ea80d9d4b3a29b",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T01:20:29.516Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b21ddb8ea80d9d4b3a29d",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T01:20:29.564Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b23d3b8ea80d9d4b3a329",
+    "campaignId": "6b29a78ddb9680c9fc8006cd",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T01:28:51.055Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b23d3b8ea80d9d4b3a32d",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T01:28:51.981Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b23e8b8ea80d9d4b3a34f",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T01:29:12.633Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b23feb8ea80d9d4b3a353",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T01:29:34.711Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b248ab8ea80d9d4b3a35d",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T01:31:54.265Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b523873f2d3fae229c8fc",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T04:46:48.418Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b67749a329b49f9d8e895",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T06:17:24.060Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b678e9a329b49f9d8e899",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T06:17:50.813Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8736b7587e5d5ea84651",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T08:32:54.505Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8738b7587e5d5ea84656",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T08:32:56.236Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b873db7587e5d5ea84669",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T08:33:01.709Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8740b7587e5d5ea8466d",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T08:33:04.297Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8a8bb7587e5d5ea846c0",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T08:47:07.827Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8a8db7587e5d5ea846cd",
+    "campaignId": "6b297d16acd99a155c36dda8",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T08:47:09.294Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8a8eb7587e5d5ea846d1",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T08:47:10.031Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8a93b7587e5d5ea846e1",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T08:47:15.394Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8a9bb7587e5d5ea846ed",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T08:47:23.264Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8ce1b7587e5d5ea8473f",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T08:57:05.313Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8eefb7587e5d5ea84893",
+    "campaignId": "6b29a78ddb9680c9fc8006cd",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T09:05:51.276Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8ef0b7587e5d5ea8489d",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:05:52.209Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8ef0b7587e5d5ea8489f",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T09:05:52.226Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8ef2b7587e5d5ea848a3",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T09:05:54.101Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8f9db7587e5d5ea848f9",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T09:08:45.100Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8fa2b7587e5d5ea84918",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T09:08:50.573Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8fa2b7587e5d5ea8491b",
+    "campaignId": "6b297d16acd99a155c36dda6",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T09:08:50.740Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8fcdb7587e5d5ea84934",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:09:33.034Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8fceb7587e5d5ea8493e",
+    "campaignId": "6b297d16acd99a155c36dda8",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T09:09:34.669Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8fdab7587e5d5ea84958",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T09:09:46.874Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8fddb7587e5d5ea8495c",
+    "campaignId": "6b297d16acd99a155c36dda6",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T09:09:49.496Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8fddb7587e5d5ea84960",
+    "campaignId": "6b297d16acd99a155c36dda8",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:09:49.909Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8fdfb7587e5d5ea84964",
+    "campaignId": "6b297d16acd99a155c36dda8",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T09:09:51.223Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8fe4b7587e5d5ea8497a",
+    "campaignId": "6b29a78ddb9680c9fc8006cd",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T09:09:56.670Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b8fe9b7587e5d5ea84981",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T09:10:01.776Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b907db7587e5d5ea849eb",
+    "campaignId": "6b297d16acd99a155c36dda6",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:12:29.285Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b907db7587e5d5ea849f2",
+    "campaignId": "6b2b9076b7587e5d5ea849c4",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T09:12:29.777Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9087b7587e5d5ea84a06",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:12:39.128Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b90b1b7587e5d5ea84a30",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:13:21.775Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b90d4b7587e5d5ea84a71",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T09:13:56.935Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b90d7b7587e5d5ea84a8d",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T09:13:59.987Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9101b7587e5d5ea84a9f",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T09:14:41.595Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9103b7587e5d5ea84ab3",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T09:14:43.482Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b910fb7587e5d5ea84ab9",
+    "campaignId": "6b29a78ddb9680c9fc8006cd",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:14:55.578Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9115b7587e5d5ea84ad1",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:15:01.856Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9115b7587e5d5ea84ad6",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:15:01.942Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9153b7587e5d5ea84b63",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T09:16:03.158Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9155b7587e5d5ea84b68",
+    "campaignId": "6b2b9076b7587e5d5ea849c4",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:16:05.156Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9156b7587e5d5ea84b6d",
+    "campaignId": "6b2b9076b7587e5d5ea849c4",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T09:16:06.088Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b91e4b7587e5d5ea84bd4",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:18:28.487Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b91f0b7587e5d5ea84bf8",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:18:40.107Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9222b7587e5d5ea84c1f",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:19:30.356Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9223b7587e5d5ea84c2b",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T09:19:31.066Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b92d1b7587e5d5ea84c7b",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T09:22:25.060Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b92f0b7587e5d5ea84c7f",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T09:22:56.394Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b930ab7587e5d5ea84ca4",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T09:23:22.952Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b93efb7587e5d5ea84d05",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T09:27:11.593Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b94f3b7587e5d5ea84d27",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:31:31.778Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b94f5b7587e5d5ea84d34",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T09:31:33.039Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b94f9b7587e5d5ea84d38",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:31:37.379Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9581b7587e5d5ea84d53",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T09:33:53.171Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b984bb7587e5d5ea84db4",
+    "campaignId": "6b297d16acd99a155c36dda5",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T09:45:47.081Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9eacb7587e5d5ea84efb",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T10:13:00.002Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9eb0b7587e5d5ea84f02",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T10:13:04.772Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9f49b7587e5d5ea84f23",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T10:15:37.135Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2b9f49b7587e5d5ea84f2d",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T10:15:37.889Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ba5a0b7587e5d5ea85032",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T10:42:40.231Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ba5bdb7587e5d5ea8503b",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T10:43:09.495Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ba874b7587e5d5ea850ad",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T10:54:44.506Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2ba875b7587e5d5ea850b7",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T10:54:45.562Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2baae6b7587e5d5ea85110",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T11:05:10.597Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2baae6b7587e5d5ea85112",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T11:05:10.598Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2baaf1b7587e5d5ea85116",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T11:05:21.858Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bab0cb7587e5d5ea8512c",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T11:05:48.120Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bab0cb7587e5d5ea85133",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T11:05:48.470Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bab11b7587e5d5ea85138",
+    "campaignId": "6b297d16acd99a155c36dda8",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T11:05:53.639Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bab13b7587e5d5ea8513e",
+    "campaignId": "6b297d16acd99a155c36dda8",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T11:05:55.619Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bab15b7587e5d5ea85142",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T11:05:57.456Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bad8db7587e5d5ea851e5",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T11:16:29.786Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bae6ab7587e5d5ea8520c",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T11:20:10.704Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bae71b7587e5d5ea85210",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T11:20:17.696Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bb8beb7587e5d5ea8543b",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T12:04:14.878Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bb8c0b7587e5d5ea8543f",
+    "campaignId": "6b297d16acd99a155c36dda5",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T12:04:16.198Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bb8d3b7587e5d5ea85450",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T12:04:35.878Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bb8d5b7587e5d5ea8545a",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T12:04:37.081Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bb8deb7587e5d5ea8545e",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T12:04:46.399Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bb8fdb7587e5d5ea8547f",
+    "campaignId": "6b297d16acd99a155c36dda5",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T12:05:17.937Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bb906b7587e5d5ea854a0",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T12:05:26.123Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bb91ab7587e5d5ea854a4",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T12:05:46.857Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bb9d8b7587e5d5ea854e3",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T12:08:56.673Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bb9d9b7587e5d5ea854eb",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T12:08:57.457Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bb9e7b7587e5d5ea8551f",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T12:09:11.312Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bb9fdb7587e5d5ea85523",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T12:09:33.109Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bba68b7587e5d5ea85542",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T12:11:20.406Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bbaf8b7587e5d5ea8557d",
+    "campaignId": "6b297d16acd99a155c36dda5",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T12:13:44.568Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bbb1fb7587e5d5ea855ca",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T12:14:23.202Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bbb20b7587e5d5ea855d2",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T12:14:24.014Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bbc1cb7587e5d5ea8561b",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T12:18:36.831Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bbc3db7587e5d5ea85650",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T12:19:09.498Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bbe41b7587e5d5ea85698",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T12:27:45.133Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bbe54b7587e5d5ea856a1",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T12:28:04.709Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bbef9b7587e5d5ea856d8",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T12:30:49.839Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bbf09b7587e5d5ea856f6",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T12:31:05.354Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bbf3fb7587e5d5ea85715",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T12:31:59.415Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bbf3fb7587e5d5ea85717",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T12:31:59.420Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bbf46b7587e5d5ea8571e",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T12:32:06.227Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc13fb7587e5d5ea857b5",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T12:40:31.571Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc14db7587e5d5ea857ca",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T12:40:45.747Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc15ab7587e5d5ea857df",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T12:40:58.517Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc163b7587e5d5ea857f5",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T12:41:07.364Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc1c3b7587e5d5ea8589b",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T12:42:43.455Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc1c8b7587e5d5ea8589f",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T12:42:48.192Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc6deb7587e5d5ea8597b",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T13:04:30.017Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc74ab7587e5d5ea859d7",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T13:06:18.337Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc74ab7587e5d5ea859dd",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T13:06:18.960Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc74fb7587e5d5ea859e1",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T13:06:23.123Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc762b7587e5d5ea859f2",
+    "campaignId": "6b29a78ddb9680c9fc8006cd",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T13:06:42.141Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc762b7587e5d5ea859fc",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T13:06:42.696Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc763b7587e5d5ea85a00",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T13:06:43.014Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc766b7587e5d5ea85a04",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T13:06:46.751Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc771b7587e5d5ea85a21",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T13:06:57.092Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc8a5b7587e5d5ea85a50",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T13:12:05.347Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc8a7b7587e5d5ea85a54",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T13:12:07.733Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bc8c6b7587e5d5ea85a5a",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T13:12:38.120Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bcf37b7587e5d5ea85b9b",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T13:40:07.959Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bcf38b7587e5d5ea85b9f",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T13:40:08.402Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bcf3db7587e5d5ea85ba3",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T13:40:13.926Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd69cb7587e5d5ea85d92",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T14:11:40.467Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd6afb7587e5d5ea85dab",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T14:11:59.844Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd6b1b7587e5d5ea85dba",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T14:12:01.170Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd6c2b7587e5d5ea85dd8",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T14:12:18.509Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd6c3b7587e5d5ea85dec",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T14:12:19.311Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd6efb7587e5d5ea85e2a",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T14:13:03.285Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd6f0b7587e5d5ea85e2f",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T14:13:04.137Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd79bb7587e5d5ea85ea9",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T14:15:55.167Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd79fb7587e5d5ea85ec5",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T14:15:59.865Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd7deb7587e5d5ea85ede",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T14:17:02.502Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd7dfb7587e5d5ea85ee9",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T14:17:03.470Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd7dfb7587e5d5ea85eee",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T14:17:03.974Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd7e6b7587e5d5ea85f0a",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T14:17:10.401Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd7f2b7587e5d5ea85f1c",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T14:17:22.973Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd7f3b7587e5d5ea85f21",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T14:17:23.039Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd867b7587e5d5ea85f8e",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T14:19:19.535Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bd87eb7587e5d5ea85f9a",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T14:19:42.142Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bdbe9b7587e5d5ea863cf",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T14:34:17.374Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bdbe9b7587e5d5ea863d3",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T14:34:17.652Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bdbeab7587e5d5ea863d7",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T14:34:18.468Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bdc5fb7587e5d5ea86412",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T14:36:15.003Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bdcd7b7587e5d5ea8643e",
+    "campaignId": "6b297d16acd99a155c36dda5",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T14:38:15.896Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bdcfab7587e5d5ea86458",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T14:38:50.920Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bdd04b7587e5d5ea86467",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T14:39:00.515Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bdebab7587e5d5ea864cd",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T14:46:18.750Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bdebfb7587e5d5ea864d1",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T14:46:23.869Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bdf03b7587e5d5ea86500",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T14:47:31.584Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bdf07b7587e5d5ea86505",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T14:47:35.229Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bdf07b7587e5d5ea86508",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T14:47:35.335Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be099b7587e5d5ea8655d",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T14:54:17.389Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be0a3b7587e5d5ea86570",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T14:54:27.360Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be0cfb7587e5d5ea865d9",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T14:55:11.124Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be1a1b7587e5d5ea86630",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T14:58:41.514Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be1a2b7587e5d5ea86634",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T14:58:42.576Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be1a4b7587e5d5ea86638",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T14:58:44.344Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be1a4b7587e5d5ea8663c",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T14:58:44.933Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be227b7587e5d5ea8666c",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T15:00:55.385Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be25fb7587e5d5ea8668d",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T15:01:51.858Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be261b7587e5d5ea86692",
+    "campaignId": "6b297d16acd99a155c36dda5",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T15:01:53.641Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be31db7587e5d5ea86708",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T15:05:01.801Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be31db7587e5d5ea8670a",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T15:05:01.821Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be366b7587e5d5ea86723",
+    "campaignId": "6b297d16acd99a155c36dda8",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T15:06:14.718Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be380b7587e5d5ea867dc",
+    "campaignId": "6b297d16acd99a155c36dda8",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T15:06:40.038Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be386b7587e5d5ea86801",
+    "campaignId": "6b29a78ddb9680c9fc8006cd",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T15:06:46.077Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be386b7587e5d5ea86808",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T15:06:46.366Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be386b7587e5d5ea8680f",
+    "campaignId": "6b297d16acd99a155c36dda8",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T15:06:46.884Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be3a6b7587e5d5ea8681a",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T15:07:18.341Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be3afb7587e5d5ea86835",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T15:07:27.571Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be3b0b7587e5d5ea8683f",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T15:07:28.261Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be3beb7587e5d5ea8686d",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T15:07:42.115Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be3ccb7587e5d5ea86871",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T15:07:56.438Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be4ffb7587e5d5ea8696a",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T15:13:03.090Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be4ffb7587e5d5ea86971",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T15:13:03.457Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be50db7587e5d5ea86975",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T15:13:17.625Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be553b7587e5d5ea869d2",
+    "campaignId": "6b297d16acd99a155c36dda5",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T15:14:27.958Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be55fb7587e5d5ea869d6",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T15:14:39.117Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be574b7587e5d5ea869eb",
+    "campaignId": "6b297d16acd99a155c36dda7",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T15:15:00.359Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be57bb7587e5d5ea869fb",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T15:15:07.261Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be57db7587e5d5ea869ff",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T15:15:09.202Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be5d0b7587e5d5ea86a31",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T15:16:32.770Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2be5d1b7587e5d5ea86a39",
+    "campaignId": "6b2b9090b7587e5d5ea84a19",
+    "type": "impression",
+    "ipHash": "d5d8b0dad8a69ff33203892f5a7a0994288779142b320faec9c0c30bf629415c",
+    "createdAt": "2026-12-23T15:16:33.730Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bedddb7587e5d5ea86b7c",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T15:50:53.044Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2beddeb7587e5d5ea86b86",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T15:50:54.447Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bf236b7587e5d5ea86c7d",
+    "campaignId": "6b2b9050b7587e5d5ea849ae",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T16:09:26.562Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bf237b7587e5d5ea86c87",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T16:09:27.766Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bf244b7587e5d5ea86c8b",
+    "campaignId": "6b29a37fdb9680c9fc800581",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T16:09:40.925Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bf310b7587e5d5ea86cd9",
+    "campaignId": "6b297d16acd99a155c36dda9",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T16:13:04.087Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bf5d9b7587e5d5ea86dac",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "26b686793b5b92be17c90c6b39181e1c0bd2dcf29767bd9241c1f40e3ef5e291",
+    "createdAt": "2026-12-23T16:24:57.555Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bf5e1b7587e5d5ea86db3",
+    "campaignId": "6b2b90c7b7587e5d5ea84a3c",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T16:25:05.293Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2bf6f3b7587e5d5ea86ddc",
+    "campaignId": "6b29a727db9680c9fc80069b",
+    "type": "impression",
+    "ipHash": "43eab67a3ab83d2b3398a0874e2a01fa23071fda2303bb8a2d5ec9cd97182aa4",
+    "createdAt": "2026-12-23T16:29:39.548Z",
+    "__v": 0
+  }
+]
