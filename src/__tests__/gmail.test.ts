@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test, { after, before } from 'node:test';
 import { google } from 'googleapis';
 import mongoose from 'mongoose';
@@ -11,7 +14,7 @@ import { encryptString, decryptString } from '../utils/crypto.js';
 import { scoreCvAgainstOffer, generateApplicationEmail } from '../services/ai.service.js';
 import { findAndPrepareMatchesForUser } from '../services/matching.service.js';
 import { processAutonomousUsers, getAgentOverview } from '../services/agentRunner.service.js';
-import { ignorePreparedApplication, restoreIgnoredApplication } from '../services/application.service.js';
+import { ignorePreparedApplication, restoreIgnoredApplication, sendPreparedApplication } from '../services/application.service.js';
 
 process.env.TOKEN_ENCRYPTION_KEY = 'a'.repeat(64);
 process.env.GOOGLE_CLIENT_ID = 'test-client-id.apps.googleusercontent.com';
@@ -183,6 +186,68 @@ test('AI matching prepares application with announcement applicationEmail and au
   assert.equal((await getAgentOverview(String(user._id)))!.pendingCount, 0);
   await restoreIgnoredApplication(String(user._id), String(app!._id));
   assert.equal((await JobApplication.findById(app!._id).lean())!.status, 'PREPARED');
+});
+
+test('failed application can be restored and resent with CV attachment', async () => {
+  await clearTestDb();
+  const user = await User.create({ name: 'Retry User', email: 'retry@test.ma', passwordHash: 'x', walletBalanceCents: 1000 });
+  await GmailConnection.create({
+    user: user._id,
+    googleEmail: 'retry@test.ma',
+    encryptedAccessToken: encryptString('access'),
+    encryptedRefreshToken: encryptString('refresh'),
+    accessTokenExpiresAt: new Date(Date.now() + 3_600_000),
+    status: 'connected',
+  });
+  const pdfDir = fs.mkdtempSync(path.join(os.tmpdir(), 'postily-cv-'));
+  const pdfPath = path.join(pdfDir, 'cv.pdf');
+  fs.writeFileSync(pdfPath, '%PDF-1.4\n%test');
+  const cv = await UserCv.create({
+    user: user._id,
+    fullName: 'Retry User',
+    email: 'retry@test.ma',
+    isActive: true,
+    originalPdf: {
+      name: 'cv.pdf',
+      url: '/api/user/files/cv/cv.pdf',
+      storagePath: pdfPath,
+      mimeType: 'application/pdf',
+      size: 16,
+      uploadedAt: new Date(),
+    },
+  } as any);
+  const failed = await JobApplication.create({
+    user: user._id,
+    cvId: cv._id,
+    announcement: new mongoose.Types.ObjectId(),
+    mode: 'semi_auto',
+    status: 'FAILED',
+    failureReason: 'Unsupported state or unable to authenticate data',
+    emailSubject: 'Candidature test',
+    emailBody: 'Bonjour, veuillez trouver mon CV.',
+    recipientEmail: 'retry@test.ma',
+    applicationPriceCents: 30,
+    analysisFeeCents: 15,
+  });
+
+  const calls: any[] = [];
+  const originalGmail = google.gmail;
+  (google as any).gmail = () => ({
+    users: { messages: { send: async (args: any) => { calls.push(args); return { data: { id: 'msg-retry' } }; } } },
+  });
+  try {
+    const restored = await restoreIgnoredApplication(String(user._id), String(failed._id));
+    assert.equal(restored.status, 'PREPARED');
+    assert.equal(restored.failureReason, '');
+    const sent = await sendPreparedApplication(String(user._id), String(failed._id));
+    assert.equal(sent?.status, 'SENT');
+    assert.equal(sent?.gmailMessageId, 'msg-retry');
+    assert.equal(calls.length, 1);
+    assert.ok(Buffer.from(calls[0].requestBody.raw, 'base64url').toString('utf8').includes('retry@test.ma'));
+  } finally {
+    (google as any).gmail = originalGmail;
+    fs.rmSync(pdfDir, { recursive: true, force: true });
+  }
 });
 
 test('maxAgeWithoutDeadlineDays filters only jobs without deadlineDate using publicationDate', async () => {

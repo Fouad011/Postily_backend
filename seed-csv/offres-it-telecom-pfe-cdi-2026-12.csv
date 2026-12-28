@@ -1,0 +1,368 @@
+﻿id,title_fr,title_ar,slug,type,organization,organization_ar,organization_slug,cityRegion,cityRegion_slug,sector,sector_slug,diplomaLevel,contractType,numberOfPositions,publicationDate,deadlineDate,examDate,description_fr,description_ar,requirements_fr,requirements_ar,howToApply_fr,howToApply_ar,officialLink,source,status,featured,tags
+,Stage de Systèmes Embarqués – Ingénieur(e),تدريب في مجال الأنظمة المدمجة – مهندس(ة),stage-pre-embauche-ingenieur-embedded-systems-automize-rabat,internship,Automize,أوتومايز,,Rabat,rabat,Ingénierie & IT,ingenieur,bac5,stage,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>Un stage pré-embauche d'Ingénieur(e) Embedded Systems est proposé à Rabat, en présentiel, pour un profil passionné par le développement embarqué. Aucune date limite n'est indiquée.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>Ce stage pré-embauche porte sur la conception et le développement de solutions technologiques innovantes au sein d'une équipe technique à Rabat. Durée et rémunération non précisées.</p>
+<h3>3. Missions principales</h3>
+<p>Missions annoncées :</p>
+<ul><li>Développement et programmation de systèmes embarqués.</li><li>Conception, développement et optimisation d'applications embarquées.</li><li>Travail avec des microcontrôleurs (STM32, ESP32, Arduino…).</li><li>Développement et intégration de drivers et interfaces (UART, SPI, I²C, CAN…).</li><li>Intégration Hardware/Firmware, tests, débogage et validation.</li><li>Collaboration avec les équipes Hardware et Software ; documentation technique.</li></ul>
+<h3>4. Profil recherché</h3>
+<ul><li>Diplôme d'Ingénieur ou Bac+5 en Électronique, Systèmes Embarqués, Informatique Industrielle ou domaine similaire.</li><li>Bonne maîtrise du C/C++, microcontrôleurs et architectures embarquées.</li><li>Familiarité avec UART, SPI, I²C et CAN.</li><li>Linux embarqué et RTOS appréciés.</li><li>Esprit d'analyse, autonomie, travail en équipe et curiosité technologique.</li></ul>
+<h3>5. Informations pratiques</h3>
+<ul><li>Lieu : Rabat, Maroc, en présentiel.</li><li>Type : stage pré-embauche (internship).</li><li>Niveau : Bac+5 / Ingénieur.</li><li>Contact : jobs@automize.ma.</li><li>Date limite : non précisée.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Envoyez votre CV à jobs@automize.ma avec l'objet « Ingénieur Embedded Systems – Rabat ». Mettez en avant C/C++, STM32/ESP32 et les protocoles UART, SPI, I²C et CAN.</p>","<h3>1. وصف الإعلان</h3>
+<p>تُعرض فرصة تدريب قبل التشغيل لمهندس(ة) الأنظمة المدمجة بالرباط بالحضور المباشر لملف شغوف بتطوير الأنظمة المدمجة. لم يُذكر آخر أجل للتقديم.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>يخص هذا التدريب تصميم وتطوير حلول تقنية مبتكرة ضمن فريق تقني بالرباط. وتتطلب المهمة التعاون اليومي مع الفرق التقنية لضمان جودة التطوير والاختبارات. لم تُحدد مدة التدريب ولا أجره في الإعلان.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>المهام المعلنة:</p>
+<ul><li>تطوير وبرمجة الأنظمة المدمجة.</li><li>تصميم وتطوير وتحسين التطبيقات المدمجة.</li><li>العمل مع المتحكمات الدقيقة مثل STM32 وESP32 وArduino.</li><li>تطوير ودمج برامج التشغيل وواجهات الاتصال UART وSPI وI²C وCAN.</li><li>الدمج بين العتاد والبرمجيات الثابتة، والاختبارات وتصحيح الأخطاء والتحقق.</li><li>التعاون مع فرق العتاد والبرمجيات، وكتابة التوثيق التقني وصيانته.</li></ul>
+<h3>4. الملف المطلوب</h3>
+<ul><li>دبلوم مهندس أو باك+5 في الإلكترونيات أو الأنظمة المدمجة أو المعلوميات الصناعية.</li><li>إتقان جيد للغة C/C++ وبرمجة المتحكمات الدقيقة.</li><li>الإلمام ببروتوكولات UART وSPI وI²C وCAN.</li><li>معرفة Linux المدمج وRTOS ميزة مطلوبة.</li><li>روح تحليلية واستقلالية وعمل جماعي وحب للتقنيات الجديدة.</li></ul>
+<h3>5. معلومات عملية</h3>
+<ul><li>المكان: الرباط، المغرب، بالحضور المباشر.</li><li>النوع: تدريب قبل التشغيل.</li><li>المستوى: باك+5 / مهندس.</li><li>التواصل: jobs@automize.ma.</li><li>آخر أجل: غير محدد.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>أرسل سيرتك الذاتية إلى jobs@automize.ma مع كتابة الموضوع « Ingénieur Embedded Systems – Rabat ». أبرز إتقانك للغة C/C++ وخبرتك في STM32 وESP32 وبروتوكولات الاتصال. يمكنك أيضاً ذكر مشاريعك الأكاديمية في الإلكترونيات أو المعلوميات الصناعية لتوضيح مستوى معرفتك بالميدان.</p>","Diplôme d'Ingénieur ou Bac+5 en Électronique, Systèmes Embarqués, Informatique Industrielle ou domaine similaire. Bonne maîtrise du C/C++. Connaissances en programmation de microcontrôleurs et architectures embarquées. Familiarité avec UART, SPI, I²C et CAN. Connaissances de Linux embarqué et RTOS appréciées. Esprit d'analyse, autonomie et travail en équipe. Poste en présentiel à Rabat.",دبلوم مهندس أو باك+5 في الإلكترونيات أو الأنظمة المدمجة أو المعلوميات الصناعية أو مجال مشابه. إتقان جيد للغة C/C++. معرفة ببرمجة المتحكمات الدقيقة والبنى المدمجة. الإلمام ببروتوكولات UART وSPI وI²C وCAN. معرفة بـ Linux المدمج وRTOS مفضلة. روح تحليلية واستقلالية وقدرة على العمل الجماعي. العمل بالحضور المباشر بالرباط.,Envoyer votre CV à jobs@automize.ma en précisant en objet : Ingénieur Embedded Systems – Rabat.,إرسال السيرة الذاتية إلى jobs@automize.ma مع كتابة الموضوع: Ingénieur Embedded Systems – Rabat.,,csv-import,published,false,Stage|StagePreEmbauche|EmbeddedSystems|STM32|ESP32|C|CPP|UART|SPI|I2C|CAN|Rabat|Maroc
+,Appel à offres de stage PFE – Élèves-Ingénieurs ENSIAS Rabat (6 mois),نداء لاقتراح مواضيع تدريب PFE لطلبة مهندسين بـ ENSIAS بالرباط (6 أشهر),appel-offres-pfe-ensias-rabat-6-mois,guide,ENSIAS – Université Mohammed V de Rabat,المدرسة الوطنية العليا للمعلوميات وتحليل النظم – جامعة محمد الخامس بالرباط,,Rabat,rabat,Informatique & IT,informatique-it,bac5,stage,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>L'ENSIAS (Université Mohammed V de Rabat) invite les entreprises à proposer des stages PFE de 6 mois à ses élèves-ingénieurs de 3ème année pour la période Février – Juillet. Il s'agit d'un appel aux entreprises et non d'un poste à pourvoir.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>Cette annonce présente le vivier d'élèves-ingénieurs de l'ENSIAS disponibles pour un Projet de Fin d'Études de 6 mois au sein d'entreprises nationales et internationales, dans le cadre de leur dernière année d'ingénieur d'État.</p>
+<h3>3. Missions principales</h3>
+<p>Sept filières d'élèves-ingénieurs sont proposées aux structures d'accueil :</p>
+<ul><li>Génie Logiciel (GL).</li><li>Intelligence Artificielle & Data Science (2IA / GD).</li><li>Cybersécurité & Cloud Computing (CSCC).</li><li>Business Intelligence & Analytics (BI&A).</li><li>Finance Digitale & Ingénierie Financière (IDF).</li><li>Systèmes Embarqués & Mobiles / IoT (SSE) et Smart Supply Chain & Logistique (2SCL).</li></ul>
+<h3>4. Profil recherché</h3>
+<p>Les profils présentés sont des élèves-ingénieurs de 3ème année, futurs ingénieurs d'État, formés aux technologies avancées, à l'innovation et à la résolution de problèmes complexes. Aucun salaire ni convention type n'est mentionné.</p>
+<h3>5. Informations pratiques</h3>
+<ul><li>Établissement : ENSIAS, Université Mohammed V de Rabat.</li><li>Public visé : entreprises, recruteurs, RH, managers IT.</li><li>Durée : 6 mois (Février – Juillet).</li><li>Contact : l.aouragh@um5r.ac.ma.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Pour accueillir un étudiant, envoyez vos descriptifs de sujets PFE ou écrivez à l.aouragh@um5r.ac.ma en précisant la filière visée, le périmètre du projet et les modalités d'encadrement proposées.</p>","<h3>1. وصف الإعلان</h3>
+<p>تدعو المدرسة الوطنية العليا للمعلوميات وتحليل النظم ENSIAS التابعة لجامعة محمد الخامس بالرباط المقاولات إلى اقتراح تدريبات نهاية الدراسة مدتها 6 أشهر لطلبة المهندسين في السنة الثالثة خلال الفترة بين فبراير ويوليوز. الإعلان موجه للمقاولات وليس منصب تشغيل للمترشحين.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>يقدم الإعلان حاجة طلبة المهندسين بـ ENSIAS إلى إجراء مشروع نهاية الدراسة لمدة 6 أشهر داخل مقاولات وطنية أو دولية، في إطار السنة النهائية من مسار مهندس الدولة. الهدف هو إتاحة مواضيع مشاريع عملية تستفيد منها المقاولة ويستثمر فيها الطالب معارفه التقنية.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>سبع شعب يمكن للمقاولات استقبال المتدربين فيها:</p>
+<ul><li>هندسة البرمجيات (GL).</li><li>الذكاء الاصطناعي وعلم البيانات (2IA / GD).</li><li>الأمن السيبراني والحوسبة السحابية (CSCC).</li><li>ذكاء الأعمال والتحليلات (BI&A).</li><li>المالية الرقمية وهندسة المالية (IDF).</li><li>الأنظمة المدمجة والهاتف والأشياء المتصلة (SSE)، والسلاسل اللوجستية الذكية (2SCL).</li></ul>
+<h3>4. الملف المطلوب</h3>
+<p>المتدربون المعنيون هم طلبة السنة الثالثة، مهندسو دولة مستقبليون، تلقوا تكويناً في التقنيات المتقدمة والابتكار وحل المشكلات المعقدة. لم يُذكر مبلغ تعويض ولا نموذج اتفاقية.</p>
+<h3>5. معلومات عملية</h3>
+<ul><li>المؤسسة: ENSIAS، جامعة محمد الخامس بالرباط.</li><li>الفئة المستهدفة: المقاولات والمشغلون ومسؤولو الموارد البشرية.</li><li>المدة: 6 أشهر (فبراير – يوليوز).</li><li>بريد التواصل: l.aouragh@um5r.ac.ma.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>لاستقبال طالب، أرسل وصف موضوع التدريب إلى l.aouragh@um5r.ac.ma مع تحديد الشعبة المعنية ونطاق المشروع وشروط التأطير المقترحة. اذكر في مراسلتك أيضاً العدد المقترح من المتدربين والفترة الزمنية المناسبة لكم.</p>","Information destinée aux entreprises, recruteurs, responsables RH et managers IT. Élèves-ingénieurs de 3ème année ENSIAS (Université Mohammed V de Rabat), futurs ingénieurs d'État. Stage PFE de 6 mois (Février – Juillet). 7 filières : Génie Logiciel ; IA & Data Science (2IA / GD) ; Cybersécurité & Cloud Computing (CSCC) ; BI & Analytics (BI&A) ; Finance Digitale & Ingénierie Financière (IDF) ; Systèmes Embarqués & Mobiles / IoT (SSE) ; Smart Supply Chain & Logistique (2SCL).",معلومة موجهة للمقاولات والمشغلين ومسؤولي الموارد البشرية ومدراء تكنولوجيا المعلومات. طلبة مهندسين في السنة الثالثة بـ ENSIAS (جامعة محمد الخامس بالرباط). تدريب نهاية الدراسة لمدة 6 أشهر بين فبراير ويوليوز في 7 شعب علمية.,Pour les entreprises : envoyer les descriptifs de sujets PFE à l.aouragh@um5r.ac.ma.,للمقاولات: إرسال وصف مواضيع التدريب إلى البريد l.aouragh@um5r.ac.ma.,,csv-import,published,false,PFE|ENSIAS|Rabat|IngenieurEtat|Um5r|Stage6Mois|Informatique
+,Java Full Stack Developer – Hiberus Morocco,مطور Java Full Stack – هيبرس المغرب,java-full-stack-developer-hiberus-morocco-casablanca,job,Hiberus Morocco,هيبرس المغرب,,Casablanca,casablanca,Informatique & IT,informatique-it,bac5,cdd,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>Hiberus Morocco recherche un Java Full Stack Developer expérimenté pour un projet chez un client à Casablanca, en présentiel. Le partage est relayé au nom de Hiberus Morocco, avec candidature uniquement à maroc@hiberus.com.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>Le contrat initial est de 6 mois, avec possibilité d'extension de 3 ou 6 mois selon les besoins métier, le budget et l'avancement du projet. Démarrage prévu le 1er janvier 2027 (ASAP), au sein des locaux du client.</p>
+<h3>3. Missions principales</h3>
+<p>Responsabilités principales :</p>
+<ul><li>Concevoir, développer et maintenir des applications d'entreprise.</li><li>Implémenter logique métier, API REST et intégrations backend.</li><li>Développer des composants Angular ; optimiser SQL, objets et modèles de données.</li><li>Diagnostiquer les incidents de production et faire les revues de code.</li><li>Collaborer avec PO, QA, DevOps et contribuer aux migrations legacy.</li></ul>
+<h3>4. Profil recherché</h3>
+<p>Master en Informatique ou domaine connexe. Expérience confirmée en Java Full Stack : Java 6/8/17, Spring Boot, Angular, TypeScript, Hibernate/JPA, Oracle/PostgreSQL/MySQL, Maven, Git, Jenkins, WildFly/JBoss. Atouts : microservices, Docker/Kubernetes, Keycloak/OAuth2.</p>
+<h3>5. Informations pratiques</h3>
+<ul><li>Lieu : Casablanca, Maroc (présentiel chez le client).</li><li>Début : 01/01/2027 (ASAP).</li><li>Durée initiale : 6 mois (extension possible).</li><li>Candidature : maroc@hiberus.com.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Envoyez votre CV directement à maroc@hiberus.com et non au profil personnel de l'auteur du partage. Détaillez vos projets Java/Spring/Angular, votre expérience SQL et les environnements de production critiques.</p>","<h3>1. وصف الإعلان</h3>
+<p>تبحث هيبرس المغرب عن مطور Java Full Stack ذي خبرة للعمل في مشروع لدى زبون بالدار البيضاء بالحضور المباشر. تمت إعادة نشر الفرصة بالنيابة عن هيبرس المغرب مع ضرورة إرسال الترشح حصراً إلى maroc@hiberus.com.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>مدة العقد الأولية 6 أشهر مع إمكانية التمديد لثلاثة أو ستة أشهر إضافية حسب الحاجة و الميزانية وتقدم المشروع. تاريخ البدء المرتقب هو 1 يناير 2027 في أقرب وقت ممكن داخل مقر الزبون.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>المهام الأساسية:</p>
+<ul><li>تصميم وتطوير وصيانة تطبيقات مؤسسية.</li><li>تنفيذ منطق الأعمال وواجهات REST وربط الأنظمة الخلفية.</li><li>تطوير مكونات Angular وتحسين استعلامات ونماذج قواعد البيانات.</li><li>تشخيص أعطاب الإنتاج ومراجعة الشيفرة وضمان معايير التطوير.</li><li>التعاون مع مدراء المنتجات والجودة وDevOps والمساهمة في تحديث الأنظمة القديمة.</li></ul>
+<h3>4. الملف المطلوب</h3>
+<p>دبلوم ماستر في المعلوميات أو مجال قريب. خبرة مثبتة في Java وSpring Boot وAngular وTypeScript وHibernate/JPA وقواعد البيانات Oracle/PostgreSQL/MySQL وأدوات Maven وGit وJenkins وWildFly/JBoss. معرفة الأمن السيبراني أو Docker/Kubernetes أو Keycloak ميزة إضافية.</p>
+<h3>5. معلومات عملية</h3>
+<ul><li>المكان: الدار البيضاء بالحضور المباشر لدى الزبون.</li><li>البداية: 01/01/2027.</li><li>المدة الأولية: 6 أشهر قابلة للتمديد.</li><li>الترشح: maroc@hiberus.com.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>أرسل سيرتك الذاتية مباشرة إلى maroc@hiberus.com ولا ترسلها إلى الحساب الشخصي لصاحب المنشور. أبرز مشاريعك في Java وSpring وAngular وخبرتك في قواعد البيانات وأنظمة الإنتاج الحرجة.</p>","Master's degree in Computer Science or related field. Proven experience as Java Full Stack Developer. Backend : Java 6/8/17, Spring Framework, Spring Boot, Java EE/J2EE, EJB, JSF, JSP. Frontend : Angular, JavaScript, TypeScript, HTML5, CSS. Bases : Hibernate/JPA, Oracle, PostgreSQL, MySQL. Outils : Maven, Git, Jenkins, CI/CD. Serveurs : WildFly, JBoss ou équivalent. Plus : cybersécurité, microservices, Docker, Kubernetes, OpenShift, Keycloak, OAuth2, OpenID Connect, migration legacy. Production critique.",دبلوم ماستر في علوم الحاسوب أو مجال ذي صلة. خبرة مثبتة في تطوير Java Full Stack. الخلفية: Java 6/8/17 وSpring وSpring Boot وJava EE وEJB وJSF وJSP. الواجهة: Angular وJavaScript وTypeScript وHTML5 وCSS. قواعد البيانات: Hibernate/JPA وOracle وPostgreSQL وMySQL. أدوات: Maven وGit وJenkins وCI/CD.,Envoyer directement votre CV à maroc@hiberus.com (pas de candidature sur le profil personnel du diffuseur).,إرسال السيرة الذاتية مباشرة إلى maroc@hiberus.com.,,csv-import,published,false,Emploi|Java|SpringBoot|Angular|FullStack|SQL|Oracle|Hiberus|Casablanca|Maroc
+,Stage PFE de UI/UX Designer – EBH Technologies,تدريب PFE في مجال تصميم الواجهات وتجربة المستخدم UI/UX,stage-pfe-ebh-technologies-ui-ux-designer,internship,EBH Technologies,إي بي إتش تكنولوجيز,,Non précisé,non-precise,Informatique & IT,informatique-it,none,stage,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>EBH Technologies propose une opportunité de stage PFE pour un profil de UI/UX Designer dans le cadre du développement de ses activités. Aucune date limite n'est indiquée.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>L'entreprise ouvre ses portes à de nouveaux talents souhaitant mettre leurs compétences en pratique et évoluer dans un environnement technologique stimulant, au sein de projets concrets.</p>
+<h3>3. Missions principales</h3>
+<p>L'annonce ne détaille pas les missions quotidiennes propres à ce poste. Elle indique que le stage PFE s'inscrit dans des projets concrets de l'entreprise, liés au domaine retenu, avec des objectifs d'apprentissage pratique. Les tâches précises, l'encadrement et les livrables attendus restent à confirmer auprès de l'entreprise avant tout engagement.</p>
+<h3>4. Profil recherché</h3>
+<p>La demande concerne des candidats motivés, curieux et impliqués, désireux d'apprendre, de relever de nouveaux défis et de contribuer à des projets concrets. Le sujet visé est UI/UX Designer. Les conditions de diplôme, de niveau d'études et les compétences techniques précises ne sont pas indiquées dans l'annonce originale. Mettez en avant vos réalisations de maquettes ou d'interfaces si vous en disposez.</p>
+<h3>5. Informations pratiques</h3>
+<ul><li>Organisme : EBH Technologies.</li><li>Sujet : UI/UX Designer – Stage PFE.</li><li>Lieu, durée et rémunération : non précisés.</li><li>Candidature : careers@ebh.ma.</li><li>Date limite : non précisée.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Envoyez votre CV à careers@ebh.ma en précisant clairement dans l'objet « Stage PFE de UI/UX Designer – EBH Technologies ». Présentez vos projets académiques ou personnels liés au domaine visé et démontrez votre motivation à apprendre.</p>","<h3>1. وصف الإعلان</h3>
+<p>تقترح شركة EBH Technologies فرصة تدريب نهاية الدراسة PFE لملف مصمم UI/UX في إطار توسيع أنشطتها. لم يُذكر آخر أجل للتقديم في الإعلان.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>تفتح الشركة أبوابها أمام كفاءات جديدة ترغب في تطبيق مهاراتها واكتساب تجربة داخل بيئة تقنية محفزة، مع المشاركة في مشاريع واقعية. ويتيح هذا الإطار للمترشح التعرف على أساليب العمل المهنية داخل شركة تقنية.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>لم يفصل الإعلان المهام اليومية الخاصة بهذا المنصب. يشير فقط إلى أن التدريب يتم داخل مشاريع ملموسة للشركة مرتبطة بالمجال المحدد، بهدف التعلّم والتطبيق العملي. يُنصح بالتأكد من المهام الدقيقة وطريقة التأطير والمخرجات المطلوبة لدى الشركة قبل البدء.</p>
+<h3>4. الملف المطلوب</h3>
+<p>تبحث الشركة عن مترشحين متحفزين وفضوليين وملتزمين، يرغبون في التعلّم وخوض تحديات جديدة والمساهمة في مشاريع ملموسة. الموضوع المعني هو مصمم UI/UX. لم يُذكر في الإعلان الأصلي مستوى الشهادة المطلوبة ولا المهارات التقنية التفصيلية المطلوبة. يمكنك إبراز أعمالك في تصميم الواجهات إن توفرت.</p>
+<h3>5. معلومات عملية</h3>
+<ul><li>المؤسسة: EBH Technologies.</li><li>الموضوع: مصمم UI/UX – تدريب PFE.</li><li>المكان والمدة والتعويض: غير محددة.</li><li>الترشح: careers@ebh.ma.</li><li>آخر أجل: غير محدد.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>أرسل سيرتك الذاتية إلى careers@ebh.ma مع تحديد عنوان التدريب في موضوع الرسالة. اعرض مشاريعك الدراسية أو الشخصية المرتبطة بالمجال واستعدتك للتعلّم والمساهمة. كما يمكنك الإشارة إلى توفّرك الزمني واستعدادك لبدء التدريب. تذكر أن التواصل المباشر مع الشركة هو الفرصة الأنسب لطلب تفاصيل العرض الكاملة.</p>","Profil motivé, curieux et impliqué, désireux d'apprendre, de relever de nouveaux défis et de contribuer à des projets concrets. Stage PFE. Conditions de diplôme, compétences techniques spécifiques, lieu, durée et date limite non précisés dans l'annonce.",ملف متحفز وفضولي وملتزم، يرغب في التعلّم وخوض تحديات جديدة والمساهمة في مشاريع ملموسة. تدريب نهاية الدراسة PFE. الشهادة والمهارات التقنية المحددة والمكان والمدة وآخر أجل غير محددة في الإعلان.,Envoyer votre CV à careers@ebh.ma en précisant le sujet du stage PFE (Mettez en avant vos réalisations de maquettes ou d'interfaces si vous en disposez.).,إرسال السيرة الذاتية إلى careers@ebh.ma مع تحديد موضوع التدريب المطلوب.,,csv-import,published,false,Stage|PFE|EBHTechnologies|informatique-it|Maroc
+,Stage PFE de Cybersecurity Analyst – EBH Technologies,تدريب PFE في مجال محلل الأمن السيبراني,stage-pfe-ebh-technologies-cybersecurity-analyst,internship,EBH Technologies,إي بي إتش تكنولوجيز,,Non précisé,non-precise,IT / Cybersécurité,it-cybersecurite,none,stage,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>EBH Technologies propose une opportunité de stage PFE pour un profil de Cybersecurity Analyst dans le cadre du développement de ses activités. Aucune date limite n'est indiquée.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>L'entreprise ouvre ses portes à de nouveaux talents souhaitant mettre leurs compétences en pratique et évoluer dans un environnement technologique stimulant, au sein de projets concrets.</p>
+<h3>3. Missions principales</h3>
+<p>L'annonce ne détaille pas les missions quotidiennes propres à ce poste. Elle indique que le stage PFE s'inscrit dans des projets concrets de l'entreprise, liés au domaine retenu, avec des objectifs d'apprentissage pratique. Les tâches précises, l'encadrement et les livrables attendus restent à confirmer auprès de l'entreprise avant tout engagement.</p>
+<h3>4. Profil recherché</h3>
+<p>La demande concerne des candidats motivés, curieux et impliqués, désireux d'apprendre, de relever de nouveaux défis et de contribuer à des projets concrets. Le sujet visé est Cybersecurity Analyst. Les conditions de diplôme, de niveau d'études et les compétences techniques précises ne sont pas indiquées dans l'annonce originale. Mettez en avant vos connaissances ou travaux en cybersécurité si vous en disposez.</p>
+<h3>5. Informations pratiques</h3>
+<ul><li>Organisme : EBH Technologies.</li><li>Sujet : Cybersecurity Analyst – Stage PFE.</li><li>Lieu, durée et rémunération : non précisés.</li><li>Candidature : careers@ebh.ma.</li><li>Date limite : non précisée.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Envoyez votre CV à careers@ebh.ma en précisant clairement dans l'objet « Stage PFE de Cybersecurity Analyst – EBH Technologies ». Présentez vos projets académiques ou personnels liés au domaine visé et démontrez votre motivation à apprendre.</p>","<h3>1. وصف الإعلان</h3>
+<p>تقترح شركة EBH Technologies فرصة تدريب نهاية الدراسة PFE لملف محلل الأمن السيبراني في إطار توسيع أنشطتها. لم يُذكر آخر أجل للتقديم في الإعلان.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>تفتح الشركة أبوابها أمام كفاءات جديدة ترغب في تطبيق مهاراتها واكتساب تجربة داخل بيئة تقنية محفزة، مع المشاركة في مشاريع واقعية. ويتيح هذا الإطار للمترشح التعرف على أساليب العمل المهنية داخل شركة تقنية.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>لم يفصل الإعلان المهام اليومية الخاصة بهذا المنصب. يشير فقط إلى أن التدريب يتم داخل مشاريع ملموسة للشركة مرتبطة بالمجال المحدد، بهدف التعلّم والتطبيق العملي. يُنصح بالتأكد من المهام الدقيقة وطريقة التأطير والمخرجات المطلوبة لدى الشركة قبل البدء.</p>
+<h3>4. الملف المطلوب</h3>
+<p>تبحث الشركة عن مترشحين متحفزين وفضوليين وملتزمين، يرغبون في التعلّم وخوض تحديات جديدة والمساهمة في مشاريع ملموسة. الموضوع المعني هو محلل الأمن السيبراني. لم يُذكر في الإعلان الأصلي مستوى الشهادة المطلوبة ولا المهارات التقنية التفصيلية المطلوبة. يمكنك إبراز معارفك ومشاريعك في الأمن السيبراني إن توفرت.</p>
+<h3>5. معلومات عملية</h3>
+<ul><li>المؤسسة: EBH Technologies.</li><li>الموضوع: محلل الأمن السيبراني – تدريب PFE.</li><li>المكان والمدة والتعويض: غير محددة.</li><li>الترشح: careers@ebh.ma.</li><li>آخر أجل: غير محدد.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>أرسل سيرتك الذاتية إلى careers@ebh.ma مع تحديد عنوان التدريب في موضوع الرسالة. اعرض مشاريعك الدراسية أو الشخصية المرتبطة بالمجال واستعدتك للتعلّم والمساهمة. كما يمكنك الإشارة إلى توفّرك الزمني واستعدادك لبدء التدريب. تذكر أن التواصل المباشر مع الشركة هو الفرصة الأنسب لطلب تفاصيل العرض الكاملة.</p>","Profil motivé, curieux et impliqué, désireux d'apprendre, de relever de nouveaux défis et de contribuer à des projets concrets. Stage PFE. Conditions de diplôme, compétences techniques spécifiques, lieu, durée et date limite non précisés dans l'annonce.",ملف متحفز وفضولي وملتزم، يرغب في التعلّم وخوض تحديات جديدة والمساهمة في مشاريع ملموسة. تدريب نهاية الدراسة PFE. الشهادة والمهارات التقنية المحددة والمكان والمدة وآخر أجل غير محددة في الإعلان.,Envoyer votre CV à careers@ebh.ma en précisant le sujet du stage PFE (Mettez en avant vos connaissances ou travaux en cybersécurité si vous en disposez.).,إرسال السيرة الذاتية إلى careers@ebh.ma مع تحديد موضوع التدريب المطلوب.,,csv-import,published,false,Stage|PFE|EBHTechnologies|it-cybersecurite|Maroc
+,Stage PFE de Digital Marketing Specialist – EBH Technologies,تدريب PFE في مجال التسويق الرقمي,stage-pfe-ebh-technologies-digital-marketing-specialist,internship,EBH Technologies,إي بي إتش تكنولوجيز,,Non précisé,non-precise,Marketing digital,marketing-digital,none,stage,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>EBH Technologies propose une opportunité de stage PFE pour un profil de Digital Marketing Specialist dans le cadre du développement de ses activités. Aucune date limite n'est indiquée.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>L'entreprise ouvre ses portes à de nouveaux talents souhaitant mettre leurs compétences en pratique et évoluer dans un environnement technologique stimulant, au sein de projets concrets.</p>
+<h3>3. Missions principales</h3>
+<p>L'annonce ne détaille pas les missions quotidiennes propres à ce poste. Elle indique que le stage PFE s'inscrit dans des projets concrets de l'entreprise, liés au domaine retenu, avec des objectifs d'apprentissage pratique. Les tâches précises, l'encadrement et les livrables attendus restent à confirmer auprès de l'entreprise avant tout engagement.</p>
+<h3>4. Profil recherché</h3>
+<p>La demande concerne des candidats motivés, curieux et impliqués, désireux d'apprendre, de relever de nouveaux défis et de contribuer à des projets concrets. Le sujet visé est Digital Marketing Specialist. Les conditions de diplôme, de niveau d'études et les compétences techniques précises ne sont pas indiquées dans l'annonce originale. Mettez en avant vos campagnes ou contenus digitaux si vous en disposez.</p>
+<h3>5. Informations pratiques</h3>
+<ul><li>Organisme : EBH Technologies.</li><li>Sujet : Digital Marketing Specialist – Stage PFE.</li><li>Lieu, durée et rémunération : non précisés.</li><li>Candidature : careers@ebh.ma.</li><li>Date limite : non précisée.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Envoyez votre CV à careers@ebh.ma en précisant clairement dans l'objet « Stage PFE de Digital Marketing Specialist – EBH Technologies ». Présentez vos projets académiques ou personnels liés au domaine visé et démontrez votre motivation à apprendre.</p>","<h3>1. وصف الإعلان</h3>
+<p>تقترح شركة EBH Technologies فرصة تدريب نهاية الدراسة PFE لملف أخصائي التسويق الرقمي في إطار توسيع أنشطتها. لم يُذكر آخر أجل للتقديم في الإعلان.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>تفتح الشركة أبوابها أمام كفاءات جديدة ترغب في تطبيق مهاراتها واكتساب تجربة داخل بيئة تقنية محفزة، مع المشاركة في مشاريع واقعية. ويتيح هذا الإطار للمترشح التعرف على أساليب العمل المهنية داخل شركة تقنية.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>لم يفصل الإعلان المهام اليومية الخاصة بهذا المنصب. يشير فقط إلى أن التدريب يتم داخل مشاريع ملموسة للشركة مرتبطة بالمجال المحدد، بهدف التعلّم والتطبيق العملي. يُنصح بالتأكد من المهام الدقيقة وطريقة التأطير والمخرجات المطلوبة لدى الشركة قبل البدء.</p>
+<h3>4. الملف المطلوب</h3>
+<p>تبحث الشركة عن مترشحين متحفزين وفضوليين وملتزمين، يرغبون في التعلّم وخوض تحديات جديدة والمساهمة في مشاريع ملموسة. الموضوع المعني هو أخصائي التسويق الرقمي. لم يُذكر في الإعلان الأصلي مستوى الشهادة المطلوبة ولا المهارات التقنية التفصيلية المطلوبة. يمكنك إبراز حملاتك أو محتواك الرقمي إن توفر.</p>
+<h3>5. معلومات عملية</h3>
+<ul><li>المؤسسة: EBH Technologies.</li><li>الموضوع: أخصائي التسويق الرقمي – تدريب PFE.</li><li>المكان والمدة والتعويض: غير محددة.</li><li>الترشح: careers@ebh.ma.</li><li>آخر أجل: غير محدد.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>أرسل سيرتك الذاتية إلى careers@ebh.ma مع تحديد عنوان التدريب في موضوع الرسالة. اعرض مشاريعك الدراسية أو الشخصية المرتبطة بالمجال واستعدتك للتعلّم والمساهمة. كما يمكنك الإشارة إلى توفّرك الزمني واستعدادك لبدء التدريب. تذكر أن التواصل المباشر مع الشركة هو الفرصة الأنسب لطلب تفاصيل العرض الكاملة.</p>","Profil motivé, curieux et impliqué, désireux d'apprendre, de relever de nouveaux défis et de contribuer à des projets concrets. Stage PFE. Conditions de diplôme, compétences techniques spécifiques, lieu, durée et date limite non précisés dans l'annonce.",ملف متحفز وفضولي وملتزم، يرغب في التعلّم وخوض تحديات جديدة والمساهمة في مشاريع ملموسة. تدريب نهاية الدراسة PFE. الشهادة والمهارات التقنية المحددة والمكان والمدة وآخر أجل غير محددة في الإعلان.,Envoyer votre CV à careers@ebh.ma en précisant le sujet du stage PFE (Mettez en avant vos campagnes ou contenus digitaux si vous en disposez.).,إرسال السيرة الذاتية إلى careers@ebh.ma مع تحديد موضوع التدريب المطلوب.,,csv-import,published,false,Stage|PFE|EBHTechnologies|marketing-digital|Maroc
+,"Stage PFE de IA, Marketing Digital ou Développement Commercial – SARY World",تدريب PFE في مجالات الذكاء الاصطناعي والتسويق الرقمي والتطوير التجاري – ساري وورلد,stage-pfe-2027-sary-world-ia-marketing-commercial,internship,SARY World,ساري وورلد,,Non précisé,non-precise,Informatique & IT,informatique-it,none,stage,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>SARY World recrute ses stagiaires PFE 2027 pour des finissants en études souhaitant découvrir l'innovation digitale. Trois domaines sont annoncés. Aucune date limite n'est précisée.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>L'entreprise propose de vivre une expérience concrète au cœur de l'innovation digitale. Les candidats peuvent rejoindre l'organisation dans l'un des trois domaines listés. Le lieu et la durée ne sont pas précisés.</p>
+<h3>3. Missions principales</h3>
+<p>L'annonce ne détaille ni les missions quotidiennes ni les livrables attendus. Elle liste les trois domaines d'accueil proposés :</p>
+<ul><li>Intelligence artificielle.</li><li>Marketing digital.</li><li>Développement commercial.</li></ul>
+<h3>4. Profil recherché</h3>
+<p>Profil recherché : être en fin d'études (stage PFE 2027) et s'orienter vers l'un des trois domaines annoncés. Les conditions précises de diplôme, d'expérience et de compétences techniques ne sont pas indiquées dans le texte source.</p>
+<h3>5. Informations pratiques</h3>
+<ul><li>Organisme : SARY World ; site web : www.saryworld.com.</li><li>Type : stage PFE 2027.</li><li>Domaines : IA, marketing digital, développement commercial.</li><li>Candidature : rh@saryworld.com.</li><li>Lieu et date limite : non précisés.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Envoyez votre CV à rh@saryworld.com en précisant le domaine PFE souhaité et votre formation. Montrez votre motivation pour un projet concret en fin d'études et demandez à l'entreprise les informations non précisées.</p>","<h3>1. وصف الإعلان</h3>
+<p>تبحث شركة ساري وورلد عن متدربين في إطار تدريب نهاية الدراسة PFE 2027 لطلبة السنوات الختامية الراغبين في تجربة الابتكار الرقمي. ذُكر ثلاثة مجالات للتدريب دون تحديد آخر أجل.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>تقترح الشركة خوض تجربة عملية في مجال الابتكار الرقمي ضمن أحد المجالات الثلاثة المعلنة. هذا النوع من التدريب موجه للطلبة المقبلين على إتمام مسارهم الجامعي ويرغبون في تحويل معارفهم النظرية إلى تجربة عملية. لم يُذكر مكان التدريب ولا مدته في النص المصدر.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>لم يفصل الإعلان المهام اليومية ولا المخرجات المطلوبة من المتدربين. المجالات الثلاثة المعلنة للاستقبال هي كما يلي، ولم ترد تفاصيل إضافية عن كل مجال على حدة:</p>
+<ul><li>الذكاء الاصطناعي.</li><li>التسويق الرقمي.</li><li>التطوير التجاري.</li></ul>
+<h3>4. الملف المطلوب</h3>
+<p>الملف المطلوب: أن يكون المترشح في نهاية الدراسة (تدريب PFE 2027) وأن يكون مهتماً بأحد المجالات المذكورة. لم تُحدد في الإعلان شروط الدبلوم أو الخبرة أو المهارات التقنية الدقيقة المطلوبة.</p>
+<h3>5. معلومات عملية</h3>
+<ul><li>المؤسسة: SARY World؛ الموقع الإلكتروني: www.saryworld.com.</li><li>النوع: تدريب PFE 2027.</li><li>المجالات: الذكاء الاصطناعي، التسويق الرقمي، التطوير التجاري.</li><li>الترشح: rh@saryworld.com.</li><li>المكان وآخر أجل: غير محددين.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>أرسل سيرتك الذاتية إلى rh@saryworld.com مع تحديد مجال التدريب المطلوب ومسارك الدراسي. أبرز دافعك للمشاركة في مشروع نهاية الدراسة واطلب من الشركة توضيح المعلومات غير المذكورة. من المفيد أيضاً كتابة بريد إلكتروني ورقم هاتف صحيحين في سيرتك الذاتية لتسهيل تواصل فريق الموارد البشرية معك. ويمكنك مراجعة الموقع الرسمي للشركة للتعرف على مجالات نشاطها قبل أي مقابلة محتملة.</p>","Être en fin d'études (PFE 2027). Intérêt pour l'un des domaines suivants : Intelligence artificielle, Marketing digital ou Développement commercial. Niveau d'études précis, compétences techniques, lieu et date limite non précisés dans l'annonce.",أن يكون المترشح في السنة الأخيرة من دراسته (PFE 2027). الاهتمام بأحد المجالات التالية: الذكاء الاصطناعي، أو التسويق الرقمي، أو التطوير التجاري. المستوى الدراسي والمهارات والمكان وآخر أجل غير محددة في الإعلان.,Envoyer votre CV à rh@saryworld.com en précisant le domaine choisi (site : www.saryworld.com).,إرسال السيرة الذاتية إلى rh@saryworld.com مع ذكر المجال المختار (الموقع: www.saryworld.com).,,csv-import,published,false,Stage|PFE|PFE2027|SARYWorld|IA|MarketingDigital|DeveloppementCommercial
+,Développeur(se) Full Stack Python/Django,مطور(ة) Full Stack Python/Django,developpeur-full-stack-python-django-capgemini-engineering,job,Capgemini Engineering,كابجيميني الهندسة,,Non précisé,non-precise,Informatique & IT,informatique-it,none,other,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>Une opportunité de Développeur(se) Full Stack Python/Django est proposée à un profil disposant d'une première expérience en développement web. L'annonce est diffusée pour réception de CV à recrutementcapgeminiengx@gmail.com, sans date limite précisée.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>Le poste s'ouvre à un développeur souhaitant relever de nouveaux défis techniques en développement web full stack et intégration de données. Le lieu de travail, le type de contrat et la rémunération ne sont pas mentionnés dans le texte source.</p>
+<h3>3. Missions principales</h3>
+<p>Vos missions :</p>
+<ul><li>Développement Full Stack avec Python/Django et JavaScript.</li><li>Intégration et automatisation des flux de données.</li><li>Optimisation des performances et des requêtes SQL.</li><li>Développement de tests unitaires et amélioration continue du code.</li><li>Participation aux projets de migration Cloud AWS/Docker.</li></ul>
+<h3>4. Profil recherché</h3>
+<p>Première expérience en Python/Django ; bonnes bases en JavaScript, HTML, CSS et SQL. Atouts : traitement de données Excel/XML, Docker, AWS, PostgreSQL. Qualités : esprit d'équipe, curiosité et adaptation.</p>
+<h3>5. Informations pratiques</h3>
+<ul><li>Poste : Développeur(se) Full Stack Python/Django.</li><li>Lieu et contrat : non précisés.</li><li>Candidature : recrutementcapgeminiengx@gmail.com.</li><li>Date limite : non précisée.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Envoyez votre CV à recrutementcapgeminiengx@gmail.com en détaillant vos réalisations Python/Django et JavaScript/SQL. Mentionnez vos projets d'intégration de données et, le cas échéant, vos expériences avec Docker, AWS et PostgreSQL.</p>","<h3>1. وصف الإعلان</h3>
+<p>تُعرض فرصة مطور(ة) Full Stack Python/Django لملف يملك تجربة أولى في تطوير الويب. الترشح يتم بإرسال السيرة الذاتية إلى recrutementcapgeminiengx@gmail.com دون آخر أجل محدد.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>يستهدف المنصب مطوراً يرغب في خوض تحديات تقنية جديدة في تطوير الويب المتكامل ودمج البيانات. تشمل البيئة التقنية للمنصب أدوات الويب الخلفية والأمامية إلى جانب إدارة قواعد البيانات وخدمات السحابة. لم يُذكر مكان العمل ولا نوع العقد ولا الأجر في النص المصدر.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>تتمحور المهام المعلنة حول التطوير وتحسين التطبيقات وتكامل البيانات، وهي مفصلة كالتالي:</p>
+<ul><li>تطوير Full Stack باستعمال Python/Django وJavaScript.</li><li>دمج وتؤتمتة تدفقات البيانات.</li><li>تحسين الأداء واستعلامات SQL.</li><li>تطوير الاختبارات الوحدية والتحسين المستمر للشيفرة.</li><li>المساهمة في مشاريع الترحيل إلى السحابة AWS/Docker.</li></ul>
+<h3>4. الملف المطلوب</h3>
+<p>تجربة أولى في Python/Django ومعرفة جيدة بـ JavaScript وHTML وCSS وSQL. مزايا إضافية: معالجة بيانات Excel/XML وDocker وAWS وPostgreSQL. الصفات المطلوبة: روح الفريق والفضول والتكيف.</p>
+<h3>5. معلومات عملية</h3>
+<ul><li>المنصب: مطور Full Stack Python/Django.</li><li>المكان والعقد: غير محددين.</li><li>الترشح: recrutementcapgeminiengx@gmail.com.</li><li>آخر أجل: غير محدد.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>أرسل سيرتك الذاتية إلى recrutementcapgeminiengx@gmail.com مع تفصيل مشاريعك في Python/Django وJavaScript وSQL. أشر إلى تجاربك في دمج البيانات وفي استعمال Docker أو AWS أو PostgreSQL إن توفرت. حرصاً على وضوح ملفك، رتب خبراتك من الأحدث إلى الأقدم واذكر الأدوات المستعملة في كل مشروع. ويمكنك إرفاق رابط لأعمالك أو مستودعاتك البرمجية إن كانت متاحة للاطلاع.</p>","Première expérience en développement Python/Django. Bonnes connaissances en JavaScript, HTML, CSS et SQL. Expérience en traitement et intégration de données (Excel/XML) appréciée. Docker, AWS et PostgreSQL un plus. Esprit d'équipe, curiosité et capacité d'adaptation.",تجربة أولى في تطوير Python/Django. معرفة جيدة بـ JavaScript وHTML وCSS وSQL. خبرة في معالجة ودمج البيانات (Excel/XML) مفضلة. معرفة Docker وAWS وPostgreSQL ميزة إضافية. روح الفريق والفضول وقابلية التكيف.,Envoyer votre CV à recrutementcapgeminiengx@gmail.com.,إرسال السيرة الذاتية إلى recrutementcapgeminiengx@gmail.com.,,csv-import,published,false,Emploi|Python|Django|JavaScript|SQL|Docker|AWS|PostgreSQL
+,Développeur Symfony / Vue.js,مطور Symfony / Vue.js,developpeur-symfony-vuejs-cdi-btechnologie-rabat,job,Btechnologie,بي تكنولوجي,,Rabat,rabat,Informatique & IT,informatique-it,none,cdi,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>Btechnologie, filiale de Bouygues Telecom et hub d'excellence technique basé à Rabat, propose une opportunité « Développeur Symfony / Vue.js » en CDI. Localisation : Rabat, Maroc.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>Cette offre s'adresse à un professionnel à la recherche d'un nouveau défi au sein d'un environnement technologique stimulant couvrant l'IT, la Data, l'IA et les télécommunications.</p>
+<h3>3. Missions principales</h3>
+<p>L'annonce regroupe cette opportunité dans le cadre des projets innovants de Btechnologie en IT, Data, IA et télécommunications. Elle ne précise pas les tâches détaillées propres à ce poste. Le descriptif exact du périmètre, de l'équipe et des objectifs est à demander à l'entreprise.</p>
+<ul><li>Participer aux activités liées au domaine annoncé : Développeur Symfony / Vue.js.</li><li>Contribuer aux projets innovants de l'entreprise dans l'écosystème technologique et télécom.</li></ul>
+<h3>4. Profil recherché</h3>
+<p>Le poste annoncé correspond à une offre en CDI (Développeur Symfony / Vue.js) chez Btechnologie à Rabat. Les niveaux de diplôme, d'années d'expérience et les compétences techniques précises ne sont pas indiqués dans le texte source.</p>
+<h3>5. Informations pratiques</h3>
+<ul><li>Organisme : Btechnologie (groupe Bouygues Telecom).</li><li>Intitulé : Développeur Symfony / Vue.js.</li><li>Contrat : CDI ; lieu : Rabat, Maroc.</li><li>Contact : MBAMOHAM@btechnologie.com ou message privé LinkedIn.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Précisez impérativement l'intitulé « Développeur Symfony / Vue.js » dans votre message ou objet d'e-mail à MBAMOHAM@btechnologie.com. Adaptez votre CV au domaine choisi et demandez les modalités précises du poste.</p>","<h3>1. وصف الإعلان</h3>
+<p>تعلن شركة Btechnologie، فرع Bouygues Telecom ومنصة التميز التقني بالرباط، عن فرصة « مطور Symfony / Vue.js » بعقد CDI. مكان العمل: الرباط، المغرب.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>تستهدف الفرصة مهنياً يبحث عن تحدٍ جديد داخل بيئة تقنية ديناميكية تغطي تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات. تؤكد الشركة على رغبتها في التواصل مع أصحاب الكفاءات الذين يرغبون في الانخراط في مشاريع متنوعة بالرباط.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>تندرج هذه الفرصة ضمن المشاريع المبتكرة لشركة Btechnologie في مجالات تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات. لم يفصل الإعلان المهام التفصيلية الخاصة بهذا المنصب، لذا يُنصح بطلب وصف دقيق لنطاق العمل والفريق والأهداف من المؤسسة.</p>
+<ul><li>المساهمة في الأنشطة المرتبطة بالمجال المعلن: مطور Symfony / Vue.js.</li><li>المشاركة في المشاريع المبتكرة للشركة في بيئة التكنولوجيا والاتصالات.</li></ul>
+<h3>4. الملف المطلوب</h3>
+<p>الفرصة المعلنة تخص عقد عمل دائم CDI لمنصب (مطور Symfony / Vue.js) لدى Btechnologie بالرباط. لم يُذكر في النص المصدر مستوى الشهادة أو سنوات الخبرة أو المهارات التقنية التفصيلية المطلوبة.</p>
+<h3>5. معلومات عملية</h3>
+<ul><li>المؤسسة: Btechnologie (مجموعة Bouygues Telecom).</li><li>العنوان: مطور Symfony / Vue.js.</li><li>العقد: عقد دائم CDI؛ المكان: الرباط.</li><li>التواصل: MBAMOHAM@btechnologie.com أو رسالة خاصة على LinkedIn.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>اذكر بدقة عنوان « Développeur Symfony / Vue.js » في رسالتك أو موضوع البريد المرسل إلى MBAMOHAM@btechnologie.com. لائم سيرتك الذاتية مع المجال المختار واطلب تفاصيل المنصب. وضع اسم المنصب بوضوح يساعد فرق الاستقطاب على توجيه ملفك مباشرة إلى المسؤولين المعنيين.</p>","Localisation : Rabat, Maroc. Contrat : CDI. Offre de Btechnologie (filiale de Bouygues Telecom). Domaines de l'entreprise : IT, Data, IA et télécommunications. Diplôme et compétences détaillées non précisés pour ce poste.",المكان: الرباط، المغرب. العقد: عقد دائم CDI. فرصة لدى Btechnologie (فرع Bouygues Telecom). مجالات الشركة: تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات.,"Envoyer votre CV par message privé sur LinkedIn en précisant « Développeur Symfony / Vue.js », ou par e-mail à MBAMOHAM@btechnologie.com.",إرسال السيرة الذاتية عبر رسالة خاصة على LinkedIn مع ذكر عنوان المنصب، أو عبر البريد الإلكتروني MBAMOHAM@btechnologie.com.,,csv-import,published,false,CDI|Btechnologie|BouyguesTelecom|Rabat|Maroc
+,Data Scientist confirmé – Btechnologie,عالم بيانات متمرس – Btechnologie,data-scientist-confirme-cdi-btechnologie-rabat,job,Btechnologie,بي تكنولوجي,,Rabat,rabat,Informatique & IT,informatique-it,none,cdi,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>Btechnologie, filiale de Bouygues Telecom et hub d'excellence technique basé à Rabat, propose une opportunité « Data Scientist confirmé – Btechnologie » en CDI. Localisation : Rabat, Maroc.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>Cette offre s'adresse à un professionnel à la recherche d'un nouveau défi au sein d'un environnement technologique stimulant couvrant l'IT, la Data, l'IA et les télécommunications.</p>
+<h3>3. Missions principales</h3>
+<p>L'annonce regroupe cette opportunité dans le cadre des projets innovants de Btechnologie en IT, Data, IA et télécommunications. Elle ne précise pas les tâches détaillées propres à ce poste. Le descriptif exact du périmètre, de l'équipe et des objectifs est à demander à l'entreprise.</p>
+<ul><li>Participer aux activités liées au domaine annoncé : Data Scientist confirmé.</li><li>Contribuer aux projets innovants de l'entreprise dans l'écosystème technologique et télécom.</li></ul>
+<h3>4. Profil recherché</h3>
+<p>Le poste annoncé correspond à une offre en CDI (Data Scientist confirmé) chez Btechnologie à Rabat. Les niveaux de diplôme, d'années d'expérience et les compétences techniques précises ne sont pas indiqués dans le texte source.</p>
+<h3>5. Informations pratiques</h3>
+<ul><li>Organisme : Btechnologie (groupe Bouygues Telecom).</li><li>Intitulé : Data Scientist confirmé – Btechnologie.</li><li>Contrat : CDI ; lieu : Rabat, Maroc.</li><li>Contact : MBAMOHAM@btechnologie.com ou message privé LinkedIn.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Précisez impérativement l'intitulé « Data Scientist confirmé – Btechnologie » dans votre message ou objet d'e-mail à MBAMOHAM@btechnologie.com. Adaptez votre CV au domaine choisi et demandez les modalités précises du poste.</p>","<h3>1. وصف الإعلان</h3>
+<p>تعلن شركة Btechnologie، فرع Bouygues Telecom ومنصة التميز التقني بالرباط، عن فرصة « عالم بيانات متمرس – Btechnologie » بعقد CDI. مكان العمل: الرباط، المغرب.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>تستهدف الفرصة مهنياً يبحث عن تحدٍ جديد داخل بيئة تقنية ديناميكية تغطي تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات. تؤكد الشركة على رغبتها في التواصل مع أصحاب الكفاءات الذين يرغبون في الانخراط في مشاريع متنوعة بالرباط.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>تندرج هذه الفرصة ضمن المشاريع المبتكرة لشركة Btechnologie في مجالات تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات. لم يفصل الإعلان المهام التفصيلية الخاصة بهذا المنصب، لذا يُنصح بطلب وصف دقيق لنطاق العمل والفريق والأهداف من المؤسسة.</p>
+<ul><li>المساهمة في الأنشطة المرتبطة بالمجال المعلن: عالم بيانات متمرس.</li><li>المشاركة في المشاريع المبتكرة للشركة في بيئة التكنولوجيا والاتصالات.</li></ul>
+<h3>4. الملف المطلوب</h3>
+<p>الفرصة المعلنة تخص عقد عمل دائم CDI لمنصب (عالم بيانات متمرس) لدى Btechnologie بالرباط. لم يُذكر في النص المصدر مستوى الشهادة أو سنوات الخبرة أو المهارات التقنية التفصيلية المطلوبة.</p>
+<h3>5. معلومات عملية</h3>
+<ul><li>المؤسسة: Btechnologie (مجموعة Bouygues Telecom).</li><li>العنوان: عالم بيانات متمرس – Btechnologie.</li><li>العقد: عقد دائم CDI؛ المكان: الرباط.</li><li>التواصل: MBAMOHAM@btechnologie.com أو رسالة خاصة على LinkedIn.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>اذكر بدقة عنوان « Data Scientist confirmé – Btechnologie » في رسالتك أو موضوع البريد المرسل إلى MBAMOHAM@btechnologie.com. لائم سيرتك الذاتية مع المجال المختار واطلب تفاصيل المنصب. وضع اسم المنصب بوضوح يساعد فرق الاستقطاب على توجيه ملفك مباشرة إلى المسؤولين المعنيين.</p>","Localisation : Rabat, Maroc. Contrat : CDI. Offre de Btechnologie (filiale de Bouygues Telecom). Domaines de l'entreprise : IT, Data, IA et télécommunications. Diplôme et compétences détaillées non précisés pour ce poste.",المكان: الرباط، المغرب. العقد: عقد دائم CDI. فرصة لدى Btechnologie (فرع Bouygues Telecom). مجالات الشركة: تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات.,"Envoyer votre CV par message privé sur LinkedIn en précisant « Data Scientist confirmé – Btechnologie », ou par e-mail à MBAMOHAM@btechnologie.com.",إرسال السيرة الذاتية عبر رسالة خاصة على LinkedIn مع ذكر عنوان المنصب، أو عبر البريد الإلكتروني MBAMOHAM@btechnologie.com.,,csv-import,published,false,CDI|Btechnologie|BouyguesTelecom|Rabat|Maroc
+,DBA Senior – Btechnologie,مسؤول قواعد بيانات أول DBA Senior,dba-senior-cdi-btechnologie-rabat,job,Btechnologie,بي تكنولوجي,,Rabat,rabat,Informatique & IT,informatique-it,none,cdi,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>Btechnologie, filiale de Bouygues Telecom et hub d'excellence technique basé à Rabat, propose une opportunité « DBA Senior – Btechnologie » en CDI. Localisation : Rabat, Maroc.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>Cette offre s'adresse à un professionnel à la recherche d'un nouveau défi au sein d'un environnement technologique stimulant couvrant l'IT, la Data, l'IA et les télécommunications.</p>
+<h3>3. Missions principales</h3>
+<p>L'annonce regroupe cette opportunité dans le cadre des projets innovants de Btechnologie en IT, Data, IA et télécommunications. Elle ne précise pas les tâches détaillées propres à ce poste. Le descriptif exact du périmètre, de l'équipe et des objectifs est à demander à l'entreprise.</p>
+<ul><li>Participer aux activités liées au domaine annoncé : DBA Senior.</li><li>Contribuer aux projets innovants de l'entreprise dans l'écosystème technologique et télécom.</li></ul>
+<h3>4. Profil recherché</h3>
+<p>Le poste annoncé correspond à une offre en CDI (DBA Senior) chez Btechnologie à Rabat. Les niveaux de diplôme, d'années d'expérience et les compétences techniques précises ne sont pas indiqués dans le texte source.</p>
+<h3>5. Informations pratiques</h3>
+<ul><li>Organisme : Btechnologie (groupe Bouygues Telecom).</li><li>Intitulé : DBA Senior – Btechnologie.</li><li>Contrat : CDI ; lieu : Rabat, Maroc.</li><li>Contact : MBAMOHAM@btechnologie.com ou message privé LinkedIn.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Précisez impérativement l'intitulé « DBA Senior – Btechnologie » dans votre message ou objet d'e-mail à MBAMOHAM@btechnologie.com. Adaptez votre CV au domaine choisi et demandez les modalités précises du poste.</p>","<h3>1. وصف الإعلان</h3>
+<p>تعلن شركة Btechnologie، فرع Bouygues Telecom ومنصة التميز التقني بالرباط، عن فرصة « مسؤول قواعد بيانات أول DBA Senior » بعقد CDI. مكان العمل: الرباط، المغرب.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>تستهدف الفرصة مهنياً يبحث عن تحدٍ جديد داخل بيئة تقنية ديناميكية تغطي تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات. تؤكد الشركة على رغبتها في التواصل مع أصحاب الكفاءات الذين يرغبون في الانخراط في مشاريع متنوعة بالرباط.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>تندرج هذه الفرصة ضمن المشاريع المبتكرة لشركة Btechnologie في مجالات تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات. لم يفصل الإعلان المهام التفصيلية الخاصة بهذا المنصب، لذا يُنصح بطلب وصف دقيق لنطاق العمل والفريق والأهداف من المؤسسة.</p>
+<ul><li>المساهمة في الأنشطة المرتبطة بالمجال المعلن: مسؤول قواعد بيانات أول.</li><li>المشاركة في المشاريع المبتكرة للشركة في بيئة التكنولوجيا والاتصالات.</li></ul>
+<h3>4. الملف المطلوب</h3>
+<p>الفرصة المعلنة تخص عقد عمل دائم CDI لمنصب (مسؤول قواعد بيانات أول) لدى Btechnologie بالرباط. لم يُذكر في النص المصدر مستوى الشهادة أو سنوات الخبرة أو المهارات التقنية التفصيلية المطلوبة.</p>
+<h3>5. معلومات عملية</h3>
+<ul><li>المؤسسة: Btechnologie (مجموعة Bouygues Telecom).</li><li>العنوان: مسؤول قواعد بيانات أول DBA Senior.</li><li>العقد: عقد دائم CDI؛ المكان: الرباط.</li><li>التواصل: MBAMOHAM@btechnologie.com أو رسالة خاصة على LinkedIn.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>اذكر بدقة عنوان « DBA Senior – Btechnologie » في رسالتك أو موضوع البريد المرسل إلى MBAMOHAM@btechnologie.com. لائم سيرتك الذاتية مع المجال المختار واطلب تفاصيل المنصب. وضع اسم المنصب بوضوح يساعد فرق الاستقطاب على توجيه ملفك مباشرة إلى المسؤولين المعنيين.</p>","Localisation : Rabat, Maroc. Contrat : CDI. Offre de Btechnologie (filiale de Bouygues Telecom). Domaines de l'entreprise : IT, Data, IA et télécommunications. Diplôme et compétences détaillées non précisés pour ce poste.",المكان: الرباط، المغرب. العقد: عقد دائم CDI. فرصة لدى Btechnologie (فرع Bouygues Telecom). مجالات الشركة: تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات.,"Envoyer votre CV par message privé sur LinkedIn en précisant « DBA Senior – Btechnologie », ou par e-mail à MBAMOHAM@btechnologie.com.",إرسال السيرة الذاتية عبر رسالة خاصة على LinkedIn مع ذكر عنوان المنصب، أو عبر البريد الإلكتروني MBAMOHAM@btechnologie.com.,,csv-import,published,false,CDI|Btechnologie|BouyguesTelecom|Rabat|Maroc
+,Stage PFE de Pilotage des incidents Radio – Btechnologie,تدريب PFE في مجال تدبير حوادث الراديو,pfe-pilotage-incidents-radio-btechnologie-rabat,internship,Btechnologie,بي تكنولوجي,,Rabat,rabat,Télécoms & Réseaux,telecoms-reseaux,none,stage,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>Btechnologie, filiale de Bouygues Telecom et hub d'excellence technique basé à Rabat, propose une opportunité « Stage PFE de Pilotage des incidents Radio – Btechnologie » en stage PFE. Localisation : Rabat, Maroc.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>Cette offre s'adresse à un étudiant souhaitant concrétiser son projet de fin d'études au sein d'un environnement technologique stimulant couvrant l'IT, la Data, l'IA et les télécommunications.</p>
+<h3>3. Missions principales</h3>
+<p>L'annonce regroupe cette opportunité dans le cadre des projets innovants de Btechnologie en IT, Data, IA et télécommunications. Elle ne précise pas les tâches détaillées propres à ce poste. Le descriptif exact du périmètre, de l'équipe et des objectifs est à demander à l'entreprise.</p>
+<ul><li>Réaliser un Projet de Fin d'Études portant sur le sujet annoncé : Pilotage des incidents Radio.</li><li>S'investir dans un environnement technologique orienté IT, Data, IA et télécommunications.</li></ul>
+<h3>4. Profil recherché</h3>
+<p>Stage de fin d'études (PFE) destiné aux étudiants souhaitant concrétiser leur projet de fin d'études. Niveau d'études précis, prérequis techniques et durée du stage non mentionnés dans l'annonce originale.</p>
+<h3>5. Informations pratiques</h3>
+<ul><li>Organisme : Btechnologie (groupe Bouygues Telecom).</li><li>Intitulé : Stage PFE de Pilotage des incidents Radio – Btechnologie.</li><li>Contrat : Stage PFE ; lieu : Rabat, Maroc.</li><li>Contact : MBAMOHAM@btechnologie.com ou message privé LinkedIn.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Précisez impérativement l'intitulé « Stage PFE de Pilotage des incidents Radio – Btechnologie » dans votre message ou objet d'e-mail à MBAMOHAM@btechnologie.com. Adaptez votre CV au domaine choisi et demandez les modalités précises du poste.</p>","<h3>1. وصف الإعلان</h3>
+<p>تعلن شركة Btechnologie، فرع Bouygues Telecom ومنصة التميز التقني بالرباط، عن فرصة « تدريب PFE في مجال تدبير حوادث الراديو » بعقد تدريب PFE. مكان العمل: الرباط، المغرب.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>تستهدف الفرصة طالباً يرغب في إنجاز مشروع نهاية الدراسة داخل بيئة تقنية ديناميكية تغطي تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات. تؤكد الشركة على رغبتها في التواصل مع أصحاب الكفاءات الذين يرغبون في الانخراط في مشاريع متنوعة بالرباط.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>تندرج هذه الفرصة ضمن المشاريع المبتكرة لشركة Btechnologie في مجالات تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات. لم يفصل الإعلان المهام التفصيلية الخاصة بهذا المنصب، لذا يُنصح بطلب وصف دقيق لنطاق العمل والفريق والأهداف من المؤسسة.</p>
+<ul><li>إنجاز مشروع نهاية الدراسة حول الموضوع المعلن: تدبير حوادث الراديو.</li><li>الاندماج في بيئة تقنية موجهة لتكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات.</li></ul>
+<h3>4. الملف المطلوب</h3>
+<p>تدريب نهاية الدراسة PFE موجه للطلبة الراغبين في إنجاز مشروع نهاية الدراسة. لم يُذكر في الإعلان الأصلي المستوى الدراسي الدقيق ولا الشروط التقنية المسبقة ولا مدة التدريب.</p>
+<h3>5. معلومات عملية</h3>
+<ul><li>المؤسسة: Btechnologie (مجموعة Bouygues Telecom).</li><li>العنوان: تدريب PFE في مجال تدبير حوادث الراديو.</li><li>العقد: تدريب PFE؛ المكان: الرباط.</li><li>التواصل: MBAMOHAM@btechnologie.com أو رسالة خاصة على LinkedIn.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>اذكر بدقة عنوان « Stage PFE de Pilotage des incidents Radio – Btechnologie » في رسالتك أو موضوع البريد المرسل إلى MBAMOHAM@btechnologie.com. لائم سيرتك الذاتية مع المجال المختار واطلب تفاصيل المنصب. وضع اسم المنصب بوضوح يساعد فرق الاستقطاب على توجيه ملفك مباشرة إلى المسؤولين المعنيين.</p>","Localisation : Rabat, Maroc. Contrat : Stage PFE. Offre de Btechnologie (filiale de Bouygues Telecom). Domaines de l'entreprise : IT, Data, IA et télécommunications. Diplôme et compétences détaillées non précisés pour ce poste.",المكان: الرباط، المغرب. العقد: تدريب PFE. فرصة لدى Btechnologie (فرع Bouygues Telecom). مجالات الشركة: تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات.,"Envoyer votre CV par message privé sur LinkedIn en précisant « Stage PFE de Pilotage des incidents Radio – Btechnologie », ou par e-mail à MBAMOHAM@btechnologie.com.",إرسال السيرة الذاتية عبر رسالة خاصة على LinkedIn مع ذكر عنوان المنصب، أو عبر البريد الإلكتروني MBAMOHAM@btechnologie.com.,,csv-import,published,false,StagePFE|Btechnologie|BouyguesTelecom|Rabat|Maroc
+,Stage PFE de Développement en Intelligence Artificielle – Btechnologie,تدريب PFE في مجال تطوير الذكاء الاصطناعي,pfe-developpement-ia-btechnologie-rabat,internship,Btechnologie,بي تكنولوجي,,Rabat,rabat,Informatique & IT,informatique-it,none,stage,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>Btechnologie, filiale de Bouygues Telecom et hub d'excellence technique basé à Rabat, propose une opportunité « Stage PFE de Développement en Intelligence Artificielle – Btechnologie » en stage PFE. Localisation : Rabat, Maroc.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>Cette offre s'adresse à un étudiant souhaitant concrétiser son projet de fin d'études au sein d'un environnement technologique stimulant couvrant l'IT, la Data, l'IA et les télécommunications.</p>
+<h3>3. Missions principales</h3>
+<p>L'annonce regroupe cette opportunité dans le cadre des projets innovants de Btechnologie en IT, Data, IA et télécommunications. Elle ne précise pas les tâches détaillées propres à ce poste. Le descriptif exact du périmètre, de l'équipe et des objectifs est à demander à l'entreprise.</p>
+<ul><li>Réaliser un Projet de Fin d'Études portant sur le sujet annoncé : Développement en Intelligence Artificielle (IA).</li><li>S'investir dans un environnement technologique orienté IT, Data, IA et télécommunications.</li></ul>
+<h3>4. Profil recherché</h3>
+<p>Stage de fin d'études (PFE) destiné aux étudiants souhaitant concrétiser leur projet de fin d'études. Niveau d'études précis, prérequis techniques et durée du stage non mentionnés dans l'annonce originale.</p>
+<h3>5. Informations pratiques</h3>
+<ul><li>Organisme : Btechnologie (groupe Bouygues Telecom).</li><li>Intitulé : Stage PFE de Développement en Intelligence Artificielle – Btechnologie.</li><li>Contrat : Stage PFE ; lieu : Rabat, Maroc.</li><li>Contact : MBAMOHAM@btechnologie.com ou message privé LinkedIn.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Précisez impérativement l'intitulé « Stage PFE de Développement en Intelligence Artificielle – Btechnologie » dans votre message ou objet d'e-mail à MBAMOHAM@btechnologie.com. Adaptez votre CV au domaine choisi et demandez les modalités précises du poste.</p>","<h3>1. وصف الإعلان</h3>
+<p>تعلن شركة Btechnologie، فرع Bouygues Telecom ومنصة التميز التقني بالرباط، عن فرصة « تدريب PFE في مجال تطوير الذكاء الاصطناعي » بعقد تدريب PFE. مكان العمل: الرباط، المغرب.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>تستهدف الفرصة طالباً يرغب في إنجاز مشروع نهاية الدراسة داخل بيئة تقنية ديناميكية تغطي تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات. تؤكد الشركة على رغبتها في التواصل مع أصحاب الكفاءات الذين يرغبون في الانخراط في مشاريع متنوعة بالرباط.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>تندرج هذه الفرصة ضمن المشاريع المبتكرة لشركة Btechnologie في مجالات تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات. لم يفصل الإعلان المهام التفصيلية الخاصة بهذا المنصب، لذا يُنصح بطلب وصف دقيق لنطاق العمل والفريق والأهداف من المؤسسة.</p>
+<ul><li>إنجاز مشروع نهاية الدراسة حول الموضوع المعلن: تطوير الذكاء الاصطناعي.</li><li>الاندماج في بيئة تقنية موجهة لتكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات.</li></ul>
+<h3>4. الملف المطلوب</h3>
+<p>تدريب نهاية الدراسة PFE موجه للطلبة الراغبين في إنجاز مشروع نهاية الدراسة. لم يُذكر في الإعلان الأصلي المستوى الدراسي الدقيق ولا الشروط التقنية المسبقة ولا مدة التدريب.</p>
+<h3>5. معلومات عملية</h3>
+<ul><li>المؤسسة: Btechnologie (مجموعة Bouygues Telecom).</li><li>العنوان: تدريب PFE في مجال تطوير الذكاء الاصطناعي.</li><li>العقد: تدريب PFE؛ المكان: الرباط.</li><li>التواصل: MBAMOHAM@btechnologie.com أو رسالة خاصة على LinkedIn.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>اذكر بدقة عنوان « Stage PFE de Développement en Intelligence Artificielle – Btechnologie » في رسالتك أو موضوع البريد المرسل إلى MBAMOHAM@btechnologie.com. لائم سيرتك الذاتية مع المجال المختار واطلب تفاصيل المنصب. وضع اسم المنصب بوضوح يساعد فرق الاستقطاب على توجيه ملفك مباشرة إلى المسؤولين المعنيين.</p>","Localisation : Rabat, Maroc. Contrat : Stage PFE. Offre de Btechnologie (filiale de Bouygues Telecom). Domaines de l'entreprise : IT, Data, IA et télécommunications. Diplôme et compétences détaillées non précisés pour ce poste.",المكان: الرباط، المغرب. العقد: تدريب PFE. فرصة لدى Btechnologie (فرع Bouygues Telecom). مجالات الشركة: تكنولوجيا المعلومات والبيانات والذكاء الاصطناعي والاتصالات.,"Envoyer votre CV par message privé sur LinkedIn en précisant « Stage PFE de Développement en Intelligence Artificielle – Btechnologie », ou par e-mail à MBAMOHAM@btechnologie.com.",إرسال السيرة الذاتية عبر رسالة خاصة على LinkedIn مع ذكر عنوان المنصب، أو عبر البريد الإلكتروني MBAMOHAM@btechnologie.com.,,csv-import,published,false,StagePFE|Btechnologie|BouyguesTelecom|Rabat|Maroc
+,Chargé(e) d'études FTTx confirmé(e) – PROMAN Maroc,مسؤول(ة) دراسات FTTx متمرس(ة) – برومان المغرب,charge-etudes-fttx-confirme-proman-maroc-casablanca,job,PROMAN Maroc,برومان المغرب,,Casablanca,casablanca,Télécommunications / Fibre optique,telecommunications-fibre-optique,bac3,cdi,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>PROMAN Maroc recrute un(e) Chargé(e) d'études FTTx confirmé(e) en CDI à Sidi Maârouf, Casablanca. L'annonce précise un poste confirmé dans les études techniques de fibre optique, sans mentionner de date limite.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>Ce contrat à durée indéterminée est basé à Sidi Maârouf, dans la zone de Casablanca. Il vise un profil expérimenté capable de conduire des études FTTA / FTTO / FTTH et de produire des dossiers et livrables techniques conformes aux exigences du projet.</p>
+<h3>3. Missions principales</h3>
+<p>Missions principales :</p>
+<ul><li>Réaliser les études techniques FTTA / FTTO / FTTH.</li><li>Élaborer et mettre à jour plans et dossiers techniques ; concevoir les solutions fibre.</li><li>Réaliser les études d'exécution et préparer les livrables techniques.</li><li>Assurer le suivi, la coordination avec les intervenants et la conformité des études.</li></ul>
+<h3>4. Profil recherché</h3>
+<p>Très bon français (écrit et oral) ; Bac+3 à Bac+5 en Télécommunications, Réseaux ou Génie électrique ; expérience confirmée FTTA/FTTH/FTTO indispensable ; maîtrise de QGIS, AutoCAD, Google Earth.</p>
+<h3>5. Informations pratiques</h3>
+<ul><li>Organisme : PROMAN Maroc ; contrat : CDI.</li><li>Lieu : Sidi Maârouf, Casablanca.</li><li>Niveau : Bac+3 à Bac+5.</li><li>Candidature : o.bennis@proman.ma.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Envoyez votre CV à o.bennis@proman.ma en détaillant vos études FTTA, FTTH et FTTO déjà réalisées. Mentionnez explicitement votre niveau de français et votre maîtrise de QGIS, AutoCAD ou Google Earth.</p>","<h3>1. وصف الإعلان</h3>
+<p>تعلن برومان المغرب عن توظيف مسؤول(ة) دراسات FTTx متمرس(ة) بعقد دائم CDI في سيدي معروف بالدار البيضاء. الإعلان يشترط خبرة مؤكدة في الدراسات التقنية للألياف البصرية دون تحديد آخر أجل.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>المنصب بعقد غير محدد المدة في سيدي معروف بمنطقة الدار البيضاء، ويستهدف ملفاً ذا خبرة قادراً على إنجاز دراسات FTTA وFTTO وFTTH وإعداد الملفات والمخرجات التقنية وفق متطلبات المشروع. يشترط الإعلان توفر خبرة عملية سابقة في هذا المجال الدقيق لضمان الجاهزية لمتابعة الدراسات منذ البداية.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>المهام الرئيسية:</p>
+<ul><li>إنجاز الدراسات التقنية FTTA وFTTO وFTTH.</li><li>إعداد وتحديث المخططات والملفات التقنية والمشاركة في تصميم حلول الألياف البصرية.</li><li>إنجاز دراسات التنفيذ وإعداد المخرجات التقنية.</li><li>المتابعة والتنسيق مع المتدخلين والتحقق من مطابقة الدراسات لمتطلبات المشروع.</li></ul>
+<h3>4. الملف المطلوب</h3>
+<p>مستوى عالٍ جداً في الفرنسية كتابة وشفاهة؛ باك+3 إلى باك+5 في الاتصالات أو الشبكات أو الهندسة الكهربائية؛ خبرة مؤكدة ولا يمكن الاستغناء عنها في FTTA/FTTH/FTTO؛ إتقان QGIS وAutoCAD وGoogle Earth.</p>
+<h3>5. معلومات عملية</h3>
+<ul><li>المؤسسة: برومان المغرب؛ العقد: CDI.</li><li>المكان: سيدي معروف، الدار البيضاء.</li><li>المستوى: باك+3 إلى باك+5.</li><li>الترشح: o.bennis@proman.ma.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>أرسل سيرتك الذاتية إلى o.bennis@proman.ma مع تفصيل دراسات FTTA وFTTH وFTTO التي أنجزتها. أشر بوضوح إلى مستواك في الفرنسية وإتقانك لبرامج QGIS أو AutoCAD أو Google Earth. كما يُفضل كتابة رسالة قصيرة توضح المشاريع المماثلة التي شاركت فيها والأدوات التقنية التي تتقنها.</p>","Très bon niveau en français, à l'écrit comme à l'oral. Bac+3 à Bac+5 en Télécommunications, Réseaux, Génie électrique ou domaine similaire. Expérience confirmée dans les études FTTA / FTTH / FTTO indispensable. Bonne maîtrise des outils de conception et de cartographie. Maîtrise de QGIS, AutoCAD, Google Earth ou équivalents. Esprit d'analyse, rigueur et travail en équipe. Contrat CDI à Sidi Maârouf, Casablanca.",مستوى ممتاز في اللغة الفرنسية كتابة وشفاهة. باك+3 إلى باك+5 في الاتصالات أو الشبكات أو الهندسة الكهربائية أو مجال قريب. خبرة متمرسة في دراسات FTTA / FTTH / FTTO ضرورية. إتقان أدوات التصميم ورسم الخرائط مثل QGIS وAutoCAD وGoogle Earth.,Envoyer votre CV à o.bennis@proman.ma.,إرسال السيرة الذاتية إلى o.bennis@proman.ma.,,csv-import,published,false,Emploi|CDI|PROMAN|FTTx|FTTH|FTTO|FTTA|QGIS|AutoCAD|Telecommunications|Casablanca
+,Cybersecurity Engineer – CyberPulse Technology,مهندس الأمن السيبراني – سايبر بالس تكنولوجي,cybersecurity-engineer-cyberpulse-technology-junior,job,CyberPulse Technology,سايبر بالس تكنولوجي,,Non précisé,non-precise,IT / Cybersécurité,it-cybersecurite,bac3,other,1,,,,"<h3>1. Description de l'annonce</h3>
+<p>CyberPulse Technology annonce un recrutement pour renforcer son équipe technique avec un Cybersecurity Engineer motivé. L'expérience demandée est de 0 à 2 ans et les jeunes diplômés sont acceptés. Date limite non précisée.</p>
+<h3>2. Présentation de l'opportunité</h3>
+<p>Cette opportunité s'adresse à un profil junior ou à un jeune diplômé souhaitant développer sa carrière et ses compétences techniques en cybersécurité. Le lieu de travail, le type de contrat et la rémunération ne sont pas précisés.</p>
+<h3>3. Missions principales</h3>
+<p>Les missions quotidiennes détaillées ne sont pas énumérées dans l'annonce. L'offre s'inscrit dans le renforcement de l'équipe technique de CyberPulse Technology autour de l'ingénierie cybersécurité, avec une attente de passion pour la sécurité et d'apprentissage continu des outils techniques.</p>
+<h3>4. Profil recherché</h3>
+<ul><li>Bachelor's degree en cybersécurité ; 0 à 2 ans d'expérience (jeunes diplômés bienvenus).</li><li>Bases en réseau : TCP/IP, DNS, routage et commutation.</li><li>Compréhension des fondamentaux de cybersécurité, menaces et vulnérabilités.</li><li>SIEM, EDR, pare-feu ou outils de sécurité appréciés ; bonnes capacités analytiques.</li></ul>
+<h3>5. Informations pratiques</h3>
+<ul><li>Organisme : CyberPulse Technology ; poste : Cybersecurity Engineer.</li><li>Expérience : 0–2 ans (fresh graduates acceptés).</li><li>Lieu et contrat : non précisés.</li><li>Candidature : info@cpt-jo.com.</li></ul>
+<h3>6. Conseils aux candidats</h3>
+<p>Envoyez votre CV à info@cpt-jo.com en mettant en avant votre diplôme en cybersécurité et vos bases en TCP/IP et DNS. Mentionnez toute pratique de SIEM, EDR ou pare-feu et votre motivation à progresser techniquement.</p>","<h3>1. وصف الإعلان</h3>
+<p>تعلن CyberPulse Technology عن حاجتها لتعزيز فريقها التقني بمهندس أمن سيبراني متحفز. الخبرة المطلوبة من 0 إلى سنتين مع الترحيب بالخريجين الجدد. لم يُذكر آخر أجل للتقديم.</p>
+<h3>2. تقديم الفرصة</h3>
+<p>تستهدف هذه الفرصة ملفاً مبتدئاً أو خريجاً جديداً يرغب في تطوير مساره المهني ومهاراته التقنية في الأمن السيبراني. لم يُذكر مكان العمل ولا نوع العقد ولا الأجر في النص المصدر.</p>
+<h3>3. المهام الرئيسية</h3>
+<p>لم تُعدد الإعلان المهام اليومية بالتفصيل. يندرج المنصب ضمن تعزيز الفريق التقني لشركة CyberPulse Technology في مجال هندسة الأمن السيبراني، مع توقع شغف بمجال الحماية ورغبة في تعلّم الأدوات التقنية باستمرار. ويتوقع الإعلان من المرشح القدرة على التحليل وحل المشكلات إلى جانب الاستعداد لتعلم تقنيات جديدة.</p>
+<h3>4. الملف المطلوب</h3>
+<ul><li>دبلوم البكالوريوس في الأمن السيبراني؛ خبرة من 0 إلى سنتين مع قبول الخريجين الجدد.</li><li>أساسيات الشبكات: TCP/IP وDNS والتوجيه والتبديل.</li><li>فهم مبادئ الأمن السيبراني والتهديدات والثغرات.</li><li>الإلمام بـ SIEM أو EDR أو الجدران النارية ميزة إضافية، مع مهارات تحليلية قوية.</li></ul>
+<h3>5. معلومات عملية</h3>
+<ul><li>المؤسسة: CyberPulse Technology؛ المنصب: مهندس الأمن السيبراني.</li><li>الخبرة: 0 إلى سنتين (الخريجون الجدد مرحب بهم).</li><li>المكان والعقد: غير محددين.</li><li>الترشح: info@cpt-jo.com.</li></ul>
+<h3>6. نصائح للمترشحين</h3>
+<p>أرسل سيرتك الذاتية إلى info@cpt-jo.com مع إبراز دبلومك في الأمن السيبراني ومعارفك في TCP/IP وDNS. أشر إلى أي تجربة في أدوات SIEM أو EDR أو الجدران النارية وإلى رغبتك في تطوير مهاراتك. تأكد من كتابة بياناتك الشخصية ومعلومات التواصل بشكل واضح في أعلى الصفحة الأولى من سيرتك الذاتية.</p>","Experience: 0–2 years | Fresh Graduates welcome. Bachelor's degree in Cybersecurity. Basic knowledge of networking (TCP/IP, DNS, Routing & Switching). Understanding of cybersecurity fundamentals, threats and vulnerabilities. SIEM, EDR, Firewalls or security tools a plus. Analytical and problem-solving skills.",الخبرة: من 0 إلى سنتين، والخريجون الجدد مرحب بهم. دبلوم البكالوريوس في الأمن السيبراني. معرفة أساسية بالشبكات (TCP/IP وDNS والتوجيه والتبديل). فهم أساسيات الأمن السيبراني والتهديدات والثغرات. الإلمام بـ SIEM أو EDR أو الجدران النارية ميزة إضافية.,Apply via email to info@cpt-jo.com.,التقديم عبر البريد الإلكتروني info@cpt-jo.com.,,csv-import,published,false,Emploi|Cybersecurite|CybersecurityEngineer|Junior|FreshGraduates|SIEM|EDR|Firewall

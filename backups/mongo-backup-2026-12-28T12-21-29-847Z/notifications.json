@@ -1,0 +1,30 @@
+[
+  {
+    "_id": "6b2c65d3e32094bb09bc01c9",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "type": "payment_approved",
+    "title": "Recharge approuvée",
+    "message": "Votre recharge de 90.00 MAD a été confirmée.",
+    "data": {
+      "paymentRequestId": "6b2c65b0e32094bb09bc01b4",
+      "amountCents": 9000
+    },
+    "createdAt": "2026-12-24T00:22:43.795Z",
+    "updatedAt": "2026-12-24T15:51:34.099Z",
+    "__v": 0,
+    "readAt": "2026-12-24T15:51:34.098Z"
+  },
+  {
+    "_id": "6b31ab8c4148800146cf9976",
+    "user": "6b3144de3c4b77745d20a73b",
+    "type": "payment_rejected",
+    "title": "Recharge refusée",
+    "message": "Votre demande de recharge a été refusée.",
+    "data": {
+      "paymentRequestId": "6b3146d73c4b77745d20a951"
+    },
+    "createdAt": "2026-12-28T00:21:32.430Z",
+    "updatedAt": "2026-12-28T00:21:32.430Z",
+    "__v": 0
+  }
+]

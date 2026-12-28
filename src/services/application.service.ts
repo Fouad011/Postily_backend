@@ -88,15 +88,15 @@ export async function ignorePreparedApplication(userId: string, applicationId: s
 
 export async function restoreIgnoredApplication(userId: string, applicationId: string) {
   const app = await JobApplication.findOneAndUpdate(
-    { _id: applicationId, user: userId, status: 'IGNORED' },
-    { $set: { status: 'PREPARED', cancelReason: '' } },
+    { _id: applicationId, user: userId, status: { $in: ['IGNORED', 'FAILED'] } },
+    { $set: { status: 'PREPARED', cancelReason: '', failureReason: '' } },
     { new: true }
   );
   if (!app) {
     const existing = await JobApplication.findOne({ _id: applicationId, user: userId }).lean();
     if (!existing) throw new AppError('Application not found', 404);
     if (existing.status === 'PREPARED') return existing;
-    throw new AppError('Only ignored applications can be restored', 409);
+    throw new AppError('Only ignored or failed applications can be restored', 409);
   }
   return app;
 }

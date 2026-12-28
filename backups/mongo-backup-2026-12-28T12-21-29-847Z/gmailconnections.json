@@ -1,0 +1,17 @@
+[
+  {
+    "_id": "6b3132fe16a67dcb76b0e9fb",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "__v": 0,
+    "accessTokenExpiresAt": "2026-12-28T12:35:57.798Z",
+    "connectedAt": "2026-12-27T15:47:10.826Z",
+    "createdAt": "2026-12-27T15:47:10.831Z",
+    "encryptedAccessToken": "v1:TV6npT20wlHzwnMb:pb81PRhjstLjXZG3u+BpLg==:akxWaIr5Mv5PpjZPTL7IhUdAQmoVMQXCpgresT2ga2x3LIy3k0ud/3JCL1ubPm10bsnsPOAyh62+SWe58FfaNABFmASlgT6L3GaHnBWSFGyvzV2m6JlysvnULO2fI2oLmYI/6Tz0QrMW7oRATYzlDFVSW2CqZEhzleNIQb4gvbGHafn+obtHINcrz4AYDdFO4KN3eYMbS/4GlApyAno8bAkwOWflFeSq+5XGprM+dBtrvv25AKXcW6u8ixPbt0Ma5+F7+iXrHHk4EhYJolXHym9meThef2fknQ9Z10bzCp74HhecNIL1LKngmQcuLN7PHVsB0Mej86YpghiBkIs=",
+    "encryptedRefreshToken": "v1:gGBg30QLf32U+GI5:WIQ5s91hasWYCxaaP2gFTA==:ZpfoVZY+c6bsMG1jdAfMw3zGM5XnXxTSO1qpNUtBq5VhCk/fsZKw8pDeUDtt67kBKf9vgq11Kj3q55vahJGm+ZLg01AHaJ8Q+ebfpT3PdyqvEhW2mVSTOVpdgZV6525Q4D2DzZltGN2jI2hIYAIYIe4gdDckTylG1H6INhVGhg==",
+    "googleEmail": "mourchid.unix@gmail.com",
+    "lastError": "",
+    "scope": "openid https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/userinfo.email",
+    "status": "connected",
+    "updatedAt": "2026-12-28T11:35:58.811Z"
+  }
+]

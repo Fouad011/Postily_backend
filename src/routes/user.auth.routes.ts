@@ -10,6 +10,7 @@ import { userLoginSchema, userRegisterSchema, userProfileUpdateSchema, consentAc
 import { grantRegistrationCreditIfNeeded } from '../services/wallet.service.js';
 import { fromCentimes } from '../utils/money.js';
 import { CONSENT_TERMS_URL, CONSENT_PRIVACY_URL, CONSENT_VERSION, consentAcceptanceTimestamps, hasValidConsent } from '../config/consent.js';
+import { SERVICE_NOTICE } from '../config/serviceNotice.js';
 
 const router = Router();
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 30, message: { error: 'Too many attempts, please try again later.' } });
@@ -44,6 +45,10 @@ router.get('/consent', (_req, res) => {
   res.json({ version: CONSENT_VERSION, termsUrl: CONSENT_TERMS_URL, privacyUrl: CONSENT_PRIVACY_URL });
 });
 
+router.get('/service-notice', (_req, res) => {
+  res.json({ serviceNotice: SERVICE_NOTICE });
+});
+
 router.post('/register', limiter, validateBody(userRegisterSchema), async (req, res, next) => {
   try {
     const body = req.body as { name: string; email: string; password: string; phone?: string; location?: string; professionalTitle?: string; preferredLanguage?: 'fr' | 'ar' };
@@ -68,7 +73,7 @@ router.post('/register', limiter, validateBody(userRegisterSchema), async (req, 
     await grantRegistrationCreditIfNeeded(String(user._id));
     const fresh = await User.findById(user._id).lean();
     const token = signUserToken(String(user._id));
-    res.status(201).json({ token, user: publicUser(fresh) });
+    res.status(201).json({ token, user: publicUser(fresh), serviceNotice: SERVICE_NOTICE });
   } catch (err) {
     next(err);
   }
@@ -93,7 +98,7 @@ router.post('/login', limiter, validateBody(userLoginSchema), async (req, res, n
     }
     const fresh = await User.findById(user._id).lean();
     const token = signUserToken(String(user._id));
-    res.json({ token, user: publicUser(fresh) });
+    res.json({ token, user: publicUser(fresh), serviceNotice: SERVICE_NOTICE });
   } catch (err) {
     next(err);
   }
@@ -103,7 +108,7 @@ router.get('/me', requireUserAuth, async (req, res, next) => {
   try {
     const user = await User.findById(req.user!.id).lean();
     if (!user) { res.status(404).json({ error: 'User not found' }); return; }
-    res.json({ user: publicUser(user) });
+    res.json({ user: publicUser(user), serviceNotice: SERVICE_NOTICE });
   } catch (err) { next(err); }
 });
 
