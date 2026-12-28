@@ -10,6 +10,8 @@ import {
   AdEvent,
   Subscriber,
   AdminUser,
+  User,
+  JobApplication,
 } from '../models/index.js';
 import { requireAuth, requirePasswordChanged, requireRole } from '../middleware/auth.js';
 import { validateBody, slugify, AppError } from '../middleware/errorHandler.js';
@@ -1041,6 +1043,31 @@ router.post('/users', requireRole('admin'), adminSensitiveLimiter, auditAdmin('c
     res.status(201).json({
       user: { id: user._id, name: user.name, email: user.email, role: user.role },
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/clients', requireRole('admin'), async (_req, res, next) => {
+  try {
+    const users = await User.find().select('name email walletBalanceCents walletBalanceMad').lean();
+    const enriched = await Promise.all(users.map(async (user) => {
+      const sentCount = await JobApplication.countDocuments({ user: user._id, status: 'SENT' });
+      const failedCount = await JobApplication.countDocuments({ user: user._id, status: 'FAILED' });
+      const preparedCount = await JobApplication.countDocuments({ user: user._id, status: 'PREPARED' });
+      const ignoredCount = await JobApplication.countDocuments({ user: user._id, status: 'IGNORED' });
+      return {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        balanceCents: user.walletBalanceCents,
+        emailsSent: sentCount,
+        emailsFailed: failedCount,
+        emailsPrepared: preparedCount,
+        emailsIgnored: ignoredCount,
+      };
+    }));
+    res.json({ clients: enriched });
   } catch (err) {
     next(err);
   }
