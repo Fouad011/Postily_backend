@@ -68,6 +68,7 @@ router.post('/register', limiter, validateBody(userRegisterSchema), async (req, 
       preferredLanguage: body.preferredLanguage || 'fr',
       walletBalanceCents: 0,
       consent: consentAcceptanceTimestamps(),
+      lastLoginAt: new Date(),
     });
 
     await grantRegistrationCreditIfNeeded(String(user._id));
@@ -96,6 +97,8 @@ router.post('/login', limiter, validateBody(userLoginSchema), async (req, res, n
     if (!user.registrationCreditGrantedAt) {
       await grantRegistrationCreditIfNeeded(String(user._id));
     }
+    user.lastLoginAt = new Date();
+    await user.save();
     const fresh = await User.findById(user._id).lean();
     const token = signUserToken(String(user._id));
     res.json({ token, user: publicUser(fresh), serviceNotice: SERVICE_NOTICE });

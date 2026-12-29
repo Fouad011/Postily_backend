@@ -23,6 +23,7 @@ export interface IUser extends Document {
   preferredOfferType: 'all' | 'job' | 'internship';
   preferredLanguage: 'fr' | 'ar';
   consent?: IUserConsent;
+  lastLoginAt?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -55,6 +56,7 @@ const UserSchema = new Schema<IUser>(
       aiProcessingAcceptedAt: { type: Date },
       aiProcessingVersion: { type: String },
     },
+    lastLoginAt: { type: Date },
   },
   { timestamps: true }
 );

@@ -12,6 +12,9 @@ import {
   AdminUser,
   User,
   JobApplication,
+  WalletTransaction,
+  PaymentRequest,
+  UserCv,
 } from '../models/index.js';
 import { requireAuth, requirePasswordChanged, requireRole } from '../middleware/auth.js';
 import { validateBody, slugify, AppError } from '../middleware/errorHandler.js';
@@ -1050,24 +1053,239 @@ router.post('/users', requireRole('admin'), adminSensitiveLimiter, auditAdmin('c
 
 router.get('/clients', requireRole('admin'), async (_req, res, next) => {
   try {
-    const users = await User.find().select('name email walletBalanceCents walletBalanceMad').lean();
-    const enriched = await Promise.all(users.map(async (user) => {
-      const sentCount = await JobApplication.countDocuments({ user: user._id, status: 'SENT' });
-      const failedCount = await JobApplication.countDocuments({ user: user._id, status: 'FAILED' });
-      const preparedCount = await JobApplication.countDocuments({ user: user._id, status: 'PREPARED' });
-      const ignoredCount = await JobApplication.countDocuments({ user: user._id, status: 'IGNORED' });
+    const [users, appStats, txStats, cvStats, paymentStats] = await Promise.all([
+      User.find().select('name email active walletBalanceCents lastLoginAt createdAt updatedAt').lean(),
+      JobApplication.aggregate([
+        {
+          $group: {
+            _id: '$user',
+            total: { $sum: 1 },
+            sent: { $sum: { $cond: [{ $eq: ['$status', 'SENT'] }, 1, 0] } },
+            failed: { $sum: { $cond: [{ $eq: ['$status', 'FAILED'] }, 1, 0] } },
+            prepared: { $sum: { $cond: [{ $eq: ['$status', 'PREPARED'] }, 1, 0] } },
+            ignored: { $sum: { $cond: [{ $eq: ['$status', 'IGNORED'] }, 1, 0] } },
+            lastAt: { $max: { $ifNull: ['$updatedAt', '$createdAt'] } },
+          },
+        },
+      ]),
+      WalletTransaction.aggregate([
+        { $group: { _id: '$user', total: { $sum: 1 }, lastAt: { $max: '$createdAt' } } },
+      ]),
+      UserCv.aggregate([
+        {
+          $group: {
+            _id: '$user',
+            uploads: { $sum: 1 },
+            analyses: { $sum: { $cond: [{ $in: ['$processingStatus', ['ready', 'failed']] }, 1, 0] } },
+            lastAt: { $max: '$updatedAt' },
+          },
+        },
+      ]),
+      PaymentRequest.aggregate([
+        { $group: { _id: '$user', total: { $sum: 1 }, lastAt: { $max: '$createdAt' } } },
+      ]),
+    ]);
+    const toMap = (arr: { _id: unknown }[]) => new Map(arr.map((s) => [String(s._id), s]));
+    const appMap = toMap(appStats);
+    const txMap = toMap(txStats);
+    const cvMap = toMap(cvStats);
+    const paymentMap = toMap(paymentStats);
+    const enriched = users.map((user) => {
+      const a = appMap.get(String(user._id)) as { total?: number; sent?: number; failed?: number; prepared?: number; ignored?: number; lastAt?: Date } | undefined;
+      const tx = txMap.get(String(user._id)) as { total?: number; lastAt?: Date } | undefined;
+      const cv = cvMap.get(String(user._id)) as { uploads?: number; analyses?: number; lastAt?: Date } | undefined;
+      const pay = paymentMap.get(String(user._id)) as { total?: number; lastAt?: Date } | undefined;
+      const times = [user.lastLoginAt, user.updatedAt, user.createdAt, a?.lastAt, tx?.lastAt, cv?.lastAt, pay?.lastAt]
+        .filter((d): d is Date => Boolean(d))
+        .map((d) => new Date(d).getTime());
+      const activityCount = 1 + (user.lastLoginAt ? 1 : 0) + (a?.total || 0)
+        + (cv?.uploads || 0) + (cv?.analyses || 0) + (tx?.total || 0) + (pay?.total || 0);
       return {
         _id: user._id,
         name: user.name,
         email: user.email,
+        active: user.active,
         balanceCents: user.walletBalanceCents,
-        emailsSent: sentCount,
-        emailsFailed: failedCount,
-        emailsPrepared: preparedCount,
-        emailsIgnored: ignoredCount,
+        emailsSent: a?.sent || 0,
+        emailsFailed: a?.failed || 0,
+        emailsPrepared: a?.prepared || 0,
+        emailsIgnored: a?.ignored || 0,
+        activityCount,
+        createdAt: user.createdAt,
+        lastLoginAt: user.lastLoginAt || null,
+        lastActivityAt: times.length ? new Date(Math.max(...times)) : (user.createdAt || null),
       };
-    }));
+    });
     res.json({ clients: enriched });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/clients/:id', requireRole('admin'), requireObjectIdParam('id'), async (req, res, next) => {
+  try {
+    const user = await User.findById(req.params.id).lean();
+    if (!user) throw new AppError('Client introuvable', 404);
+
+    const applications = await JobApplication.find({ user: user._id })
+      .sort({ createdAt: -1 })
+      .lean();
+
+    const allApps = await JobApplication.find({ user: user._id })
+      .select('status matchScore applicationPriceCents analysisFeeCents')
+      .lean();
+
+    const statuses = [
+      'DRAFT', 'MATCHED', 'PREPARED', 'SENDING', 'SENT', 'FAILED', 'IGNORED',
+      'CANCELLED', 'TO_VERIFY', 'INTERVIEW', 'ACCEPTED', 'REJECTED',
+    ];
+    const counts: Record<string, number> = Object.fromEntries(statuses.map((s) => [s, 0]));
+    for (const app of allApps) counts[app.status] = (counts[app.status] || 0) + 1;
+
+    const scored = allApps.filter((a) => typeof a.matchScore === 'number');
+    const sentScored = allApps.filter((a) => a.status === 'SENT' && typeof a.matchScore === 'number');
+    const avg = (arr: typeof allApps) => arr.length ? arr.reduce((sum, a) => sum + a.matchScore, 0) / arr.length : 0;
+    const sentAttempts = counts.SENT + counts.FAILED;
+
+    const announcementIds = [...new Set(applications.slice(0, 100).map((a) => String(a.announcement)))];
+    const [announcements, transactions, paymentRequests, cvs] = await Promise.all([
+      Announcement.find({ _id: { $in: announcementIds } }).select('title slug').lean(),
+      WalletTransaction.find({ user: user._id }).sort({ createdAt: -1 }).lean(),
+      PaymentRequest.find({ user: user._id }).sort({ createdAt: -1 }).lean(),
+      UserCv.find({ user: user._id }).sort({ createdAt: -1 }).lean(),
+    ]);
+    const annTitle = new Map(announcements.map((a) => [String(a._id), a.title?.fr || a.title?.ar || a.slug || 'Annonce']));
+
+    const activity: Array<{ at: Date; kind: string; label: string; detail: string; tone: string }> = [];
+    activity.push({ at: user.createdAt, kind: 'account', label: 'Inscription', detail: user.email, tone: 'slate' });
+    if (user.lastLoginAt) activity.push({ at: user.lastLoginAt, kind: 'login', label: 'Connexion', detail: 'Dernière connexion au compte', tone: 'sky' });
+    const appStatusLabels: Record<string, string> = {
+      DRAFT: 'brouillon', MATCHED: 'appariée', PREPARED: 'préparée', SENDING: 'envoi en cours',
+      SENT: 'envoyée', FAILED: 'échouée', IGNORED: 'ignorée', CANCELLED: 'annulée',
+      TO_VERIFY: 'à vérifier', INTERVIEW: 'entretien', ACCEPTED: 'acceptée', REJECTED: 'refusée',
+    };
+    const paymentStatusLabels: Record<string, string> = {
+      PENDING_REVIEW: 'en attente', PAID: 'payée', REJECTED: 'refusée',
+    };
+    for (const a of applications) {
+      const at = a.status === 'SENT' ? (a.sentAt || a.updatedAt || a.createdAt) : (a.updatedAt || a.createdAt);
+      const tone = a.status === 'SENT' ? 'emerald' : a.status === 'FAILED' ? 'red' : 'slate';
+      activity.push({
+        at,
+        kind: 'application',
+        label: `Candidature ${appStatusLabels[a.status] || String(a.status).toLowerCase()}`,
+        detail: `${annTitle.get(String(a.announcement)) || 'Annonce'} · score ${a.matchScore}/100`,
+        tone,
+      });
+    }
+    const txLabels: Record<string, string> = {
+      FREE_CREDIT: 'Crédit de bienvenue',
+      RECHARGE: 'Recharge',
+      APPLICATION_DEBIT: 'Débit candidature',
+      ANALYSIS_FEE: 'Frais d’analyse',
+      REFUND: 'Remboursement',
+      ADMIN_ADJUSTMENT: 'Ajustement administratif',
+    };
+    const cvAnalysisLabels: Record<string, string> = {
+      ready: 'CV analysé', processing: 'Analyse CV en cours', pending: 'Analyse CV en attente', failed: 'Échec de l’analyse CV',
+    };
+    for (const cv of cvs) {
+      activity.push({
+        at: cv.originalPdf?.uploadedAt || cv.createdAt,
+        kind: 'cv_upload',
+        label: 'CV téléversé',
+        detail: `${cv.originalPdf?.name || 'CV'} · version ${cv.version}`,
+        tone: 'sky',
+      });
+      const analysisFailed = cv.processingStatus === 'failed';
+      if (cv.processingStatus === 'ready' || analysisFailed) {
+        activity.push({
+          at: cv.updatedAt,
+          kind: 'cv_analysis',
+          label: cvAnalysisLabels[cv.processingStatus],
+          detail: analysisFailed && cv.processingError ? cv.processingError : `Statut : ${cv.processingStatus}`,
+          tone: analysisFailed ? 'red' : 'emerald',
+        });
+      }
+    }
+    for (const t of transactions) {
+      activity.push({
+        at: t.createdAt,
+        kind: 'wallet',
+        label: txLabels[t.type] || t.type,
+        detail: `${t.direction === 'credit' ? '+' : '-'}${(t.amountCents / 100).toLocaleString('fr-FR', { minimumFractionDigits: 2 })} MAD · ${t.description}`,
+        tone: t.direction === 'credit' ? 'emerald' : 'amber',
+      });
+    }
+    for (const p of paymentRequests) {
+      activity.push({
+        at: p.createdAt,
+        kind: 'payment',
+        label: 'Demande de recharge',
+        detail: `${(p.amountCents / 100).toLocaleString('fr-FR', { minimumFractionDigits: 2 })} MAD · ${paymentStatusLabels[p.status] || p.status}`,
+        tone: p.status === 'PAID' ? 'emerald' : p.status === 'REJECTED' ? 'red' : 'amber',
+      });
+    }
+    activity.sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime());
+
+    const activityDates = [
+      user.lastLoginAt, user.updatedAt, user.createdAt,
+      ...applications.map((a) => a.updatedAt || a.createdAt),
+      ...transactions.map((t) => t.createdAt),
+      ...paymentRequests.map((p) => p.createdAt),
+      ...cvs.flatMap((cv) => [cv.originalPdf?.uploadedAt, cv.createdAt, cv.updatedAt]),
+    ].filter((d): d is Date => Boolean(d));
+    const lastActivityAt = activityDates.length ? new Date(Math.max(...activityDates.map((d) => new Date(d).getTime()))) : user.createdAt;
+    const cvAnalysisDates = cvs.filter((cv) => cv.aiProfile || cv.processingStatus === 'ready').map((cv) => new Date(cv.updatedAt).getTime());
+    const lastCvAnalysisAt = cvAnalysisDates.length ? new Date(Math.max(...cvAnalysisDates)) : null;
+
+    res.json({
+      client: {
+        lastActivityAt,
+        lastLoginAt: user.lastLoginAt || null,
+        lastCvAnalysisAt,
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone || '',
+        location: user.location || '',
+        professionalTitle: user.professionalTitle || '',
+        active: user.active,
+        emailVerified: user.emailVerified,
+        agentMode: user.agentMode,
+        autonomousEnabled: user.autonomousEnabled,
+        walletBalanceCents: user.walletBalanceCents,
+        preferredOfferType: user.preferredOfferType,
+        preferredLanguage: user.preferredLanguage,
+        minMatchScore: user.minMatchScore,
+        maxAutonomousApplicationsPerDay: user.maxAutonomousApplicationsPerDay,
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt,
+      },
+      stats: {
+        total: allApps.length,
+        counts,
+        successRate: sentAttempts ? Math.round((counts.SENT / sentAttempts) * 100) : 0,
+        avgMatchScore: Math.round(avg(scored)),
+        maxMatchScore: scored.length ? Math.max(...scored.map((a) => a.matchScore)) : 0,
+        avgMatchScoreSent: Math.round(avg(sentScored)),
+        totalChargedCents: allApps.reduce((sum, a) => sum + (a.applicationPriceCents || 0) + (a.analysisFeeCents || 0), 0),
+      },
+      applications: applications.slice(0, 100).map((a) => ({
+        _id: a._id,
+        status: a.status,
+        mode: a.mode,
+        matchScore: a.matchScore,
+        announcementTitle: annTitle.get(String(a.announcement)) || 'Annonce',
+        recipientEmail: a.recipientEmail || '',
+        sentAt: a.sentAt,
+        createdAt: a.createdAt,
+        failureReason: a.failureReason || '',
+        cancelReason: a.cancelReason || '',
+      })),
+      activity: activity.slice(0, 80),
+      activityCount: activity.length,
+    });
   } catch (err) {
     next(err);
   }
