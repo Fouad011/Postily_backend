@@ -1,0 +1,41 @@
+[
+  {
+    "_id": "6b2c65b0e32094bb09bc01b4",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "fullName": "Fouad MOURCHID",
+    "accountEmail": "fouad@postily.ma",
+    "amountMad": 90,
+    "amountCents": 9000,
+    "bankReference": "ref",
+    "transferDate": "2026-12-24T00:00:00.000Z",
+    "selectedAmountMad": 90,
+    "status": "PAID",
+    "adminNote": "",
+    "rejectionReason": "",
+    "createdAt": "2026-12-24T00:22:08.188Z",
+    "updatedAt": "2026-12-24T00:22:43.726Z",
+    "__v": 0,
+    "reviewedAt": "2026-12-24T00:22:43.435Z",
+    "reviewedBy": "6b266b78ffe6d2e882f323e6",
+    "walletTransactionId": "6b2c65d3e32094bb09bc01c6"
+  },
+  {
+    "_id": "6b3146d73c4b77745d20a951",
+    "user": "6b3144de3c4b77745d20a73b",
+    "fullName": "BONDELI BOKELEMBEMBE",
+    "accountEmail": "davidbondeli75@gmail.com",
+    "amountMad": 50,
+    "amountCents": 5000,
+    "bankReference": "1111111111111111111111",
+    "transferDate": "2026-12-27T00:00:00.000Z",
+    "selectedAmountMad": 50,
+    "status": "REJECTED",
+    "adminNote": "",
+    "rejectionReason": "",
+    "createdAt": "2026-12-27T17:11:51.979Z",
+    "updatedAt": "2026-12-28T00:21:32.337Z",
+    "__v": 0,
+    "reviewedAt": "2026-12-28T00:21:32.336Z",
+    "reviewedBy": "6b266b78ffe6d2e882f323e6"
+  }
+]

@@ -15,6 +15,8 @@ export * from './GmailConnection.js';
 export * from './WalletTransaction.js';
 export * from './PaymentRequest.js';
 export * from './JobApplication.js';
+export * from './ContactMessage.js';
+export { default as ContactMessage } from './ContactMessage.js';
 export * from './AdminSetting.js';
 export * from './AiSystemPrompt.js';
 export * from './Notification.js';

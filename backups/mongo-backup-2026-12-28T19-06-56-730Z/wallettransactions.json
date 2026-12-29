@@ -1,0 +1,933 @@
+[
+  {
+    "_id": "6b2c64c4e32094bb09bc0121",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 1000,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 1000,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b2c64c4e32094bb09bc0119",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-24T00:18:12.653Z",
+    "updatedAt": "2026-12-24T00:18:12.653Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b2c65d3e32094bb09bc01c6",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 9000,
+    "type": "RECHARGE",
+    "direction": "credit",
+    "description": "Recharge approuvée (ref)",
+    "paymentRequestId": "6b2c65b0e32094bb09bc01b4",
+    "balanceBeforeCents": 1000,
+    "balanceAfterCents": 10000,
+    "status": "completed",
+    "idempotencyKey": "RECHARGE:6b2c65b0e32094bb09bc01b4",
+    "metadata": {
+      "bankReference": "ref",
+      "adminId": "6b266b78ffe6d2e882f323e6"
+    },
+    "createdAt": "2026-12-24T00:22:43.660Z",
+    "updatedAt": "2026-12-24T00:22:43.660Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b307c1a242fbff3265c844a",
+    "user": "6b307c19242fbff3265c8444",
+    "amountCents": 1000,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 1000,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b307c19242fbff3265c8444",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T02:46:50.117Z",
+    "updatedAt": "2026-12-27T02:46:50.117Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b30f51cba4c3492b6862696",
+    "user": "6b30f51cba4c3492b6862690",
+    "amountCents": 1000,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 1000,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b30f51cba4c3492b6862690",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T11:23:08.831Z",
+    "updatedAt": "2026-12-27T11:23:08.831Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b312280ba4c3492b6863534",
+    "user": "6b312280ba4c3492b686352e",
+    "amountCents": 1000,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 1000,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b312280ba4c3492b686352e",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T14:36:48.699Z",
+    "updatedAt": "2026-12-27T14:36:48.699Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3123e6ba4c3492b6863680",
+    "user": "6b3123e6ba4c3492b686367a",
+    "amountCents": 1000,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 1000,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b3123e6ba4c3492b686367a",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T14:42:46.808Z",
+    "updatedAt": "2026-12-27T14:42:46.808Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3144df3c4b77745d20a741",
+    "user": "6b3144de3c4b77745d20a73b",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b3144de3c4b77745d20a73b",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T17:03:27.085Z",
+    "updatedAt": "2026-12-27T17:03:27.085Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3147d43c4b77745d20a9c1",
+    "user": "6b3147d33c4b77745d20a9bb",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b3147d33c4b77745d20a9bb",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T17:16:04.371Z",
+    "updatedAt": "2026-12-27T17:16:04.371Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b315b743c4b77745d20b7fa",
+    "user": "6b315b743c4b77745d20b7f4",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b315b743c4b77745d20b7f4",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T18:39:48.778Z",
+    "updatedAt": "2026-12-27T18:39:48.778Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b315f523c4b77745d20bc3a",
+    "user": "6b315f523c4b77745d20bc34",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b315f523c4b77745d20bc34",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T18:56:18.472Z",
+    "updatedAt": "2026-12-27T18:56:18.472Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3161a53c4b77745d20be60",
+    "user": "6b3161a43c4b77745d20be5a",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b3161a43c4b77745d20be5a",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T19:06:13.362Z",
+    "updatedAt": "2026-12-27T19:06:13.362Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3162c73c4b77745d20bf5b",
+    "user": "6b3162c73c4b77745d20bf55",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b3162c73c4b77745d20bf55",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T19:11:03.919Z",
+    "updatedAt": "2026-12-27T19:11:03.919Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b316a1d3c4b77745d20c898",
+    "user": "6b316a1d3c4b77745d20c88f",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b316a1d3c4b77745d20c88f",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T19:42:21.665Z",
+    "updatedAt": "2026-12-27T19:42:21.665Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3170383c4b77745d20d026",
+    "user": "6b3170373c4b77745d20d020",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b3170373c4b77745d20d020",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T20:08:24.176Z",
+    "updatedAt": "2026-12-27T20:08:24.176Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3180523c4b77745d20e0b4",
+    "user": "6b3180523c4b77745d20e0ae",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b3180523c4b77745d20e0ae",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T21:17:06.785Z",
+    "updatedAt": "2026-12-27T21:17:06.785Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3183733c4b77745d20e374",
+    "user": "6b3183733c4b77745d20e36e",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b3183733c4b77745d20e36e",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T21:30:27.669Z",
+    "updatedAt": "2026-12-27T21:30:27.669Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b31883cd963b348a1d6f8e0",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 20,
+    "type": "ANALYSIS_FEE",
+    "direction": "debit",
+    "description": "Frais d'analyse de candidature",
+    "applicationId": "6b31883cd963b348a1d6f8dc",
+    "balanceBeforeCents": 10000,
+    "balanceAfterCents": 9980,
+    "status": "completed",
+    "idempotencyKey": "ANALYSIS_FEE:6b31883cd963b348a1d6f8dc",
+    "metadata": {
+      "announcementId": "6b2c6cffe87a39163f5ed003"
+    },
+    "createdAt": "2026-12-27T21:50:52.726Z",
+    "updatedAt": "2026-12-27T21:50:52.726Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b31883fd963b348a1d6f8e9",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 20,
+    "type": "ANALYSIS_FEE",
+    "direction": "debit",
+    "description": "Frais d'analyse de candidature",
+    "applicationId": "6b31883fd963b348a1d6f8e5",
+    "balanceBeforeCents": 9980,
+    "balanceAfterCents": 9960,
+    "status": "completed",
+    "idempotencyKey": "ANALYSIS_FEE:6b31883fd963b348a1d6f8e5",
+    "metadata": {
+      "announcementId": "6b2c6cfde87a39163f5ecff4"
+    },
+    "createdAt": "2026-12-27T21:50:55.276Z",
+    "updatedAt": "2026-12-27T21:50:55.276Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b318841d963b348a1d6f8f2",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 20,
+    "type": "ANALYSIS_FEE",
+    "direction": "debit",
+    "description": "Frais d'analyse de candidature",
+    "applicationId": "6b318841d963b348a1d6f8ee",
+    "balanceBeforeCents": 9960,
+    "balanceAfterCents": 9940,
+    "status": "completed",
+    "idempotencyKey": "ANALYSIS_FEE:6b318841d963b348a1d6f8ee",
+    "metadata": {
+      "announcementId": "6b2ac96700e251f24ce9db05"
+    },
+    "createdAt": "2026-12-27T21:50:57.296Z",
+    "updatedAt": "2026-12-27T21:50:57.296Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b318844d963b348a1d6f8fb",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 20,
+    "type": "ANALYSIS_FEE",
+    "direction": "debit",
+    "description": "Frais d'analyse de candidature",
+    "applicationId": "6b318844d963b348a1d6f8f7",
+    "balanceBeforeCents": 9940,
+    "balanceAfterCents": 9920,
+    "status": "completed",
+    "idempotencyKey": "ANALYSIS_FEE:6b318844d963b348a1d6f8f7",
+    "metadata": {
+      "announcementId": "6b2ac96700e251f24ce9dafe"
+    },
+    "createdAt": "2026-12-27T21:51:00.168Z",
+    "updatedAt": "2026-12-27T21:51:00.168Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b318846d963b348a1d6f907",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 20,
+    "type": "ANALYSIS_FEE",
+    "direction": "debit",
+    "description": "Frais d'analyse de candidature",
+    "applicationId": "6b318846d963b348a1d6f903",
+    "balanceBeforeCents": 9920,
+    "balanceAfterCents": 9900,
+    "status": "completed",
+    "idempotencyKey": "ANALYSIS_FEE:6b318846d963b348a1d6f903",
+    "metadata": {
+      "announcementId": "6b2ac96600e251f24ce9daf7"
+    },
+    "createdAt": "2026-12-27T21:51:02.162Z",
+    "updatedAt": "2026-12-27T21:51:02.162Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b318848d963b348a1d6f910",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 20,
+    "type": "ANALYSIS_FEE",
+    "direction": "debit",
+    "description": "Frais d'analyse de candidature",
+    "applicationId": "6b318848d963b348a1d6f90c",
+    "balanceBeforeCents": 9900,
+    "balanceAfterCents": 9880,
+    "status": "completed",
+    "idempotencyKey": "ANALYSIS_FEE:6b318848d963b348a1d6f90c",
+    "metadata": {
+      "announcementId": "6b2ac96600e251f24ce9daf1"
+    },
+    "createdAt": "2026-12-27T21:51:04.868Z",
+    "updatedAt": "2026-12-27T21:51:04.868Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3196473c4b77745d20f753",
+    "user": "6b3196473c4b77745d20f74d",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b3196473c4b77745d20f74d",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-27T22:50:47.476Z",
+    "updatedAt": "2026-12-27T22:50:47.476Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b31af594148800146cf9b2c",
+    "user": "6b31af584148800146cf9b26",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b31af584148800146cf9b26",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T00:37:45.485Z",
+    "updatedAt": "2026-12-28T00:37:45.485Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b323f6c35710b83275a5486",
+    "user": "6b323f6c35710b83275a5480",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b323f6c35710b83275a5480",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T10:52:28.534Z",
+    "updatedAt": "2026-12-28T10:52:28.534Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b324dac35710b83275a6066",
+    "user": "6b324dac35710b83275a6060",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b324dac35710b83275a6060",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T11:53:16.547Z",
+    "updatedAt": "2026-12-28T11:53:16.547Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3255d008969592d11c247b",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 20,
+    "type": "ANALYSIS_FEE",
+    "direction": "debit",
+    "description": "Frais d'analyse de candidature",
+    "applicationId": "6b3255cf08969592d11c2477",
+    "balanceBeforeCents": 9880,
+    "balanceAfterCents": 9860,
+    "status": "completed",
+    "idempotencyKey": "ANALYSIS_FEE:6b3255cf08969592d11c2477",
+    "metadata": {
+      "announcementId": "6b323db2f059eaccd0c7f7fe"
+    },
+    "createdAt": "2026-12-28T12:28:00.092Z",
+    "updatedAt": "2026-12-28T12:28:00.092Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3256e135710b83275a6c3b",
+    "user": "6b3256e035710b83275a6c35",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b3256e035710b83275a6c35",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T12:32:33.337Z",
+    "updatedAt": "2026-12-28T12:32:33.337Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b32581d35710b83275a6e1d",
+    "user": "6b32581c35710b83275a6e17",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b32581c35710b83275a6e17",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T12:37:49.036Z",
+    "updatedAt": "2026-12-28T12:37:49.036Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b32603435710b83275a7ce7",
+    "user": "6b32603435710b83275a7ce1",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b32603435710b83275a7ce1",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T13:12:20.831Z",
+    "updatedAt": "2026-12-28T13:12:20.831Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b32624c35710b83275a80f1",
+    "user": "6b32624c35710b83275a80eb",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b32624c35710b83275a80eb",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T13:21:16.438Z",
+    "updatedAt": "2026-12-28T13:21:16.438Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3262a5221721bf687b4a16",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 10,
+    "type": "APPLICATION_DEBIT",
+    "direction": "debit",
+    "description": "Frais d'envoi de candidature",
+    "applicationId": "6b318844d963b348a1d6f8f7",
+    "balanceBeforeCents": 9860,
+    "balanceAfterCents": 9850,
+    "status": "completed",
+    "idempotencyKey": "APP_SEND:6b318844d963b348a1d6f8f7",
+    "metadata": {
+      "announcementId": "6b2ac96700e251f24ce9dafe"
+    },
+    "createdAt": "2026-12-28T13:22:45.118Z",
+    "updatedAt": "2026-12-28T13:22:45.118Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3262e335710b83275a82a1",
+    "user": "6b3262e335710b83275a829b",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b3262e335710b83275a829b",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T13:23:47.439Z",
+    "updatedAt": "2026-12-28T13:23:47.439Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3264ac35710b83275a8644",
+    "user": "6b3264ac35710b83275a863a",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b3264ac35710b83275a863a",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T13:31:24.642Z",
+    "updatedAt": "2026-12-28T13:31:24.642Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b32678535710b83275a8b8a",
+    "user": "6b32678535710b83275a8b84",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b32678535710b83275a8b84",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T13:43:33.442Z",
+    "updatedAt": "2026-12-28T13:43:33.442Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b327067abbd2edef2bac28b",
+    "user": "6b327067abbd2edef2bac285",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b327067abbd2edef2bac285",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T14:21:27.827Z",
+    "updatedAt": "2026-12-28T14:21:27.827Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b32786dabbd2edef2bad0b7",
+    "user": "6b32786cabbd2edef2bad0b1",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b32786cabbd2edef2bad0b1",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T14:55:41.183Z",
+    "updatedAt": "2026-12-28T14:55:41.183Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b327ab4abbd2edef2bad54c",
+    "user": "6b327ab4abbd2edef2bad546",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b327ab4abbd2edef2bad546",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T15:05:24.992Z",
+    "updatedAt": "2026-12-28T15:05:24.992Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b327c28abbd2edef2bad700",
+    "user": "6b327c27abbd2edef2bad6fa",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b327c27abbd2edef2bad6fa",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T15:11:36.388Z",
+    "updatedAt": "2026-12-28T15:11:36.388Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b327f56abbd2edef2badd20",
+    "user": "6b327f56abbd2edef2badd1a",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b327f56abbd2edef2badd1a",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T15:25:10.591Z",
+    "updatedAt": "2026-12-28T15:25:10.591Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b328386abbd2edef2bae2cb",
+    "user": "6b328385abbd2edef2bae2c5",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b328385abbd2edef2bae2c5",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T15:43:02.408Z",
+    "updatedAt": "2026-12-28T15:43:02.408Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b328dbaabbd2edef2baf0a7",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 20,
+    "type": "ANALYSIS_FEE",
+    "direction": "debit",
+    "description": "Frais d'analyse de candidature",
+    "applicationId": "6b328dbaabbd2edef2baf0a3",
+    "balanceBeforeCents": 9850,
+    "balanceAfterCents": 9830,
+    "status": "completed",
+    "idempotencyKey": "ANALYSIS_FEE:6b328dbaabbd2edef2baf0a3",
+    "metadata": {
+      "announcementId": "6b32545c7e7525094f21f693"
+    },
+    "createdAt": "2026-12-28T16:26:34.329Z",
+    "updatedAt": "2026-12-28T16:26:34.329Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b328dbdabbd2edef2baf0b0",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 20,
+    "type": "ANALYSIS_FEE",
+    "direction": "debit",
+    "description": "Frais d'analyse de candidature",
+    "applicationId": "6b328dbdabbd2edef2baf0ac",
+    "balanceBeforeCents": 9830,
+    "balanceAfterCents": 9810,
+    "status": "completed",
+    "idempotencyKey": "ANALYSIS_FEE:6b328dbdabbd2edef2baf0ac",
+    "metadata": {
+      "announcementId": "6b323db5f059eaccd0c7f855"
+    },
+    "createdAt": "2026-12-28T16:26:37.596Z",
+    "updatedAt": "2026-12-28T16:26:37.596Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b328dbeabbd2edef2baf0b9",
+    "user": "6b2c64c4e32094bb09bc0119",
+    "amountCents": 20,
+    "type": "ANALYSIS_FEE",
+    "direction": "debit",
+    "description": "Frais d'analyse de candidature",
+    "applicationId": "6b328dbeabbd2edef2baf0b5",
+    "balanceBeforeCents": 9810,
+    "balanceAfterCents": 9790,
+    "status": "completed",
+    "idempotencyKey": "ANALYSIS_FEE:6b328dbeabbd2edef2baf0b5",
+    "metadata": {
+      "announcementId": "6b323db3f059eaccd0c7f822"
+    },
+    "createdAt": "2026-12-28T16:26:38.749Z",
+    "updatedAt": "2026-12-28T16:26:38.749Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b328f17abbd2edef2baf385",
+    "user": "6b328f17abbd2edef2baf37f",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b328f17abbd2edef2baf37f",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T16:32:23.993Z",
+    "updatedAt": "2026-12-28T16:32:23.993Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3292b9abbd2edef2bafb4d",
+    "user": "6b3292b9abbd2edef2bafb47",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b3292b9abbd2edef2bafb47",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T16:47:53.689Z",
+    "updatedAt": "2026-12-28T16:47:53.689Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b3296afabbd2edef2bafed4",
+    "user": "6b3296afabbd2edef2bafece",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b3296afabbd2edef2bafece",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T17:04:47.683Z",
+    "updatedAt": "2026-12-28T17:04:47.683Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b329988ee008d9fcf14ec55",
+    "user": "6b329987ee008d9fcf14ec4f",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b329987ee008d9fcf14ec4f",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T17:16:56.201Z",
+    "updatedAt": "2026-12-28T17:16:56.201Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b329e22ee008d9fcf14f161",
+    "user": "6b329e22ee008d9fcf14f15b",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b329e22ee008d9fcf14f15b",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T17:36:34.505Z",
+    "updatedAt": "2026-12-28T17:36:34.505Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b32a187ee008d9fcf14f505",
+    "user": "6b32a187ee008d9fcf14f4ff",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b32a187ee008d9fcf14f4ff",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T17:51:03.697Z",
+    "updatedAt": "2026-12-28T17:51:03.697Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b32a87dee008d9fcf14fc96",
+    "user": "6b32a87dee008d9fcf14fc90",
+    "amountCents": 100,
+    "type": "FREE_CREDIT",
+    "direction": "credit",
+    "description": "Crédit de bienvenue",
+    "balanceBeforeCents": 0,
+    "balanceAfterCents": 100,
+    "status": "completed",
+    "idempotencyKey": "FREE_CREDIT:6b32a87dee008d9fcf14fc90",
+    "metadata": {
+      "reason": "registration"
+    },
+    "createdAt": "2026-12-28T18:20:45.914Z",
+    "updatedAt": "2026-12-28T18:20:45.914Z",
+    "__v": 0
+  }
+]

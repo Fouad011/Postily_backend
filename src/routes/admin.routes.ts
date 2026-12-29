@@ -15,6 +15,7 @@ import {
   WalletTransaction,
   PaymentRequest,
   UserCv,
+  ContactMessage,
 } from '../models/index.js';
 import { requireAuth, requirePasswordChanged, requireRole } from '../middleware/auth.js';
 import { validateBody, slugify, AppError } from '../middleware/errorHandler.js';
@@ -1289,6 +1290,14 @@ router.get('/clients/:id', requireRole('admin'), requireObjectIdParam('id'), asy
   } catch (err) {
     next(err);
   }
+});
+router.get('/messages', requireAuth, requireRole('admin'), async (req, res, next) => { 
+  try { 
+    const messages = await ContactMessage.find().sort({ createdAt: -1 }).limit(100).lean(); 
+    res.json(messages); 
+  } catch (err) { 
+    next(err); 
+  } 
 });
 
 export default router;
