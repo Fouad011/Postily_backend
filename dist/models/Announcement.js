@@ -38,6 +38,7 @@ const AnnouncementSchema = new Schema({
     requirements: { type: OptionalBilingualSchema, default: () => ({ ar: '', fr: '' }) },
     howToApply: { type: OptionalBilingualSchema, default: () => ({ ar: '', fr: '' }) },
     officialLink: { type: String, default: '' },
+    applicationEmail: { type: String, default: '' },
     attachments: { type: [AttachmentSchema], default: [] },
     source: { type: String, default: '' },
     status: {
@@ -45,6 +46,7 @@ const AnnouncementSchema = new Schema({
         enum: ['draft', 'published', 'expired'],
         default: 'published',
     },
+    isActive: { type: Boolean, default: true },
     views: { type: Number, default: 0 },
     featured: { type: Boolean, default: false },
     tags: { type: [String], default: [] },

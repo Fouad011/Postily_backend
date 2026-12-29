@@ -82,6 +82,7 @@ export declare const announcementInputSchema: z.ZodObject<{
         fr?: string | undefined;
     }>>>;
     officialLink: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+    applicationEmail: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     attachments: z.ZodDefault<z.ZodOptional<z.ZodArray<z.ZodObject<{
         name: z.ZodString;
         url: z.ZodString;
@@ -134,6 +135,7 @@ export declare const announcementInputSchema: z.ZodObject<{
         fr: string;
     };
     officialLink: string;
+    applicationEmail: string;
     attachments: {
         name: string;
         url: string;
@@ -181,6 +183,7 @@ export declare const announcementInputSchema: z.ZodObject<{
         fr?: string | undefined;
     } | undefined;
     officialLink?: string | undefined;
+    applicationEmail?: string | undefined;
     attachments?: {
         name: string;
         url: string;

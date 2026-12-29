@@ -28,12 +28,14 @@ export interface IAnnouncement extends Document {
     requirements?: Partial<BilingualText>;
     howToApply?: Partial<BilingualText>;
     officialLink?: string;
+    applicationEmail?: string;
     attachments: AttachmentItem[];
     source?: string;
     status: AnnouncementStatus;
     views: number;
     featured: boolean;
     tags: string[];
+    isActive: boolean;
     createdBy?: Types.ObjectId;
     createdAt: Date;
     updatedAt: Date;

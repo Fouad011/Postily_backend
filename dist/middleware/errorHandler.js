@@ -63,7 +63,7 @@ export function errorHandler(err, _req, res, _next) {
         res.status(409).json({ error: 'Duplicate entry (slug or email already exists)' });
         return;
     }
-    console.error('Unhandled error:', err);
+    console.error('Unhandled error:', err instanceof Error ? err.name : 'unknown');
     res.status(500).json({ error: 'Internal server error' });
 }
 export function slugify(input) {

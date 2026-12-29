@@ -1,4 +1,5 @@
 export declare const env: {
+    USER_JWT_SECRET: string;
     PORT: number;
     NODE_ENV: "development" | "production" | "test";
     MONGODB_URI: string;
@@ -10,4 +11,26 @@ export declare const env: {
     ADSENSE_ACCESS_TOKEN: string;
     ADSENSE_ACCOUNT_ID: string;
     MAX_UPLOAD_MB: number;
+    USER_JWT_EXPIRES_IN: string;
+    TOKEN_ENCRYPTION_KEY: string;
+    GOOGLE_CLIENT_ID: string;
+    GOOGLE_CLIENT_SECRET: string;
+    GOOGLE_REDIRECT_URI: string;
+    GOOGLE_OAUTH_SCOPES: string;
+    AI_PROVIDER: "openai" | "groq" | "gemini";
+    AI_TIMEOUT_MS: number;
+    OPENAI_API_KEY: string;
+    OPENAI_MODEL: string;
+    GROQ_API_KEY: string;
+    GROQ_MODEL: string;
+    GEMINI_API_KEY: string;
+    GEMINI_MODEL: string;
+    DEFAULT_FREE_BALANCE_MAD: number;
+    DEFAULT_APPLICATION_PRICE_MAD: number;
+    DEFAULT_ANALYSIS_FEE_MAD: number;
+    DEFAULT_MIN_MATCH_SCORE: number;
+    DEFAULT_MAX_JOBS_ANALYZED_PER_USER_PER_DAY: number;
+    DEFAULT_MAX_EMAILS_PER_USER_PER_DAY: number;
+    APP_BASE_URL: string;
+    ENABLE_AUTONOMOUS_AGENT_CRON: boolean;
 };

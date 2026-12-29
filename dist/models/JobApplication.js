@@ -1,0 +1,33 @@
+import mongoose, { Schema } from 'mongoose';
+const JobApplicationSchema = new Schema({
+    user: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+    announcement: { type: Schema.Types.ObjectId, ref: 'Announcement', required: true, index: true },
+    cvId: { type: Schema.Types.ObjectId, ref: 'UserCv' },
+    status: {
+        type: String,
+        enum: ['DRAFT', 'MATCHED', 'PREPARED', 'SENDING', 'SENT', 'FAILED', 'IGNORED', 'CANCELLED', 'TO_VERIFY', 'INTERVIEW', 'ACCEPTED', 'REJECTED'],
+        default: 'DRAFT',
+        index: true,
+    },
+    mode: { type: String, enum: ['semi_auto', 'auto'], required: true },
+    matchScore: { type: Number, default: 0, min: 0, max: 100 },
+    matchReasons: { type: [String], default: [] },
+    emailSubject: { type: String, default: '' },
+    emailBody: { type: String, default: '' },
+    recipientEmail: { type: String, default: '' },
+    gmailMessageId: { type: String, default: '' },
+    applicationPriceCents: { type: Number, required: true, min: 0 },
+    analysisFeeCents: { type: Number, required: true, min: 0 },
+    chargedApplicationAt: { type: Date },
+    chargedAnalysisAt: { type: Date },
+    cancelReason: { type: String, default: '' },
+    failureReason: { type: String, default: '' },
+    sentAt: { type: Date },
+    preparedAt: { type: Date },
+    sendingStartedAt: { type: Date },
+    idempotencyKey: { type: String, trim: true },
+}, { timestamps: true });
+JobApplicationSchema.index({ user: 1, announcement: 1 }, { unique: true });
+JobApplicationSchema.index({ user: 1, createdAt: -1 });
+JobApplicationSchema.index({ status: 1, updatedAt: -1 });
+export const JobApplication = mongoose.model('JobApplication', JobApplicationSchema);
