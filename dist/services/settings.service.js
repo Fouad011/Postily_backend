@@ -13,6 +13,7 @@ export async function getOrCreateSettings() {
                 freeBalanceMad: env.DEFAULT_FREE_BALANCE_MAD,
                 applicationPriceMad: env.DEFAULT_APPLICATION_PRICE_MAD,
                 analysisFeeMad: env.DEFAULT_ANALYSIS_FEE_MAD,
+                cvAnalysisFeeMad: env.DEFAULT_CV_ANALYSIS_FEE_MAD,
                 aiProvider,
                 aiModel: isValidModel(aiProvider, env.OPENAI_MODEL) && aiProvider === 'openai'
                     ? env.OPENAI_MODEL
@@ -41,6 +42,10 @@ export async function getOrCreateSettings() {
         await AdminSetting.updateOne({ _id: doc._id }, { $set: { analysisFeeMad: fee }, $unset: { cancellationFeeMad: '' } });
         doc = await AdminSetting.findOne({ key: 'global' });
     }
+    if (doc && doc.cvAnalysisFeeMad == null) {
+        await AdminSetting.updateOne({ _id: doc._id }, { $set: { cvAnalysisFeeMad: env.DEFAULT_CV_ANALYSIS_FEE_MAD } });
+        doc = await AdminSetting.findOne({ key: 'global' });
+    }
     return doc;
 }
 function isValidProviderName(value) {
@@ -52,6 +57,7 @@ export async function getPricingCents() {
         freeBalanceCents: toCentimes(s.freeBalanceMad),
         applicationPriceCents: toCentimes(s.applicationPriceMad),
         analysisFeeCents: toCentimes(s.analysisFeeMad),
+        cvAnalysisFeeCents: toCentimes(s.cvAnalysisFeeMad ?? env.DEFAULT_CV_ANALYSIS_FEE_MAD),
         settings: s,
     };
 }

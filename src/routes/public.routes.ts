@@ -7,6 +7,7 @@ import {
   Category,
   CityRegion,
   Article,
+  ContactMessage,
 } from '../models/index.js';
 import { validateBody } from '../middleware/errorHandler.js';
 import { contactInputSchema } from '../validators/schemas.js';
@@ -441,10 +442,14 @@ router.get('/articles/:slug', async (req, res, next) => {
   }
 });
 
-router.post('/contact', validateBody(contactInputSchema), async (req, res) => {
-  // In production, forward via SMTP/Resend/Nodemailer. Logged safely here.
-  console.log('[Contact] New inquiry received');
-  res.status(201).json({ message: 'Message received. Our editorial team will reply shortly.' });
+router.post('/contact', validateBody(contactInputSchema), async (req, res, next) => {
+  try {
+    const { name, email, subject, message } = req.body as { name: string; email: string; subject: string; message: string };
+    await ContactMessage.create({ name, email, subject, message });
+    res.status(201).json({ message: 'Message received. Our editorial team will reply shortly.' });
+  } catch (err) {
+    next(err);
+  }
 });
 
 export default router;

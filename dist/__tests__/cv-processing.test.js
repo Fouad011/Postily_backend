@@ -1,12 +1,12 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import jwt from 'jsonwebtoken';
-import { User, UserCv, AiSystemPrompt } from '../models/index.js';
+import { User, UserCv, AiSystemPrompt, AdminSetting, WalletTransaction } from '../models/index.js';
 import { env } from '../config/env.js';
 import { createApp } from '../app.js';
 import { consentAcceptanceTimestamps } from '../config/consent.js';
 import { startTestDb, stopTestDb, clearTestDb } from './testDb.js';
-import { createOrReplaceCv, getActiveCv } from '../services/cv.service.js';
+import { createOrReplaceCv, getActiveCv, heuristicExtract } from '../services/cv.service.js';
 import { ensureFreshAiProfile, extractCvFieldsWithAi, isAiProfileFresh, processCvWithAi } from '../services/cvProcessing.service.js';
 let server;
 let baseUrl = '';
@@ -207,7 +207,8 @@ test('extractCvFieldsWithAi uses cv_extraction prompt, redacts PII, and pre-fill
     const cv = await createOrReplaceCv(String(user._id), { fullName: 'Fatima El Amrani', email: 'fatima@example.ma' }, {
         name: 'cv.pdf', url: '/uploads/cv.pdf', storagePath: '/tmp/cv.pdf', mimeType: 'application/pdf', size: 100,
     });
-    await UserCv.updateOne({ _id: cv._id }, { $set: { extractedText: 'Fatima El Amrani, fatima@example.ma, Développeuse Fullstack à Casablanca, React, TypeScript, Arabe langue maternelle.' } });
+    const extractedText = 'Fatima El Amrani, fatima@example.ma, Développeuse Fullstack à Casablanca, React, TypeScript, Arabe langue maternelle.';
+    await UserCv.updateOne({ _id: cv._id }, { $set: { extractedText, summary: heuristicExtract(extractedText).summary } });
     const aiFields = JSON.stringify({
         professionalTitle: 'Développeuse Fullstack',
         summary: 'Développeuse expérimentée en React et TypeScript.',
@@ -231,9 +232,43 @@ test('extractCvFieldsWithAi uses cv_extraction prompt, redacts PII, and pre-fill
         assert.equal(sent.toLowerCase().includes('fatima@example.ma'), false);
         assert.equal(res.cv.professionalTitle, 'Développeuse Fullstack');
         assert.equal(res.cv.location, 'Casablanca');
+        assert.equal(res.cv.summary, 'Développeuse expérimentée en React et TypeScript.');
         assert.deepEqual(res.cv.skills, ['React', 'TypeScript']);
         assert.equal(res.cv.languages.find((l) => l.language === 'Arabe')?.level, 'native');
         assert.equal(res.extracted?.professionalTitle, 'Développeuse Fullstack');
+    }
+    finally {
+        mock.restore();
+    }
+});
+test('CV analysis charges the CV analysis fee once per CV version and blocks when balance is insufficient', async () => {
+    await clearTestDb();
+    await seedCvPrompt();
+    await AdminSetting.create({ key: 'global', cvAnalysisFeeMad: 0.5 });
+    const user = await seedConsentedUser();
+    await User.updateOne({ _id: user._id }, { $set: { walletBalanceCents: 100 } });
+    const cv = await createOrReplaceCv(String(user._id), { fullName: 'Fatima El Amrani', skills: ['React'] }, {
+        name: 'cv.pdf', url: '/uploads/cv.pdf', storagePath: '/tmp/cv.pdf', mimeType: 'application/pdf', size: 100,
+    });
+    await UserCv.updateOne({ _id: cv._id }, { $set: { extractedText: 'Développeuse React, TypeScript' } });
+    const realFetch = globalThis.fetch;
+    const mock = mockProvider(() => new Response(JSON.stringify({ choices: [{ message: { content: AI_RESPONSE } }] }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    const analyze = () => realFetch(`${baseUrl}/api/user/cv/analyze`, { method: 'POST', headers: { Authorization: `Bearer ${userToken(String(user._id))}` } });
+    try {
+        const res1 = await analyze();
+        assert.equal(res1.status, 200);
+        assert.equal((await User.findById(user._id).lean()).walletBalanceCents, 50);
+        assert.equal(await WalletTransaction.countDocuments({ user: user._id, type: 'CV_ANALYSIS_FEE' }), 1);
+        const res2 = await analyze();
+        assert.equal(res2.status, 200);
+        assert.equal((await User.findById(user._id).lean()).walletBalanceCents, 50);
+        assert.equal(await WalletTransaction.countDocuments({ user: user._id, type: 'CV_ANALYSIS_FEE' }), 1);
+        await User.updateOne({ _id: user._id }, { $set: { walletBalanceCents: 10 } });
+        await createOrReplaceCv(String(user._id), { skills: ['React'] });
+        const res3 = await analyze();
+        assert.equal(res3.status, 400);
+        assert.match((await res3.json()).error, /Solde insuffisant/);
+        assert.equal(mock.captures.length, 1);
     }
     finally {
         mock.restore();

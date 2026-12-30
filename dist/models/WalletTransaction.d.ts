@@ -1,5 +1,5 @@
 import mongoose, { Document, Types } from 'mongoose';
-export type WalletTransactionType = 'FREE_CREDIT' | 'RECHARGE' | 'APPLICATION_DEBIT' | 'ANALYSIS_FEE' | 'REFUND' | 'ADMIN_ADJUSTMENT';
+export type WalletTransactionType = 'FREE_CREDIT' | 'RECHARGE' | 'APPLICATION_DEBIT' | 'ANALYSIS_FEE' | 'CV_ANALYSIS_FEE' | 'REFUND' | 'ADMIN_ADJUSTMENT';
 export type WalletTransactionStatus = 'completed' | 'pending' | 'failed';
 export interface IWalletTransaction extends Document {
     user: Types.ObjectId;

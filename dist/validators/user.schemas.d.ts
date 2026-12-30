@@ -314,6 +314,7 @@ export declare const adminSettingsSchema: z.ZodObject<{
     freeBalanceMad: z.ZodOptional<z.ZodNumber>;
     applicationPriceMad: z.ZodOptional<z.ZodNumber>;
     analysisFeeMad: z.ZodOptional<z.ZodNumber>;
+    cvAnalysisFeeMad: z.ZodOptional<z.ZodNumber>;
     bankName: z.ZodOptional<z.ZodString>;
     bankAccountName: z.ZodOptional<z.ZodString>;
     bankAccountIban: z.ZodOptional<z.ZodString>;
@@ -335,6 +336,7 @@ export declare const adminSettingsSchema: z.ZodObject<{
     freeBalanceMad?: number | undefined;
     applicationPriceMad?: number | undefined;
     analysisFeeMad?: number | undefined;
+    cvAnalysisFeeMad?: number | undefined;
     bankName?: string | undefined;
     bankAccountName?: string | undefined;
     bankAccountIban?: string | undefined;
@@ -354,6 +356,7 @@ export declare const adminSettingsSchema: z.ZodObject<{
     freeBalanceMad?: number | undefined;
     applicationPriceMad?: number | undefined;
     analysisFeeMad?: number | undefined;
+    cvAnalysisFeeMad?: number | undefined;
     bankName?: string | undefined;
     bankAccountName?: string | undefined;
     bankAccountIban?: string | undefined;

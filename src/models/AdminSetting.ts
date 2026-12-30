@@ -5,6 +5,7 @@ export interface IAdminSetting extends Document {
   freeBalanceMad: number;
   applicationPriceMad: number;
   analysisFeeMad: number;
+  cvAnalysisFeeMad: number;
   bankName: string;
   bankAccountName: string;
   bankAccountIban: string;
@@ -31,6 +32,7 @@ const AdminSettingSchema = new Schema<IAdminSetting>(
     freeBalanceMad: { type: Number, required: true, default: 10, min: 0 },
     applicationPriceMad: { type: Number, required: true, default: 0.3, min: 0 },
     analysisFeeMad: { type: Number, required: true, default: 0.15, min: 0 },
+    cvAnalysisFeeMad: { type: Number, required: true, default: 0.15, min: 0 },
     bankName: { type: String, default: '' },
     bankAccountName: { type: String, default: '' },
     bankAccountIban: { type: String, default: '' },

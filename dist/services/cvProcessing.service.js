@@ -7,37 +7,40 @@ import { getAiGenerationConfig } from './settings.service.js';
 import { generateWithProvider } from './ai/adapters.js';
 import { heuristicExtract } from './cv.service.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { logError } from '../utils/errorLog.js';
 const LANGUAGE_LEVELS = new Set(['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'native']);
 const LANG_MAX = 12;
 const LIST_MAX = 20;
+const zStr = z.preprocess((v) => (typeof v === 'string' ? v : ''), z.string().trim());
+const zObjArr = (item) => z.preprocess((v) => (Array.isArray(v) ? v : []), z.array(item));
 const aiProfileSchema = z.object({
-    title: z.string().trim().max(200).default(''),
-    skills: z.array(z.string().trim().max(120)).max(LIST_MAX).default([]),
-    experiences: z.array(z.object({
-        title: z.string().trim().max(200).default(''),
-        company: z.string().trim().max(200).default(''),
-        startDate: z.string().trim().max(40).default(''),
-        endDate: z.string().trim().max(40).default(''),
-        description: z.string().trim().max(2000).default(''),
-    })).max(LIST_MAX).default([]),
-    education: z.array(z.object({
-        degree: z.string().trim().max(200).default(''),
-        school: z.string().trim().max(200).default(''),
-        startDate: z.string().trim().max(40).default(''),
-        endDate: z.string().trim().max(40).default(''),
-        description: z.string().trim().max(2000).default(''),
-    })).max(LIST_MAX).default([]),
-    languages: z.array(z.object({
-        language: z.string().trim().max(120).default(''),
-        level: z.string().trim().max(40).default(''),
-    })).max(LANG_MAX).default([]),
-    certifications: z.array(z.object({
-        title: z.string().trim().max(200).default(''),
-        issuer: z.string().trim().max(200).default(''),
-        date: z.string().trim().max(60).default(''),
-    })).max(LIST_MAX).default([]),
-    level: z.string().trim().max(120).default(''),
-    preferredCity: z.string().trim().max(120).default(''),
+    title: zStr,
+    skills: z.preprocess((v) => (Array.isArray(v) ? v : []), z.array(zStr)),
+    experiences: zObjArr(z.object({
+        title: zStr,
+        company: zStr,
+        startDate: zStr,
+        endDate: zStr,
+        description: zStr,
+    })),
+    education: zObjArr(z.object({
+        degree: zStr,
+        school: zStr,
+        startDate: zStr,
+        endDate: zStr,
+        description: zStr,
+    })),
+    languages: zObjArr(z.object({
+        language: zStr,
+        level: zStr,
+    })),
+    certifications: zObjArr(z.object({
+        title: zStr,
+        issuer: zStr,
+        date: zStr,
+    })),
+    level: zStr,
+    preferredCity: zStr,
 });
 export function computeCvContentHash(input) {
     const canonical = JSON.stringify({
@@ -103,30 +106,47 @@ async function extractStructuredProfile(cv, user) {
         });
         raw = res.text;
     }
-    catch {
-        throw new AppError('L’analyse IA est momentanément indisponible. Vous pouvez réessayer ou compléter votre CV manuellement.', 502);
+    catch (err) {
+        const detail = err?.message || String(err);
+        console.error('[cvProcessing] AI generation failed:', detail);
+        await logError({
+            source: 'cv_processing.ai',
+            message: detail,
+            code: err?.code || (err?.statusCode === 401 ? 'provider_unauthorized' : undefined),
+            status: err?.statusCode,
+            context: `provider=${config.provider} model=${config.model}`,
+        });
+        throw new AppError('L’analyse intelligente est indisponible pour le moment. Contactez l’administrateur ou complétez votre CV manuellement.', 502);
     }
     let parsed;
     try {
         parsed = aiProfileSchema.parse(JSON.parse(raw.replace(/```json|```/g, '').trim()));
     }
-    catch {
-        throw new AppError('La réponse de l’analyse IA était invalide. Réessayez ou complétez votre CV manuellement.', 502);
+    catch (err) {
+        const detail = err?.message || String(err);
+        console.error('[cvProcessing] invalid AI JSON:', detail, 'raw=', raw.slice(0, 500));
+        await logError({
+            source: 'cv_processing.parse',
+            message: detail,
+            context: `provider=${config.provider} model=${config.model} raw=${raw.slice(0, 1200)}`,
+        });
+        throw new AppError('La réponse de l’analyse intelligente était invalide. Réessayez ou complétez votre CV manuellement.', 502);
     }
     const clean = (text) => redactText(text || '', secrets, tokens);
+    const trim = (text, max) => clean(text).slice(0, max);
     const profile = {
-        title: clean(parsed.title),
-        skills: parsed.skills.map(clean).filter(Boolean),
-        experiences: parsed.experiences.map((e) => ({
-            title: clean(e.title), company: clean(e.company), startDate: clean(e.startDate), endDate: clean(e.endDate), description: clean(e.description),
+        title: trim(parsed.title, 200),
+        skills: parsed.skills.map((s) => trim(s, 120)).filter(Boolean).slice(0, LIST_MAX),
+        experiences: parsed.experiences.slice(0, LIST_MAX).map((e) => ({
+            title: trim(e.title, 200), company: trim(e.company, 200), startDate: trim(e.startDate, 40), endDate: trim(e.endDate, 40), description: trim(e.description, 2000),
         })),
-        education: parsed.education.map((e) => ({
-            degree: clean(e.degree), school: clean(e.school), startDate: clean(e.startDate), endDate: clean(e.endDate), description: clean(e.description),
+        education: parsed.education.slice(0, LIST_MAX).map((e) => ({
+            degree: trim(e.degree, 200), school: trim(e.school, 200), startDate: trim(e.startDate, 40), endDate: trim(e.endDate, 40), description: trim(e.description, 2000),
         })),
-        languages: parsed.languages.map((l) => ({ language: clean(l.language), level: normalizeLevel(l.level) })).filter((l) => l.language),
-        certifications: parsed.certifications.map((c) => ({ title: clean(c.title), issuer: clean(c.issuer), date: clean(c.date) })),
-        level: clean(parsed.level),
-        preferredCity: clean(parsed.preferredCity),
+        languages: parsed.languages.slice(0, LANG_MAX).map((l) => ({ language: trim(l.language, 120), level: normalizeLevel(l.level) })).filter((l) => l.language),
+        certifications: parsed.certifications.slice(0, LIST_MAX).map((c) => ({ title: trim(c.title, 200), issuer: trim(c.issuer, 200), date: trim(c.date, 60) })),
+        level: trim(parsed.level, 120),
+        preferredCity: trim(parsed.preferredCity, 120),
     };
     if (findResidualPii(JSON.stringify(profile), secrets, tokens).length > 0) {
         throw new AppError('Certaines informations personnelles n’ont pas pu être masquées. Vérifiez votre CV avant de relancer l’analyse.', 400);
@@ -176,44 +196,44 @@ export async function ensureFreshAiProfile(userId) {
     }
 }
 const aiCvFieldsSchema = z.object({
-    professionalTitle: z.string().trim().max(200).default(''),
-    summary: z.string().trim().max(4000).default(''),
-    location: z.string().trim().max(120).default(''),
-    skills: z.array(z.string().trim().max(120)).max(LIST_MAX).default([]),
-    personalSkills: z.array(z.string().trim().max(120)).max(15).default([]),
-    experience: z.array(z.object({
-        title: z.string().trim().max(200).default(''),
-        company: z.string().trim().max(200).default(''),
-        location: z.string().trim().max(120).default(''),
-        startDate: z.string().trim().max(40).default(''),
-        endDate: z.string().trim().max(40).default(''),
-        current: z.boolean().default(false),
-        description: z.string().trim().max(2000).default(''),
-    })).max(LIST_MAX).default([]),
-    education: z.array(z.object({
-        degree: z.string().trim().max(200).default(''),
-        school: z.string().trim().max(200).default(''),
-        location: z.string().trim().max(120).default(''),
-        startDate: z.string().trim().max(40).default(''),
-        endDate: z.string().trim().max(40).default(''),
-        description: z.string().trim().max(2000).default(''),
-    })).max(LIST_MAX).default([]),
-    languages: z.array(z.object({
-        language: z.string().trim().max(120).default(''),
-        level: z.string().trim().max(40).default(''),
-    })).max(LANG_MAX).default([]),
-    certifications: z.array(z.object({
-        title: z.string().trim().max(200).default(''),
-        issuer: z.string().trim().max(200).default(''),
-        date: z.string().trim().max(60).default(''),
-    })).max(LIST_MAX).default([]),
-    projects: z.array(z.object({
-        name: z.string().trim().max(200).default(''),
-        description: z.string().trim().max(2000).default(''),
-        link: z.string().trim().max(500).default(''),
-    })).max(LIST_MAX).default([]),
-    interests: z.string().trim().max(2000).default(''),
-    otherInformation: z.string().trim().max(2000).default(''),
+    professionalTitle: zStr,
+    summary: zStr,
+    location: zStr,
+    skills: z.preprocess((v) => (Array.isArray(v) ? v : []), z.array(zStr)),
+    personalSkills: z.preprocess((v) => (Array.isArray(v) ? v : []), z.array(zStr)),
+    experience: zObjArr(z.object({
+        title: zStr,
+        company: zStr,
+        location: zStr,
+        startDate: zStr,
+        endDate: zStr,
+        current: z.preprocess((v) => Boolean(v), z.boolean()),
+        description: zStr,
+    })),
+    education: zObjArr(z.object({
+        degree: zStr,
+        school: zStr,
+        location: zStr,
+        startDate: zStr,
+        endDate: zStr,
+        description: zStr,
+    })),
+    languages: zObjArr(z.object({
+        language: zStr,
+        level: zStr,
+    })),
+    certifications: zObjArr(z.object({
+        title: zStr,
+        issuer: zStr,
+        date: zStr,
+    })),
+    projects: zObjArr(z.object({
+        name: zStr,
+        description: zStr,
+        link: zStr,
+    })),
+    interests: zStr,
+    otherInformation: zStr,
 });
 export function isAiProfileFresh(cv) {
     return cv.processingStatus === 'ready' && Boolean(cv.aiProfile) && cv.aiProfileHash === cvSourceHash(cv);
@@ -238,7 +258,9 @@ export async function extractCvFieldsWithAi(cvId, userId) {
         throw new AppError('Certaines informations personnelles n’ont pas pu être masquées avant l’extraction.', 400);
     }
     const config = await getAiGenerationConfig('cv_extraction');
-    const userPrompt = `Extrais UNIQUEMENT les informations présentes dans ce texte de CV anonymisé pour pré-remplir les champs du formulaire. N'invente aucune donnée. Retourne uniquement un JSON valide de la forme : {"professionalTitle":"","summary":"","location":"","skills":[],"personalSkills":[],"experience":[{"title":"","company":"","location":"","startDate":"","endDate":"","current":false,"description":""}],"education":[{"degree":"","school":"","location":"","startDate":"","endDate":"","description":""}],"languages":[{"language":"","level":""}],"certifications":[{"title":"","issuer":"","date":""}],"projects":[{"name":"","description":"","link":""}],"interests":"","otherInformation":""}.\n\nTexte CV anonymisé:\n${safeText.slice(0, 12000)}`;
+    const userPrompt = `Extrais UNIQUEMENT les informations présentes dans ce texte de CV anonymisé pour pré-remplir les champs du formulaire. N'invente aucune donnée.
+Pour le champ "summary", rédige un résumé professionnel amélioré, clair et valorisant, en français, en 2 à 4 phrases (60 à 100 mots, 900 caractères maximum) : poste actuel ou visé, expérience clé, compétences principales et objectif professionnel, uniquement à partir des faits présents dans le CV. N'invente aucune compétence, aucun chiffre ni aucune expérience. Si le CV ne contient pas assez d'éléments, laisse "summary" vide.
+Retourne uniquement un JSON valide de la forme : {"professionalTitle":"","summary":"","location":"","skills":[],"personalSkills":[],"experience":[{"title":"","company":"","location":"","startDate":"","endDate":"","current":false,"description":""}],"education":[{"degree":"","school":"","location":"","startDate":"","endDate":"","description":""}],"languages":[{"language":"","level":""}],"certifications":[{"title":"","issuer":"","date":""}],"projects":[{"name":"","description":"","link":""}],"interests":"","otherInformation":""}.\n\nTexte CV anonymisé:\n${safeText.slice(0, 12000)}`;
     let raw;
     try {
         const res = await generateWithProvider({
@@ -251,36 +273,53 @@ export async function extractCvFieldsWithAi(cvId, userId) {
         });
         raw = res.text;
     }
-    catch {
+    catch (err) {
+        const detail = err?.message || String(err);
+        console.error('[cvProcessing] extraction AI failed:', detail);
+        await logError({
+            source: 'cv_processing.extraction_ai',
+            message: detail,
+            code: err?.code || (err?.statusCode === 401 ? 'provider_unauthorized' : undefined),
+            status: err?.statusCode,
+            context: `provider=${config.provider} model=${config.model}`,
+        });
         throw new AppError('L’extraction IA est momentanément indisponible.', 502);
     }
     let parsed;
     try {
         parsed = aiCvFieldsSchema.parse(JSON.parse(raw.replace(/```json|```/g, '').trim()));
     }
-    catch {
+    catch (err) {
+        const detail = err?.message || String(err);
+        console.error('[cvProcessing] invalid extraction AI JSON:', detail, 'raw=', raw.slice(0, 500));
+        await logError({
+            source: 'cv_processing.extraction_parse',
+            message: detail,
+            context: `provider=${config.provider} model=${config.model} raw=${raw.slice(0, 1200)}`,
+        });
         throw new AppError('La réponse de l’extraction IA était invalide.', 502);
     }
     const clean = (text) => redactText(text || '', secrets, tokens);
+    const trim = (text, max) => clean(text).slice(0, max);
     const sanitized = {
-        professionalTitle: clean(parsed.professionalTitle),
-        summary: clean(parsed.summary),
-        location: clean(parsed.location),
-        skills: parsed.skills.map(clean).filter(Boolean),
-        personalSkills: parsed.personalSkills.map(clean).filter(Boolean),
-        experience: parsed.experience.map((e) => ({
-            title: clean(e.title), company: clean(e.company), location: clean(e.location),
-            startDate: clean(e.startDate), endDate: clean(e.endDate), current: Boolean(e.current), description: clean(e.description),
+        professionalTitle: trim(parsed.professionalTitle, 200),
+        summary: trim(parsed.summary, 1000),
+        location: trim(parsed.location, 120),
+        skills: parsed.skills.map((s) => trim(s, 120)).filter(Boolean).slice(0, LIST_MAX),
+        personalSkills: parsed.personalSkills.map((s) => trim(s, 120)).filter(Boolean).slice(0, 15),
+        experience: parsed.experience.slice(0, LIST_MAX).map((e) => ({
+            title: trim(e.title, 200), company: trim(e.company, 200), location: trim(e.location, 120),
+            startDate: trim(e.startDate, 40), endDate: trim(e.endDate, 40), current: Boolean(e.current), description: trim(e.description, 2000),
         })).filter((e) => e.title || e.company),
-        education: parsed.education.map((e) => ({
-            degree: clean(e.degree), school: clean(e.school), location: clean(e.location),
-            startDate: clean(e.startDate), endDate: clean(e.endDate), description: clean(e.description),
+        education: parsed.education.slice(0, LIST_MAX).map((e) => ({
+            degree: trim(e.degree, 200), school: trim(e.school, 200), location: trim(e.location, 120),
+            startDate: trim(e.startDate, 40), endDate: trim(e.endDate, 40), description: trim(e.description, 2000),
         })).filter((e) => e.degree || e.school),
-        languages: parsed.languages.map((l) => ({ language: clean(l.language), level: normalizeLevel(l.level) })).filter((l) => l.language),
-        certifications: parsed.certifications.map((c) => ({ title: clean(c.title), issuer: clean(c.issuer), date: clean(c.date) })).filter((c) => c.title),
-        projects: parsed.projects.map((p) => ({ name: clean(p.name), description: clean(p.description), link: clean(p.link) })).filter((p) => p.name),
-        interests: clean(parsed.interests),
-        otherInformation: clean(parsed.otherInformation),
+        languages: parsed.languages.slice(0, LANG_MAX).map((l) => ({ language: trim(l.language, 120), level: normalizeLevel(l.level) })).filter((l) => l.language),
+        certifications: parsed.certifications.slice(0, LIST_MAX).map((c) => ({ title: trim(c.title, 200), issuer: trim(c.issuer, 200), date: trim(c.date, 60) })).filter((c) => c.title),
+        projects: parsed.projects.slice(0, LIST_MAX).map((p) => ({ name: trim(p.name, 200), description: trim(p.description, 2000), link: trim(p.link, 500) })).filter((p) => p.name),
+        interests: trim(parsed.interests, 2000),
+        otherInformation: trim(parsed.otherInformation, 2000),
     };
     if (findResidualPii(JSON.stringify(sanitized), secrets, tokens).length > 0) {
         throw new AppError('Certaines informations personnelles n’ont pas pu être masquées après extraction.', 400);
@@ -316,9 +355,10 @@ export async function extractCvFieldsWithAi(cvId, userId) {
         portfolio: cv.portfolio || '',
     };
     // Pre-fill empty CV fields so the form is populated immediately
+    const autoSummary = heuristicExtract(cv.extractedText || '').summary;
     if (!cv.professionalTitle && sanitized.professionalTitle)
         cv.professionalTitle = sanitized.professionalTitle;
-    if (!cv.summary && sanitized.summary)
+    if ((!cv.summary || cv.summary === autoSummary) && sanitized.summary)
         cv.summary = sanitized.summary;
     if ((!cv.skills || cv.skills.length === 0) && sanitized.skills.length > 0)
         cv.skills = sanitized.skills;

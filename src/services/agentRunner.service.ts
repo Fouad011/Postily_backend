@@ -59,6 +59,7 @@ export async function getAgentOverview(userId: string) {
     freeBalanceMad: env.DEFAULT_FREE_BALANCE_MAD,
     applicationPriceMad: env.DEFAULT_APPLICATION_PRICE_MAD,
     analysisFeeMad: env.DEFAULT_ANALYSIS_FEE_MAD,
+    cvAnalysisFeeMad: env.DEFAULT_CV_ANALYSIS_FEE_MAD,
     maxAutonomousApplicationsPerDay: 5,
     autonomousEnabledGlobal: false,
   };
@@ -112,6 +113,7 @@ export async function getAgentOverview(userId: string) {
       freeBalanceMad: effectiveSettings.freeBalanceMad,
       applicationPriceMad: effectiveSettings.applicationPriceMad,
       analysisFeeMad: effectiveSettings.analysisFeeMad,
+      cvAnalysisFeeMad: effectiveSettings.cvAnalysisFeeMad ?? env.DEFAULT_CV_ANALYSIS_FEE_MAD,
     },
   };
 }

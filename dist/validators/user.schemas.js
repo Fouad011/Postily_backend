@@ -102,6 +102,7 @@ export const adminSettingsSchema = z.object({
     freeBalanceMad: z.coerce.number().min(0).max(100000).optional(),
     applicationPriceMad: z.coerce.number().min(0).max(10000).optional(),
     analysisFeeMad: z.coerce.number().min(0).max(10000).optional(),
+    cvAnalysisFeeMad: z.coerce.number().min(0).max(10000).optional(),
     bankName: z.string().max(200).optional(),
     bankAccountName: z.string().max(200).optional(),
     bankAccountIban: z.string().max(80).optional(),

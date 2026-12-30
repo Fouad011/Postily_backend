@@ -1,19 +1,37 @@
 import { env } from '../../config/env.js';
 export class AiProviderError extends Error {
     statusCode;
-    constructor(provider, status) {
-        super(`AI provider ${provider} error: ${status}`);
+    provider;
+    constructor(provider, status, detail = '') {
+        super(`AI provider ${provider} error: ${status}${detail ? ` - ${detail}` : ''}`);
         this.statusCode = status;
+        this.provider = provider;
     }
 }
-async function postJson(url, headers, body, timeoutMs) {
+async function postJson(url, headers, body, timeoutMs, provider) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
         const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal: controller.signal });
-        if (!res.ok)
-            throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) {
+            const text = await res.text().catch(() => '');
+            let detail = '';
+            try {
+                detail = JSON.parse(text)?.error?.message || '';
+            }
+            catch {
+                detail = text.slice(0, 200);
+            }
+            throw new AiProviderError(provider, res.status, detail);
+        }
         return await res.json();
+    }
+    catch (err) {
+        if (err instanceof AiProviderError)
+            throw err;
+        if (err?.name === 'AbortError')
+            throw new AiProviderError(provider, 504, 'timeout');
+        throw new AiProviderError(provider, 502, err instanceof Error ? err.message : 'network error');
     }
     finally {
         clearTimeout(timer);
@@ -30,11 +48,12 @@ const openaiCompatible = (name, url, key) => ({
             model: req.model,
             temperature: req.temperature ?? 0.4,
             ...(req.maxTokens ? { max_tokens: req.maxTokens } : {}),
+            response_format: { type: 'json_object' },
             messages: [
                 { role: 'system', content: req.systemPrompt },
                 { role: 'user', content: req.userPrompt },
             ],
-        }, req.timeoutMs ?? 20000);
+        }, req.timeoutMs ?? 20000, name);
         return { text: String(data?.choices?.[0]?.message?.content || '').trim(), provider: name, model: req.model };
     },
 });
@@ -51,7 +70,7 @@ const geminiAdapter = {
             systemInstruction: { parts: [{ text: req.systemPrompt }] },
             contents: [{ parts: [{ text: req.userPrompt }] }],
             generationConfig: { temperature: req.temperature ?? 0.4, ...(req.maxTokens ? { maxOutputTokens: req.maxTokens } : {}) },
-        }, req.timeoutMs ?? 20000);
+        }, req.timeoutMs ?? 20000, 'gemini');
         return {
             text: String(data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join('\n') || '').trim(),
             provider: 'gemini',

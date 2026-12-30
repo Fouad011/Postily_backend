@@ -28,6 +28,7 @@ export declare function getAgentOverview(userId: string): Promise<{
         freeBalanceMad: number;
         applicationPriceMad: number;
         analysisFeeMad: number;
+        cvAnalysisFeeMad: number;
     };
 } | null>;
 export declare function runSemiAutoForUser(userId: string, limit?: number): Promise<{

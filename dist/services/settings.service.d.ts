@@ -5,6 +5,7 @@ export declare function getPricingCents(): Promise<{
     freeBalanceCents: number;
     applicationPriceCents: number;
     analysisFeeCents: number;
+    cvAnalysisFeeCents: number;
     settings: IAdminSetting;
 }>;
 export declare function getActiveSystemPrompt(serviceKey: AiServiceKey): Promise<IAiSystemPrompt>;

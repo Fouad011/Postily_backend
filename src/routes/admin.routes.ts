@@ -16,6 +16,7 @@ import {
   PaymentRequest,
   UserCv,
   ContactMessage,
+  ErrorLog,
 } from '../models/index.js';
 import { requireAuth, requirePasswordChanged, requireRole } from '../middleware/auth.js';
 import { validateBody, slugify, AppError } from '../middleware/errorHandler.js';
@@ -1183,7 +1184,8 @@ router.get('/clients/:id', requireRole('admin'), requireObjectIdParam('id'), asy
       FREE_CREDIT: 'Crédit de bienvenue',
       RECHARGE: 'Recharge',
       APPLICATION_DEBIT: 'Débit candidature',
-      ANALYSIS_FEE: 'Frais d’analyse',
+      ANALYSIS_FEE: 'Frais d’analyse de candidature',
+      CV_ANALYSIS_FEE: 'Frais d’analyse de CV',
       REFUND: 'Remboursement',
       ADMIN_ADJUSTMENT: 'Ajustement administratif',
     };
@@ -1291,13 +1293,29 @@ router.get('/clients/:id', requireRole('admin'), requireObjectIdParam('id'), asy
     next(err);
   }
 });
-router.get('/messages', requireAuth, requireRole('admin'), async (req, res, next) => { 
-  try { 
-    const messages = await ContactMessage.find().sort({ createdAt: -1 }).limit(100).lean(); 
-    res.json(messages); 
-  } catch (err) { 
-    next(err); 
-  } 
+router.get('/messages', requireAuth, requireRole('admin'), async (req, res, next) => {
+  try {
+    const messages = await ContactMessage.find().sort({ createdAt: -1 }).limit(100).lean();
+    res.json(messages);
+  } catch (err) {
+    next(err);
+  }
+});
+router.get('/error-logs', requireAuth, requireRole('admin'), async (req, res, next) => {
+  try {
+    const logs = await ErrorLog.find().sort({ createdAt: -1 }).limit(200).lean();
+    res.json(logs);
+  } catch (err) {
+    next(err);
+  }
+});
+router.delete('/error-logs', requireAuth, requireRole('admin'), async (req, res, next) => {
+  try {
+    await ErrorLog.deleteMany({});
+    res.json({ message: 'Logs supprimés' });
+  } catch (err) {
+    next(err);
+  }
 });
 
 export default router;

@@ -23,6 +23,7 @@ router.get('/', async (req, res, next) => {
                 freeBalanceMad: settings.freeBalanceMad,
                 applicationPriceMad: settings.applicationPriceMad,
                 analysisFeeMad: settings.analysisFeeMad,
+                cvAnalysisFeeMad: settings.cvAnalysisFeeMad ?? 0.15,
             },
             bank: {
                 bankName: settings.bankName,

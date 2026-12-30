@@ -17,6 +17,8 @@ export * from './PaymentRequest.js';
 export * from './JobApplication.js';
 export * from './ContactMessage.js';
 export { default as ContactMessage } from './ContactMessage.js';
+export * from './ErrorLog.js';
+export { default as ErrorLog } from './ErrorLog.js';
 export * from './AdminSetting.js';
 export * from './AiSystemPrompt.js';
 export * from './Notification.js';

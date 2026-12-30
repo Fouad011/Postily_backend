@@ -4,6 +4,7 @@ export interface IAdminSetting extends Document {
     freeBalanceMad: number;
     applicationPriceMad: number;
     analysisFeeMad: number;
+    cvAnalysisFeeMad: number;
     bankName: string;
     bankAccountName: string;
     bankAccountIban: string;

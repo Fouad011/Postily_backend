@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import { ZodSchema, ZodError } from 'zod';
 import multer from 'multer';
 import mongoose from 'mongoose';
+import { logError } from '../utils/errorLog.js';
 
 export class AppError extends Error {
   statusCode: number;
@@ -68,7 +69,14 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     res.status(409).json({ error: 'Duplicate entry (slug or email already exists)' });
     return;
   }
-  console.error('Unhandled error:', err instanceof Error ? err.name : 'unknown');
+  const detail = err instanceof Error ? `${err.name}: ${err.message}` : 'unknown';
+  console.error('Unhandled error:', detail);
+  void logError({
+    source: 'server.unhandled',
+    message: detail,
+    status: 500,
+    context: `${_req.method} ${_req.originalUrl}`,
+  });
   res.status(500).json({ error: 'Internal server error' });
 }
 
