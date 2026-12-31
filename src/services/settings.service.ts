@@ -1,5 +1,6 @@
 import { AdminSetting, AiSystemPrompt, IAdminSetting, IAiSystemPrompt, AiServiceKey } from '../models/index.js';
 import { env } from '../config/env.js';
+import { SERVICE_NOTICE } from '../config/serviceNotice.js';
 import { toCentimes } from '../utils/money.js';
 import { defaultModelFor, isValidModel, AiProviderName } from './ai/provider.types.js';
 import { AppError } from '../middleware/errorHandler.js';
@@ -49,6 +50,19 @@ export async function getOrCreateSettings(): Promise<IAdminSetting> {
       { $set: { cvAnalysisFeeMad: env.DEFAULT_CV_ANALYSIS_FEE_MAD } }
     );
     doc = await AdminSetting.findOne({ key: 'global' });
+  }
+  if (doc) {
+    const leg = doc as any;
+    const noticeUpdates: Record<string, unknown> = {};
+    if (leg.serviceNoticeEnabled == null) noticeUpdates.serviceNoticeEnabled = true;
+    if (leg.serviceNoticeTitleFr == null) noticeUpdates.serviceNoticeTitleFr = SERVICE_NOTICE.title.fr;
+    if (leg.serviceNoticeTitleAr == null) noticeUpdates.serviceNoticeTitleAr = SERVICE_NOTICE.title.ar;
+    if (leg.serviceNoticeMessageFr == null) noticeUpdates.serviceNoticeMessageFr = SERVICE_NOTICE.message.fr;
+    if (leg.serviceNoticeMessageAr == null) noticeUpdates.serviceNoticeMessageAr = SERVICE_NOTICE.message.ar;
+    if (Object.keys(noticeUpdates).length > 0) {
+      await AdminSetting.updateOne({ _id: doc._id }, { $set: noticeUpdates });
+      doc = await AdminSetting.findOne({ key: 'global' });
+    }
   }
   return doc!;
 }

@@ -11,6 +11,11 @@ export interface IAdminSetting extends Document {
     bankAccountRib: string;
     bankSwift?: string;
     bankInstructions: string;
+    serviceNoticeEnabled: boolean;
+    serviceNoticeTitleFr: string;
+    serviceNoticeTitleAr: string;
+    serviceNoticeMessageFr: string;
+    serviceNoticeMessageAr: string;
     aiProvider: 'openai' | 'groq' | 'gemini';
     aiModel: string;
     minMatchScore: number;

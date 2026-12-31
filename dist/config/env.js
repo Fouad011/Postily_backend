@@ -50,9 +50,9 @@ const envSchema = z.object({
     GEMINI_MODEL: z.string().optional().default('gemini-3.5-flash-lite'),
     // Wallet / pricing defaults (MAD) - DB AdminSetting is source of truth; these seed defaults only
     DEFAULT_FREE_BALANCE_MAD: z.coerce.number().nonnegative().default(10),
-    DEFAULT_APPLICATION_PRICE_MAD: z.coerce.number().nonnegative().default(0.3),
-    DEFAULT_ANALYSIS_FEE_MAD: z.coerce.number().nonnegative().default(0.15),
-    DEFAULT_CV_ANALYSIS_FEE_MAD: z.coerce.number().nonnegative().default(0.15),
+    DEFAULT_APPLICATION_PRICE_MAD: z.coerce.number().nonnegative().default(0.10),
+    DEFAULT_ANALYSIS_FEE_MAD: z.coerce.number().nonnegative().default(0.20),
+    DEFAULT_CV_ANALYSIS_FEE_MAD: z.coerce.number().nonnegative().default(0.10),
     // Agent limit defaults - DB AdminSetting is source of truth
     DEFAULT_MIN_MATCH_SCORE: z.coerce.number().min(0).max(100).default(70),
     DEFAULT_MAX_JOBS_ANALYZED_PER_USER_PER_DAY: z.coerce.number().int().min(1).max(1000).default(50),

@@ -8,12 +8,27 @@ import { validateBody } from '../middleware/errorHandler.js';
 import { requireUserAuth } from '../middleware/userAuth.js';
 import { userLoginSchema, userRegisterSchema, userProfileUpdateSchema, consentAcceptanceSchema } from '../validators/user.schemas.js';
 import { grantRegistrationCreditIfNeeded } from '../services/wallet.service.js';
+import { getOrCreateSettings } from '../services/settings.service.js';
 import { fromCentimes } from '../utils/money.js';
 import { CONSENT_TERMS_URL, CONSENT_PRIVACY_URL, CONSENT_VERSION, consentAcceptanceTimestamps, hasValidConsent } from '../config/consent.js';
 import { SERVICE_NOTICE } from '../config/serviceNotice.js';
 
 const router = Router();
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 30, message: { error: 'Too many attempts, please try again later.' } });
+
+async function getDynamicServiceNotice() {
+  try {
+    const settings = await getOrCreateSettings();
+    return {
+      enabled: settings.serviceNoticeEnabled ?? true,
+      title: { fr: settings.serviceNoticeTitleFr || SERVICE_NOTICE.title.fr, ar: settings.serviceNoticeTitleAr || SERVICE_NOTICE.title.ar },
+      message: { fr: settings.serviceNoticeMessageFr || SERVICE_NOTICE.message.fr, ar: settings.serviceNoticeMessageAr || SERVICE_NOTICE.message.ar },
+      mode: 'development_test',
+    };
+  } catch {
+    return { ...SERVICE_NOTICE, enabled: true };
+  }
+}
 
 function signUserToken(userId: string) {
   return jwt.sign({ sub: userId, kind: 'user' }, env.USER_JWT_SECRET, { expiresIn: env.USER_JWT_EXPIRES_IN as jwt.SignOptions['expiresIn'] });
@@ -45,8 +60,9 @@ router.get('/consent', (_req, res) => {
   res.json({ version: CONSENT_VERSION, termsUrl: CONSENT_TERMS_URL, privacyUrl: CONSENT_PRIVACY_URL });
 });
 
-router.get('/service-notice', (_req, res) => {
-  res.json({ serviceNotice: SERVICE_NOTICE });
+router.get('/service-notice', async (_req, res) => {
+  const serviceNotice = await getDynamicServiceNotice();
+  res.json({ serviceNotice });
 });
 
 router.post('/register', limiter, validateBody(userRegisterSchema), async (req, res, next) => {
@@ -74,7 +90,8 @@ router.post('/register', limiter, validateBody(userRegisterSchema), async (req, 
     await grantRegistrationCreditIfNeeded(String(user._id));
     const fresh = await User.findById(user._id).lean();
     const token = signUserToken(String(user._id));
-    res.status(201).json({ token, user: publicUser(fresh), serviceNotice: SERVICE_NOTICE });
+    const serviceNotice = await getDynamicServiceNotice();
+    res.status(201).json({ token, user: publicUser(fresh), serviceNotice });
   } catch (err) {
     next(err);
   }
@@ -101,7 +118,8 @@ router.post('/login', limiter, validateBody(userLoginSchema), async (req, res, n
     await user.save();
     const fresh = await User.findById(user._id).lean();
     const token = signUserToken(String(user._id));
-    res.json({ token, user: publicUser(fresh), serviceNotice: SERVICE_NOTICE });
+    const serviceNotice = await getDynamicServiceNotice();
+    res.json({ token, user: publicUser(fresh), serviceNotice });
   } catch (err) {
     next(err);
   }
@@ -111,7 +129,8 @@ router.get('/me', requireUserAuth, async (req, res, next) => {
   try {
     const user = await User.findById(req.user!.id).lean();
     if (!user) { res.status(404).json({ error: 'User not found' }); return; }
-    res.json({ user: publicUser(user), serviceNotice: SERVICE_NOTICE });
+    const serviceNotice = await getDynamicServiceNotice();
+    res.json({ user: publicUser(user), serviceNotice });
   } catch (err) { next(err); }
 });
 

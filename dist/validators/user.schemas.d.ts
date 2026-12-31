@@ -330,6 +330,11 @@ export declare const adminSettingsSchema: z.ZodObject<{
     maxAutonomousApplicationsPerRun: z.ZodOptional<z.ZodNumber>;
     jobMatchThreshold: z.ZodOptional<z.ZodNumber>;
     autonomousEnabledGlobal: z.ZodOptional<z.ZodBoolean>;
+    serviceNoticeEnabled: z.ZodOptional<z.ZodBoolean>;
+    serviceNoticeTitleFr: z.ZodOptional<z.ZodString>;
+    serviceNoticeTitleAr: z.ZodOptional<z.ZodString>;
+    serviceNoticeMessageFr: z.ZodOptional<z.ZodString>;
+    serviceNoticeMessageAr: z.ZodOptional<z.ZodString>;
 }, "strip", z.ZodTypeAny, {
     maxAutonomousApplicationsPerDay?: number | undefined;
     minMatchScore?: number | undefined;
@@ -343,6 +348,11 @@ export declare const adminSettingsSchema: z.ZodObject<{
     bankAccountRib?: string | undefined;
     bankSwift?: string | undefined;
     bankInstructions?: string | undefined;
+    serviceNoticeEnabled?: boolean | undefined;
+    serviceNoticeTitleFr?: string | undefined;
+    serviceNoticeTitleAr?: string | undefined;
+    serviceNoticeMessageFr?: string | undefined;
+    serviceNoticeMessageAr?: string | undefined;
     aiProvider?: "openai" | "groq" | "gemini" | undefined;
     aiModel?: string | undefined;
     maxJobsAnalyzedPerUserPerDay?: number | undefined;
@@ -363,6 +373,11 @@ export declare const adminSettingsSchema: z.ZodObject<{
     bankAccountRib?: string | undefined;
     bankSwift?: string | undefined;
     bankInstructions?: string | undefined;
+    serviceNoticeEnabled?: boolean | undefined;
+    serviceNoticeTitleFr?: string | undefined;
+    serviceNoticeTitleAr?: string | undefined;
+    serviceNoticeMessageFr?: string | undefined;
+    serviceNoticeMessageAr?: string | undefined;
     aiProvider?: "openai" | "groq" | "gemini" | undefined;
     aiModel?: string | undefined;
     maxJobsAnalyzedPerUserPerDay?: number | undefined;

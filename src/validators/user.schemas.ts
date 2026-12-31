@@ -121,6 +121,11 @@ export const adminSettingsSchema = z.object({
   maxAutonomousApplicationsPerRun: z.coerce.number().int().min(0).max(100).optional(),
   jobMatchThreshold: z.coerce.number().min(0).max(100).optional(),
   autonomousEnabledGlobal: z.boolean().optional(),
+  serviceNoticeEnabled: z.boolean().optional(),
+  serviceNoticeTitleFr: z.string().max(300).optional(),
+  serviceNoticeTitleAr: z.string().max(300).optional(),
+  serviceNoticeMessageFr: z.string().max(3000).optional(),
+  serviceNoticeMessageAr: z.string().max(3000).optional(),
 });
 
 export const adminPromptUpsertSchema = z.object({
